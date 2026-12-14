@@ -77,7 +77,7 @@ const ewDescription = () => ({ operation: 'describe', action: 'screenshot', capa
   availability: { status: 'available', reasons: [], requiredPlugins: [], editorStates: ['edit', 'pie', 'simulate'] },
   inputSchema: structuredClone(ewInput) });
 
-// Literal MCP input forms from UAP 4ab7a62eb78612c2ec110f683b6e11f5dea62e95,
+// Literal MCP input forms from UAP e79512be7673fdb972dc4739f6b973bae902ea8b,
 // mcp-server/src/unreal_agent_player/registry.py. Annotations omitted only.
 const empty = { type: 'object', properties: {}, additionalProperties: false };
 const uapTools = () => [

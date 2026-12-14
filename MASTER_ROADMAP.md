@@ -41,11 +41,11 @@ The 154-test result belongs to the implementation baseline. It is not a fresh te
 
 | Provider | Immutable revision |
 | --- | --- |
-| ue-mcp | `da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8` |
-| enginewire | `5a17d6d343ef9b40a509068cff73f1bfb4509815` |
+| ue-mcp | `1467e17a20360105969895eb26c4369057a03f8b` |
+| enginewire | `2792ba198403bf0842a6cd91f87113d9d86db8e3` |
 | claireon | `89bee2f4c62d1df625cca71ae66e7c81a415a009` |
-| unrealagentplayer | `4ab7a62eb78612c2ec110f683b6e11f5dea62e95` |
-| hayba | `b69ed11011f89aed3c444a50bd2331b99551c777` |
+| unrealagentplayer | `e79512be7673fdb972dc4739f6b973bae902ea8b` |
+| hayba | `caab53aa02100ad26c63d8d9cc655cd471b1b918` |
 | ivan-unreal-mcp | `1fb60e84bf8bea8f3e5bf6c27737e79fd7940d07` |
 
 The first five providers serve selected routes. Ivan is not required by the current catalogue; its unique capabilities and component licensing remain review inputs, not a claim of universal redundancy. Preserve the [third-party notices](THIRD_PARTY_NOTICES.md).
@@ -186,6 +186,28 @@ Produce an on-demand upstream change report that maps source/schema/behavior/lic
 **Progress:** `scripts/candidate-report.mjs` provides bounded offline review pointers from caller-supplied change paths; it neither verifies a diff nor promotes a candidate. A [scoped candidate comparison](docs/OPS03_CANDIDATE_EXAMPLE.md) covers PCG changes without promoting the candidate. Complete inventory, hosted CI, whole-candidate review and applicable native evidence remain outstanding.
 
 **Evidence:** Candidate comparison report and reviewable promotion example; unchanged or explicitly reviewed source pins.
+
+Upstream review on 2026-12-13. The Hayba 0.4.2 pin is a source-level update. Its
+three canonical material routes retain their existing schemas, single-dispatch
+policy and native receipt checks. Both compatibility patches were rebased and
+their exact file hashes refreshed. The previous isolated scalar result applies
+to the November build. The new pin still needs a native build and editor
+qualification. See the [runtime setup](docs/RUNTIME_SETUP.md#hayba).
+
+| Provider | Default branch candidate | Finding |
+| --- | --- | --- |
+| UE-MCP | [1467e17](https://github.com/db-lyon/ue-mcp/commit/1467e17a20360105969895eb26c4369057a03f8b) | Ported all five compatibility patches. The pagination helper now lives under Private. The typed PIE selector and generated schemas match the updated provider. |
+| EngineWire | [541b85c](https://github.com/ChiR24/Unreal_mcp/commit/541b85cf307721f0b04443c3ee68f29a13055d7f) | The offline registry used for search is absent. Viewport image handling moved, and added dependencies carry separate notices. |
+| UnrealAgentPlayer | [e79512b](https://github.com/ImagineTheGames/UnrealAgentPlayer/commit/e79512be7673fdb972dc4739f6b973bae902ea8b) | Ported all four compatibility patches. Nexus calls bypass the upstream target cache and keep single-dispatch behavior. The native ownership callbacks retain upstream PIE lifecycle bookkeeping. |
+| Ivan Unreal MCP | [accdbab](https://github.com/IvanMurzak/Unreal-MCP/commit/accdbab7d1474a177533ee719570de707b9d8123) | All five reviewed standard editor files changed. It remains external without a Nexus runtime adapter. |
+
+The checked-actor-delete UE-MCP variant and owned-PIE UnrealAgentPlayer variant
+compiled and linked together in a disposable UE 5.8.4 Win64 Development editor
+project. Live editor qualification remains pending. The built DLL SHA-256
+values follow.
+
+- UE_MCP_Bridge 53556b279b92262a4eb892bcb18ea733e8e7fe5fdf0062fec75ba8e35b60236c
+- UnrealAgentPlayer af5831051d945d853feb1e98dcf824ef4928e85cdd9b01ac9b4d6b4220dd8c4b
 
 ### OPS-04
 

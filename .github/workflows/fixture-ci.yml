@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: ImagineTheGames/UnrealAgentPlayer
-          ref: 4ab7a62eb78612c2ec110f683b6e11f5dea62e95
+          ref: e79512be7673fdb972dc4739f6b973bae902ea8b
           path: _ci/upstream-unrealagentplayer
           persist-credentials: false
       - name: Record environment and verify source pin

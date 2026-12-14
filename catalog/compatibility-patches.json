@@ -32,9 +32,9 @@
     {
       "id": "hayba-nexus-no-retry-v1",
       "provider": "hayba",
-      "baseCommit": "b69ed11011f89aed3c444a50bd2331b99551c777",
+      "baseCommit": "caab53aa02100ad26c63d8d9cc655cd471b1b918",
       "file": "patches/hayba-nexus-no-retry.patch",
-      "sha256": "e60e4c5b3f2e0495a820ac53bfad52471a7018a1a95d31e6416834f10291f7b7",
+      "sha256": "9bf12b8623409f26efd8f235165da4cf958566a4f1deb63a937d504312f47222",
       "capabilityMarker": {
         "tool": "material_set_param",
         "parameter": "nexus_retry_policy",
@@ -45,8 +45,8 @@
       "files": [
         {
           "path": "mcp-tools/hayba-mcp/src/tools/tool-executor.ts",
-          "beforeSha256": "78af1004a65ba5d08f4c987dafcfe3849dd6ce2919193db91485cece80a8214e",
-          "afterSha256": "de044e731def922dadf84b4305786794f46462fbd5662697b2a502ca2073e169"
+          "beforeSha256": "2712a8b2428522121464267cbb496622695c3834561143327c051982d27bb65c",
+          "afterSha256": "8b38b0713b1673b90efec566c68ed49f296b6123c67939fac2c12194191cb67e"
         },
         {
           "path": "mcp-tools/hayba-mcp/src/tools/material/material-set-param.ts",
@@ -55,8 +55,8 @@
         },
         {
           "path": "mcp-tools/hayba-mcp/src/tools/index.ts",
-          "beforeSha256": "71c5833bf97f50be9cc56c1d8313bb1261287656918e1696d74f2df45343ed59",
-          "afterSha256": "860ff852ef8d0e417d09784b85498fc76151fc31337c91a9dde4568e2217366c"
+          "beforeSha256": "1cd24708450d707c2bf4025c9ea00544409247785a2589154c3bdae3b7141dfd",
+          "afterSha256": "747d54eef3a1fe4c50ff391f85c6e19a6dee77e76254a49e99b1ce8e9fa4e224"
         }
       ],
       "notes": [
@@ -68,9 +68,9 @@
     {
       "id": "uap-nexus-no-replay-v1",
       "provider": "unrealagentplayer",
-      "baseCommit": "4ab7a62eb78612c2ec110f683b6e11f5dea62e95",
+      "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
       "file": "patches/uap-nexus-no-replay.patch",
-      "sha256": "a727f7677ea65b2d999815f3773018ee3cfb2dfbf0b43683f719c1c81159794d",
+      "sha256": "19a90b80a0b5069dd580f30f2906b1c90952efa93b2e9e7cc1778af7871c97cf",
       "capabilityMarker": {
         "tool": "bridge_status",
         "responseField": "nexus_python_dispatch",
@@ -83,14 +83,19 @@
       },
       "files": [
         {
-          "path": "mcp-server/src/unreal_agent_player/transport.py",
-          "beforeSha256": "679f823812f742b08ce47d12f0dc3a529cc1300bf18a02567a6a8c4323db5c09",
-          "afterSha256": "7975c635d4f8009646e45fc3aa9c8e5b8b727cdc00ef993dfd10a5922e4aec91"
-        },
-        {
           "path": "mcp-server/src/unreal_agent_player/server.py",
           "beforeSha256": "85de28d1969291baffbe7ad3d0cc53802ddf1d249a472d892938c84c2224a79e",
           "afterSha256": "fe80ed67184801a61b41279e7c3e02ff216ebf8c4aa5cae5bfa2c24ebd706728"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/pie.py",
+          "beforeSha256": "923ded7d04c606cee171b8255cc9280c8e2f1be37a0f872bc4113d245a961b09",
+          "afterSha256": "ec8d8fc297153fd81c6d646627b034e4290a8627f01a2f008edfaf54322bc9c2"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/python_exec.py",
+          "beforeSha256": "f6632bed2977dfc6aa98c7729c0b74f29ba19fe14d8a3763ba5b0ef3b5781399",
+          "afterSha256": "aefd4b65a9b5a2781a90326850add9bb136ab7f6e8ad007d31f3119b78d04c5e"
         },
         {
           "path": "mcp-server/src/unreal_agent_player/tools/status.py",
@@ -98,14 +103,9 @@
           "afterSha256": "3dca0a10cc253706bec470b269dfe8a59fa391303c5a17bb73ef42405879b537"
         },
         {
-          "path": "mcp-server/src/unreal_agent_player/tools/python_exec.py",
-          "beforeSha256": "3ae4add23e722e5b8b5b364b232a7762585218e706d2cd01f6ffd93b9fb6276e",
-          "afterSha256": "067200d7a81a06c55e2e2898d05eaa0388f3daab3b624bc85407ddf5c6836299"
-        },
-        {
-          "path": "mcp-server/src/unreal_agent_player/tools/pie.py",
-          "beforeSha256": "923ded7d04c606cee171b8255cc9280c8e2f1be37a0f872bc4113d245a961b09",
-          "afterSha256": "ec8d8fc297153fd81c6d646627b034e4290a8627f01a2f008edfaf54322bc9c2"
+          "path": "mcp-server/src/unreal_agent_player/transport.py",
+          "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
+          "afterSha256": "fa35d95c4baf9f6bd0cf54f4eb483f45d448412fe6aa4e293db40fe48b3f6716"
         }
       ],
       "notes": [
@@ -120,9 +120,9 @@
     {
       "id": "uap-nexus-strict-status-v2",
       "provider": "unrealagentplayer",
-      "baseCommit": "4ab7a62eb78612c2ec110f683b6e11f5dea62e95",
+      "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
       "file": "patches/uap-nexus-strict-status-v2.patch",
-      "sha256": "94db59a7ae6f044a9547e59c8ee0590ce1383ca8169ad90ff9c2e644411e36e7",
+      "sha256": "a9d88455889adebbdf66048a1fd7a6694baae2268a2806ae10f3fd603db2b1e2",
       "capabilityMarker": {
         "tool": "bridge_status",
         "responseField": "nexus_pie_status_validation",
@@ -135,9 +135,9 @@
       },
       "files": [
         {
-          "path": "mcp-server/src/unreal_agent_player/transport.py",
-          "beforeSha256": "679f823812f742b08ce47d12f0dc3a529cc1300bf18a02567a6a8c4323db5c09",
-          "afterSha256": "f7f6f9a3f3793205e463c0143a85a90596009e85af645f5f52b32ff6e9fe18a2"
+          "path": "mcp-server/src/unreal_agent_player/errors.py",
+          "beforeSha256": "232d6db2fc47f7bac1a128bfe359df1c94688f521b89841b57c884f9c97d3d21",
+          "afterSha256": "76d3ff369ce56a0b3c7e1ed0a9c86b77834de7077e2748481dcf8a8344707888"
         },
         {
           "path": "mcp-server/src/unreal_agent_player/server.py",
@@ -145,24 +145,24 @@
           "afterSha256": "5457511a021f3f9c573d0c62efddc8ee2dac7936ed3ec76745aa13b9b6cbe5e8"
         },
         {
-          "path": "mcp-server/src/unreal_agent_player/tools/status.py",
-          "beforeSha256": "6dc3c5d57abcf1fe1fa6b5d0b77355d8d23ed2832dab1fb985b1b591950a0968",
-          "afterSha256": "bae21ee4be448e2f5e2b818831ee6fcbaa33a2d56eb0af6cc2220222724a2178"
-        },
-        {
-          "path": "mcp-server/src/unreal_agent_player/tools/python_exec.py",
-          "beforeSha256": "3ae4add23e722e5b8b5b364b232a7762585218e706d2cd01f6ffd93b9fb6276e",
-          "afterSha256": "067200d7a81a06c55e2e2898d05eaa0388f3daab3b624bc85407ddf5c6836299"
-        },
-        {
           "path": "mcp-server/src/unreal_agent_player/tools/pie.py",
           "beforeSha256": "923ded7d04c606cee171b8255cc9280c8e2f1be37a0f872bc4113d245a961b09",
           "afterSha256": "6cb0a1ea3aac20d9a1f9497eb59451f8bce7c328160bb5206341460cd85c78e6"
         },
         {
-          "path": "mcp-server/src/unreal_agent_player/errors.py",
-          "beforeSha256": "2b509a2c23fc59b9afb7668ae0438448ebbc37fdd5931fdde72286018db7f67e",
-          "afterSha256": "7ce19c1ba3386c7af197fb97d67d8380031e976bc3c85f3073d21b489e74a503"
+          "path": "mcp-server/src/unreal_agent_player/tools/python_exec.py",
+          "beforeSha256": "f6632bed2977dfc6aa98c7729c0b74f29ba19fe14d8a3763ba5b0ef3b5781399",
+          "afterSha256": "aefd4b65a9b5a2781a90326850add9bb136ab7f6e8ad007d31f3119b78d04c5e"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/status.py",
+          "beforeSha256": "6dc3c5d57abcf1fe1fa6b5d0b77355d8d23ed2832dab1fb985b1b591950a0968",
+          "afterSha256": "bae21ee4be448e2f5e2b818831ee6fcbaa33a2d56eb0af6cc2220222724a2178"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/transport.py",
+          "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
+          "afterSha256": "2a593974e1fbcf14b93aae620ffbefcfa5ad82cee613ab0a4d46ecff9af35a26"
         }
       ],
       "notes": [
@@ -174,9 +174,9 @@
     {
       "id": "ue-mcp-nexus-pagination-count-v1",
       "provider": "ue-mcp",
-      "baseCommit": "da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8",
+      "baseCommit": "1467e17a20360105969895eb26c4369057a03f8b",
       "file": "patches/ue-mcp-nexus-pagination-count.patch",
-      "sha256": "f30d5337b26451bc4b28a3a1f5e98101f0969435b3049e1349b3443b66304bcd",
+      "sha256": "66cea0642b46f732f4d2dc79bcd0688ce6624103bf4443f18f87bcce36365d13",
       "capabilityMarker": {
         "tool": "tools",
         "category": "project",
@@ -186,19 +186,19 @@
       },
       "files": [
         {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Public/HandlerPagination.h",
-          "beforeSha256": "513228e3b9de2513a87acef65f5b1530faddd5c1108b1bac9f23a627917ddbff",
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/BridgeServer.cpp",
+          "beforeSha256": "e4009c108159051da440280603973d98d53b802744810d2ae1647da0c1922269",
+          "afterSha256": "288177360de7c3bd6243132e598c82d5d4526cb28137d2f602f698fe1bd55ad3"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerPagination.h",
+          "beforeSha256": "e34b009a54e4769e008d2befa93b570e597d9f348242c2611bece3d38ac0d382",
           "afterSha256": "5d52a098c34b979a9aed0242ee3e6f6e8da708833f8ede1daa2d26b4428d3fbc"
         },
         {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/BridgeServer.cpp",
-          "beforeSha256": "1d15bd5191328ab31a5f07943b30a67f0ea4a6eb60849eafe641bbbaf6350fe3",
-          "afterSha256": "8a5cddd3f2c4d508d57a2b3b4ce1943a22cb03896ae16d7eadfce7d6c9bc539f"
-        },
-        {
           "path": "src/tools/project/sessions.ts",
-          "beforeSha256": "5f072686401593c13e9c87b3e87e1b5dc07b6f2ab74785dc886f2ec80e434ed6",
-          "afterSha256": "41595ec8d0060645d35f24c4764680227890e54d295d0fd573cd745ff88f4105"
+          "beforeSha256": "8f4f2df62bceff2f9b892989d87d465855fd071b2c98dde4d7aa6f96a7e9692c",
+          "afterSha256": "5a26a17fa785f4b962d144a9312c7dfa58df0989a7e27aa16e55bbcd194e8bcc"
         }
       ],
       "notes": [
@@ -209,9 +209,9 @@
     {
       "id": "uap-nexus-queued-status-v3",
       "provider": "unrealagentplayer",
-      "baseCommit": "4ab7a62eb78612c2ec110f683b6e11f5dea62e95",
+      "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
       "file": "patches/uap-nexus-queued-status-v3.patch",
-      "sha256": "54462a35f8e72ba3af58f09d95d12194e045ae1a3d103267ba461a6243f5049e",
+      "sha256": "750a02f56756ec7b4f5fbf38dc584bf7693e64ac144b58c1b7c2cb905bc34fe6",
       "capabilityMarker": {
         "tool": "bridge_status",
         "responseField": "nexus_pie_status_validation",
@@ -228,18 +228,18 @@
       "files": [
         {
           "path": "Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp",
-          "beforeSha256": "e972df59d723d1628a4d162a024a0909b0f635cb93c58f39a05a0f32ec49c2a1",
-          "afterSha256": "0082327607833e8db8680e12b13e8ba22e8b088eef233a37bc14c8afd913150d"
+          "beforeSha256": "d69c9670fde80a288d868a2bae5d7132ac261f944c874030c8d79295642ea788",
+          "afterSha256": "bd4d931953b693d41d4d6b5461a7eaa360abebe4815c28d9281a8634fafd4e6b"
         },
         {
           "path": "Plugin/Source/UnrealAgentPlayer/Public/UAPAgentSubsystem.h",
-          "beforeSha256": "8890358f40383d62a9de4a74220a5e18102cf1092e5cf76e0a373331e8813aac",
-          "afterSha256": "c31be6e08bf3a1e821cea6d6147b26d65cf03e0a38d4540aad53c58e52ee5cbf"
+          "beforeSha256": "12cd498eacb0d43a8b07104402b78360598f4414c2b55fd862d6a2ec64fc5508",
+          "afterSha256": "ca8bc295847ab7008e8151b868150cf1d7e3f13b0cecb360ba68cbb40fe91c01"
         },
         {
           "path": "mcp-server/src/unreal_agent_player/errors.py",
-          "beforeSha256": "2b509a2c23fc59b9afb7668ae0438448ebbc37fdd5931fdde72286018db7f67e",
-          "afterSha256": "7ce19c1ba3386c7af197fb97d67d8380031e976bc3c85f3073d21b489e74a503"
+          "beforeSha256": "232d6db2fc47f7bac1a128bfe359df1c94688f521b89841b57c884f9c97d3d21",
+          "afterSha256": "76d3ff369ce56a0b3c7e1ed0a9c86b77834de7077e2748481dcf8a8344707888"
         },
         {
           "path": "mcp-server/src/unreal_agent_player/server.py",
@@ -253,8 +253,8 @@
         },
         {
           "path": "mcp-server/src/unreal_agent_player/tools/python_exec.py",
-          "beforeSha256": "3ae4add23e722e5b8b5b364b232a7762585218e706d2cd01f6ffd93b9fb6276e",
-          "afterSha256": "067200d7a81a06c55e2e2898d05eaa0388f3daab3b624bc85407ddf5c6836299"
+          "beforeSha256": "f6632bed2977dfc6aa98c7729c0b74f29ba19fe14d8a3763ba5b0ef3b5781399",
+          "afterSha256": "aefd4b65a9b5a2781a90326850add9bb136ab7f6e8ad007d31f3119b78d04c5e"
         },
         {
           "path": "mcp-server/src/unreal_agent_player/tools/status.py",
@@ -263,8 +263,8 @@
         },
         {
           "path": "mcp-server/src/unreal_agent_player/transport.py",
-          "beforeSha256": "679f823812f742b08ce47d12f0dc3a529cc1300bf18a02567a6a8c4323db5c09",
-          "afterSha256": "09da4e23eec8512f421688e5319ac2bbf7a75050f28e3c2b25e8a77cc08a9007"
+          "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
+          "afterSha256": "d67358b58ec5255d7cb6a23c503fe84b4258d1551447885eb8fc4a0a765bf3f3"
         }
       ],
       "notes": [
@@ -276,9 +276,9 @@
     {
       "id": "uap-nexus-owned-pie-v4",
       "provider": "unrealagentplayer",
-      "baseCommit": "4ab7a62eb78612c2ec110f683b6e11f5dea62e95",
+      "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
       "file": "patches/uap-nexus-owned-pie-v4.patch",
-      "sha256": "cc11432be648d643fe68a4e9b22ec94004c1ce1956e13bacdcc0951f4ab2502c",
+      "sha256": "9d2ea4866972054dc1c2bf505a6d608e91d8365db6ae3e7e766072831267a04e",
       "capabilityMarker": {
         "tool": "bridge_status",
         "responseField": "nexus_pie_ownership",
@@ -293,23 +293,23 @@
       "files": [
         {
           "path": "Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp",
-          "beforeSha256": "e972df59d723d1628a4d162a024a0909b0f635cb93c58f39a05a0f32ec49c2a1",
-          "afterSha256": "6f1fde1be39b0de4a7de4bcab863d779a88870060a761679e1b5bf7ba427bfbe"
+          "beforeSha256": "d69c9670fde80a288d868a2bae5d7132ac261f944c874030c8d79295642ea788",
+          "afterSha256": "48122c02f91b27d5e80dba957c52c9475822e83ab3518bee85aacf19790d406f"
         },
         {
           "path": "Plugin/Source/UnrealAgentPlayer/Public/UAPAgentSubsystem.h",
-          "beforeSha256": "8890358f40383d62a9de4a74220a5e18102cf1092e5cf76e0a373331e8813aac",
-          "afterSha256": "9b49e79f27b9505a25806ddc5cebdd5a463678a97bddae9e62e99dac24c862d1"
+          "beforeSha256": "12cd498eacb0d43a8b07104402b78360598f4414c2b55fd862d6a2ec64fc5508",
+          "afterSha256": "556392325625032c1903feb75a101c59a3f8259f7c04353724927f63bd58e6d7"
         },
         {
           "path": "mcp-server/src/unreal_agent_player/coordination.py",
-          "beforeSha256": "1e636f9920be6bd17971bde8e5cfbfbc2cb0548c93b066c272239dd1fe06d185",
-          "afterSha256": "df73d9121b5b2321a793aaa5da4e1ebf6df4c47727fa5b001951a3f766bbe944"
+          "beforeSha256": "a421c85e9355af64f2b2808c8c281dd782b7d7fb8a0d9c79f36ee86fea3c6477",
+          "afterSha256": "c9af15562619609940f1743e605834c21018592e4c9b6745c90da9b8f927be78"
         },
         {
           "path": "mcp-server/src/unreal_agent_player/errors.py",
-          "beforeSha256": "2b509a2c23fc59b9afb7668ae0438448ebbc37fdd5931fdde72286018db7f67e",
-          "afterSha256": "7ce19c1ba3386c7af197fb97d67d8380031e976bc3c85f3073d21b489e74a503"
+          "beforeSha256": "232d6db2fc47f7bac1a128bfe359df1c94688f521b89841b57c884f9c97d3d21",
+          "afterSha256": "76d3ff369ce56a0b3c7e1ed0a9c86b77834de7077e2748481dcf8a8344707888"
         },
         {
           "path": "mcp-server/src/unreal_agent_player/server.py",
@@ -328,8 +328,8 @@
         },
         {
           "path": "mcp-server/src/unreal_agent_player/tools/python_exec.py",
-          "beforeSha256": "3ae4add23e722e5b8b5b364b232a7762585218e706d2cd01f6ffd93b9fb6276e",
-          "afterSha256": "067200d7a81a06c55e2e2898d05eaa0388f3daab3b624bc85407ddf5c6836299"
+          "beforeSha256": "f6632bed2977dfc6aa98c7729c0b74f29ba19fe14d8a3763ba5b0ef3b5781399",
+          "afterSha256": "aefd4b65a9b5a2781a90326850add9bb136ab7f6e8ad007d31f3119b78d04c5e"
         },
         {
           "path": "mcp-server/src/unreal_agent_player/tools/status.py",
@@ -338,8 +338,8 @@
         },
         {
           "path": "mcp-server/src/unreal_agent_player/transport.py",
-          "beforeSha256": "679f823812f742b08ce47d12f0dc3a529cc1300bf18a02567a6a8c4323db5c09",
-          "afterSha256": "a9ff26b63b3da282d56240bf9ede51e6f0713d6041100ded98ae9ea0277c3a65"
+          "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
+          "afterSha256": "9433466cf9516356cca2efcb69ea7fde2956904b2baef978c822ea832d14125e"
         }
       ],
       "notes": [
@@ -350,9 +350,9 @@
     {
       "id": "hayba-nexus-material-receipt-v2",
       "provider": "hayba",
-      "baseCommit": "b69ed11011f89aed3c444a50bd2331b99551c777",
+      "baseCommit": "caab53aa02100ad26c63d8d9cc655cd471b1b918",
       "file": "patches/hayba-nexus-material-receipt-v2.patch",
-      "sha256": "26fcc993736bd496c4d14ff91ec0c2b4043e85f0165ef342ac3b5ad9dcac04e9",
+      "sha256": "00124c653420d05f151ca17723865e9ab3c7f357c7ca9bc0d21dca4d0dfc42b5",
       "capabilityMarker": {
         "tool": "material_nexus_identity",
         "responseField": "nexus_material_receipt_version",
@@ -361,8 +361,8 @@
       "files": [
         {
           "path": "mcp-tools/hayba-mcp/src/tools/index.ts",
-          "beforeSha256": "71c5833bf97f50be9cc56c1d8313bb1261287656918e1696d74f2df45343ed59",
-          "afterSha256": "f5cc83dd7c17f2454ecce14c0ffc872d87774b752d44fd47051c0249f91da978"
+          "beforeSha256": "1cd24708450d707c2bf4025c9ea00544409247785a2589154c3bdae3b7141dfd",
+          "afterSha256": "ec770c5b08579c6ef1bc5359751936ce03cf0529e385da5fc7f155dc6dd2305b"
         },
         {
           "path": "mcp-tools/hayba-mcp/src/tools/material/material-set-param.ts",
@@ -371,18 +371,18 @@
         },
         {
           "path": "mcp-tools/hayba-mcp/src/tools/tool-executor.ts",
-          "beforeSha256": "78af1004a65ba5d08f4c987dafcfe3849dd6ce2919193db91485cece80a8214e",
-          "afterSha256": "de044e731def922dadf84b4305786794f46462fbd5662697b2a502ca2073e169"
+          "beforeSha256": "2712a8b2428522121464267cbb496622695c3834561143327c051982d27bb65c",
+          "afterSha256": "8b38b0713b1673b90efec566c68ed49f296b6123c67939fac2c12194191cb67e"
         },
         {
           "path": "unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/HaybaMCPCommandSets.h",
-          "beforeSha256": "79413062f067ded91887501d46fadd8b55840deebd3153247611185c6f0f3f4b",
-          "afterSha256": "2053babb975bc9d491d47777476fbc1bfc1bd66f31effc3adb6fd08f89f7f52f"
+          "beforeSha256": "b306b38e2c4b415340c4854db3249f97730fecc19ffce90a5b0f8399c65b4dd7",
+          "afterSha256": "270bee80a724b2e0538042fcba27c90f72391c34f948691b0c12c7b1a621ac05"
         },
         {
           "path": "unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/handlers/HaybaMCPMaterialHandler.cpp",
-          "beforeSha256": "cb58d6c09497fb6afedf7d9a073d2cfe85a3b5395febab79bc266af403db86e6",
-          "afterSha256": "efb5b108b8fea4e23f91834ace48b56159a05d1840d411e2d56dbd5824924474"
+          "beforeSha256": "28a5e03bb959bf8a3d9be17b7e7da5d923906b5b05b4171d2479e22726298967",
+          "afterSha256": "a4fc597074570ec0f1976f7df43c241d952db81848267f78fb27b63b3bad315a"
         }
       ],
       "notes": [
@@ -393,9 +393,9 @@
     {
       "id": "ue-mcp-nexus-guarded-save-v2",
       "provider": "ue-mcp",
-      "baseCommit": "da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8",
+      "baseCommit": "1467e17a20360105969895eb26c4369057a03f8b",
       "file": "patches/ue-mcp-nexus-guarded-save-v2.patch",
-      "sha256": "c4346aa9349d9950347762be28bda8b20f2a17f0aea5d6cd288a2eb8a8b5040d",
+      "sha256": "a5f9a7ba0f7e999992cc05e1bf336980ed0704df7f60a7655f9e08529a8d43c5",
       "capabilityMarker": {
         "tool": "tools",
         "category": "project",
@@ -409,43 +409,43 @@
       "files": [
         {
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/BridgeServer.cpp",
-          "beforeSha256": "1d15bd5191328ab31a5f07943b30a67f0ea4a6eb60849eafe641bbbaf6350fe3",
-          "afterSha256": "f497dae6b6f1610791d2ade07c2316c65d6314d26066f72256d143d906dd8337"
+          "beforeSha256": "e4009c108159051da440280603973d98d53b802744810d2ae1647da0c1922269",
+          "afterSha256": "0316aeb17b2fc4499ac427d33592b93bbef6cc7e48a65ad73e6e9339a8a45a0b"
         },
         {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
-          "beforeSha256": "c04ea480d71190ea720885d6adcaf960ec7a6042e3c4beb471608e1a32827ea3",
-          "afterSha256": "105c61cd7ed911de8f9e017ed3e6f3817de0f933189e494df9c551e6b1a31464"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp",
-          "beforeSha256": "817cb9fca518426af9a51c095d0f5a09a6c3f2707299ccc21d7406e201398e81",
-          "afterSha256": "b92f261a7c1e499d74e1cf0d6dd8d1cd514777590967da6dcf832027a2263020"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
-          "beforeSha256": "484c986163635c0470508c2cf0841be6e3989ea1c5e9595e2413f98f70e5bdc5",
-          "afterSha256": "6dde0bc56837f5653afed1c6325ac6e4b9dbbe3d4e1cfe052e452f39a8edc3b0"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Public/HandlerPagination.h",
-          "beforeSha256": "513228e3b9de2513a87acef65f5b1530faddd5c1108b1bac9f23a627917ddbff",
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerPagination.h",
+          "beforeSha256": "e34b009a54e4769e008d2befa93b570e597d9f348242c2611bece3d38ac0d382",
           "afterSha256": "5d52a098c34b979a9aed0242ee3e6f6e8da708833f8ede1daa2d26b4428d3fbc"
         },
         {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
+          "beforeSha256": "eb84161847538a74e00431d155ac3e3a915993dec7b451446b9d47481dbc82d7",
+          "afterSha256": "2b6bfab71d2a3515e47e5d8578560f35b264de6026d0bb48d81a4c6720f56132"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp",
+          "beforeSha256": "a5faf26b1a08687cae831e5e4fa9aeb6f407cea79c1c52932ea0b5ea87da970b",
+          "afterSha256": "fa84d85c7370762f33ff7e7a0650faa789f77dce2e4184c6ac6faa0e12e0d665"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
+          "beforeSha256": "3e0bf05607ee06fa73312f769714529729f14ab4e1838b5a0ad619203f67f5ea",
+          "afterSha256": "e4aec1660aa2aac13f353535e79dc1c1ec86ef444031cb051fa39394b44bffa2"
+        },
+        {
           "path": "src/tools/project/sessions.ts",
-          "beforeSha256": "5f072686401593c13e9c87b3e87e1b5dc07b6f2ab74785dc886f2ec80e434ed6",
-          "afterSha256": "41595ec8d0060645d35f24c4764680227890e54d295d0fd573cd745ff88f4105"
+          "beforeSha256": "8f4f2df62bceff2f9b892989d87d465855fd071b2c98dde4d7aa6f96a7e9692c",
+          "afterSha256": "5a26a17fa785f4b962d144a9312c7dfa58df0989a7e27aa16e55bbcd194e8bcc"
         },
         {
           "path": "src/tools/specs/level.generated.ts",
-          "beforeSha256": "46d58f92c1da9a71cc150ffbe7957ea5314361f25e9c774abff655821baa69c6",
-          "afterSha256": "5aafaba305aaf767b4ede6af1e48d45683ab3bf944bf66b065b9a032f0afefc4"
+          "beforeSha256": "ea45b33054efd4ddc4835da50bfe952f0efd1045af99ec1cb55eec69d40f4dcc",
+          "afterSha256": "97806b22bd33b5f4005d70e70411628a5bb22555fa6ed1f814fce53422d6cd84"
         },
         {
           "path": "tests/golden/handler-specs.json",
-          "beforeSha256": "04dbf5ecaf14c7450eee39a4e08bfc04f4f478f07053d49f9bdaa90d6e3aeec7",
-          "afterSha256": "28edb7b955c9ac644a10d436b88eff14aa24481c9473b6f4741b80a8ae9812ed"
+          "beforeSha256": "9395b234a0b67a7a5345213d82952348a5725255a2ddfda60c9b2017fbbe2d89",
+          "afterSha256": "ee062489406adb02cefa2b843bc73b2435590b1f914d6c8679ce793a216c1ace"
         }
       ],
       "notes": [
@@ -456,9 +456,9 @@
     {
       "id": "ue-mcp-nexus-direct-pie-v1",
       "provider": "ue-mcp",
-      "baseCommit": "da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8",
+      "baseCommit": "1467e17a20360105969895eb26c4369057a03f8b",
       "file": "patches/ue-mcp-nexus-direct-pie-v1.patch",
-      "sha256": "c5a4fdc73eb1f13dff65e42e8b1ce9af2a003e749bdf706728065d0a9a45a535",
+      "sha256": "69940f6d2e7731a77cb104747d5dcee021de6555a6f2113d32192a8eea48d522",
       "capabilityMarker": {
         "tool": "tools",
         "responseField": "bridgeProtocol.features",
@@ -471,68 +471,68 @@
       "files": [
         {
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/BridgeServer.cpp",
-          "beforeSha256": "1d15bd5191328ab31a5f07943b30a67f0ea4a6eb60849eafe641bbbaf6350fe3",
-          "afterSha256": "98ff7e477f039b4d66ecc9c5517bd79583a8ee79ef40d6907955710add3d0147"
+          "beforeSha256": "e4009c108159051da440280603973d98d53b802744810d2ae1647da0c1922269",
+          "afterSha256": "a43cbeb6c8af53567a4e24b7e96282c39cb7a8e41ef8184f0d21a6ea0ccd8af1"
         },
         {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp",
-          "beforeSha256": "23cfaffa1e319875d423190b65321026a3043d3e13703e1db00c01e66e8a9dc4",
-          "afterSha256": "f7b3fcec3cf9b40fe13f8ea907b09346fdc2da43fad500a97f4a65ddf3fa1d1d"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.h",
-          "beforeSha256": "4e6580a4d2efe188f2b7b089959961c93054ed899bfbc6c4dd494171b1a09636",
-          "afterSha256": "b87ebb61cb5860607367c1c5dc68f4d4325917680946db93b128edbd84aadb6a"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
-          "beforeSha256": "c04ea480d71190ea720885d6adcaf960ec7a6042e3c4beb471608e1a32827ea3",
-          "afterSha256": "105c61cd7ed911de8f9e017ed3e6f3817de0f933189e494df9c551e6b1a31464"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp",
-          "beforeSha256": "817cb9fca518426af9a51c095d0f5a09a6c3f2707299ccc21d7406e201398e81",
-          "afterSha256": "b92f261a7c1e499d74e1cf0d6dd8d1cd514777590967da6dcf832027a2263020"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
-          "beforeSha256": "484c986163635c0470508c2cf0841be6e3989ea1c5e9595e2413f98f70e5bdc5",
-          "afterSha256": "6dde0bc56837f5653afed1c6325ac6e4b9dbbe3d4e1cfe052e452f39a8edc3b0"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Public/HandlerPagination.h",
-          "beforeSha256": "513228e3b9de2513a87acef65f5b1530faddd5c1108b1bac9f23a627917ddbff",
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerPagination.h",
+          "beforeSha256": "e34b009a54e4769e008d2befa93b570e597d9f348242c2611bece3d38ac0d382",
           "afterSha256": "5d52a098c34b979a9aed0242ee3e6f6e8da708833f8ede1daa2d26b4428d3fbc"
         },
         {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp",
+          "beforeSha256": "61142069bd62c2520e565e1d5cf7f4dd0022981f0112620340cde7d4754ec348",
+          "afterSha256": "8a0a9cdda2c26d70f4b99feb025e5962df18638942c8feb2c015b866ac40a23e"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.h",
+          "beforeSha256": "f2e70f8d38c6a77b76496c82cd369ace1a91c68105bff5399ddfd7fdb0a03f0d",
+          "afterSha256": "ea8f15abfccc05c415f15468e9c51e541afe038c17dabf9153c01db91c51a3b8"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
+          "beforeSha256": "eb84161847538a74e00431d155ac3e3a915993dec7b451446b9d47481dbc82d7",
+          "afterSha256": "2b6bfab71d2a3515e47e5d8578560f35b264de6026d0bb48d81a4c6720f56132"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp",
+          "beforeSha256": "a5faf26b1a08687cae831e5e4fa9aeb6f407cea79c1c52932ea0b5ea87da970b",
+          "afterSha256": "fa84d85c7370762f33ff7e7a0650faa789f77dce2e4184c6ac6faa0e12e0d665"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
+          "beforeSha256": "3e0bf05607ee06fa73312f769714529729f14ab4e1838b5a0ad619203f67f5ea",
+          "afterSha256": "e4aec1660aa2aac13f353535e79dc1c1ec86ef444031cb051fa39394b44bffa2"
+        },
+        {
           "path": "src/bridge/bridge.ts",
-          "beforeSha256": "2ea80cbcc903f8db3b6be079ac7c62f42e1f0aeed7e3b79d1210a32ec4ad16f6",
-          "afterSha256": "cb43b0508f5343d00419c9268301edf8c15f7b4df26e129118a49fd0d847d8f8"
+          "beforeSha256": "bda3ee142027f5de3f34c5896d391a14c78a3c93d3f9e220d9a2219ad85ffa9a",
+          "afterSha256": "3280f2b3f3ae57742f3923b7aa3ee878fc5fa374b0c5badfda475e6696e3584e"
         },
         {
           "path": "src/tools/editor.ts",
-          "beforeSha256": "b230c0a5153ecf1d56cdc2b2e1a144e9669fe55e59821b1d154ca481ed135b73",
-          "afterSha256": "411660c1f13f5dc6c9cba5a6afec53e6200e3af8b0dd34329feae61d1bcea348"
+          "beforeSha256": "790b37fb7b1d2cb0680c525824c0806118d4f8edfbb5ef42d046405e64f43b4b",
+          "afterSha256": "91d4b500a6efa075e23efc96f50877f60e6c7e4104d8c962994bdd68999b7cb0"
         },
         {
           "path": "src/tools/project/sessions.ts",
-          "beforeSha256": "5f072686401593c13e9c87b3e87e1b5dc07b6f2ab74785dc886f2ec80e434ed6",
-          "afterSha256": "41595ec8d0060645d35f24c4764680227890e54d295d0fd573cd745ff88f4105"
+          "beforeSha256": "8f4f2df62bceff2f9b892989d87d465855fd071b2c98dde4d7aa6f96a7e9692c",
+          "afterSha256": "5a26a17fa785f4b962d144a9312c7dfa58df0989a7e27aa16e55bbcd194e8bcc"
         },
         {
           "path": "src/tools/specs/editor.generated.ts",
-          "beforeSha256": "c0ea5496c537d56fdb12ccf7b5cc34eedc568a584ec1e36572be1c0d1a22021f",
-          "afterSha256": "63a29ff0d1d685a68075660cfd681728344b090a7b880515d83dc7d3ab0b0157"
+          "beforeSha256": "4cb02a39ef2f6019884dbf313cdaf35a4ede7e7b823afe10ccd834309d779f17",
+          "afterSha256": "ce22ee31f24fc247d5af6d8881aaeb9313edc4fc032c0fd747aa533350def9cf"
         },
         {
           "path": "src/tools/specs/level.generated.ts",
-          "beforeSha256": "46d58f92c1da9a71cc150ffbe7957ea5314361f25e9c774abff655821baa69c6",
-          "afterSha256": "5aafaba305aaf767b4ede6af1e48d45683ab3bf944bf66b065b9a032f0afefc4"
+          "beforeSha256": "ea45b33054efd4ddc4835da50bfe952f0efd1045af99ec1cb55eec69d40f4dcc",
+          "afterSha256": "97806b22bd33b5f4005d70e70411628a5bb22555fa6ed1f814fce53422d6cd84"
         },
         {
           "path": "tests/golden/handler-specs.json",
-          "beforeSha256": "04dbf5ecaf14c7450eee39a4e08bfc04f4f478f07053d49f9bdaa90d6e3aeec7",
-          "afterSha256": "bfa21064725069f6734c9017ee4b9ddcae5b2ae30e68b37d07795f69f11bc54b"
+          "beforeSha256": "9395b234a0b67a7a5345213d82952348a5725255a2ddfda60c9b2017fbbe2d89",
+          "afterSha256": "08ed21d8fe143be24ab7667aa0ae4181c3887aa3587b43b729caa33c490f4ef8"
         }
       ],
       "notes": [
@@ -543,9 +543,9 @@
     {
       "id": "ue-mcp-nexus-owned-hold-v1",
       "provider": "ue-mcp",
-      "baseCommit": "da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8",
+      "baseCommit": "1467e17a20360105969895eb26c4369057a03f8b",
       "file": "patches/ue-mcp-nexus-owned-hold-v1.patch",
-      "sha256": "199a0b9822aaa5afb8e7f3fe31e1922373bd66cb21eac44f5c89cdb48ede7941",
+      "sha256": "a594c0fbad624990e1edd736f28868d91f815c1e2d38acd5bf130f405fde3f3a",
       "capabilityMarker": {
         "tool": "tools",
         "responseField": "bridgeProtocol.features",
@@ -559,88 +559,88 @@
       "files": [
         {
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/BridgeServer.cpp",
-          "beforeSha256": "1d15bd5191328ab31a5f07943b30a67f0ea4a6eb60849eafe641bbbaf6350fe3",
-          "afterSha256": "eaae484ffe543e6f0bd5b7aecd36ed7201ad273d01192f28bd71322088a8ad15"
+          "beforeSha256": "e4009c108159051da440280603973d98d53b802744810d2ae1647da0c1922269",
+          "afterSha256": "1b28a2e69be683166b88e661af343c9ec3ec994936df42aa6a5e9451365506e1"
         },
         {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp",
-          "beforeSha256": "23cfaffa1e319875d423190b65321026a3043d3e13703e1db00c01e66e8a9dc4",
-          "afterSha256": "f7b3fcec3cf9b40fe13f8ea907b09346fdc2da43fad500a97f4a65ddf3fa1d1d"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.h",
-          "beforeSha256": "4e6580a4d2efe188f2b7b089959961c93054ed899bfbc6c4dd494171b1a09636",
-          "afterSha256": "b87ebb61cb5860607367c1c5dc68f4d4325917680946db93b128edbd84aadb6a"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
-          "beforeSha256": "c04ea480d71190ea720885d6adcaf960ec7a6042e3c4beb471608e1a32827ea3",
-          "afterSha256": "105c61cd7ed911de8f9e017ed3e6f3817de0f933189e494df9c551e6b1a31464"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp",
-          "beforeSha256": "817cb9fca518426af9a51c095d0f5a09a6c3f2707299ccc21d7406e201398e81",
-          "afterSha256": "b92f261a7c1e499d74e1cf0d6dd8d1cd514777590967da6dcf832027a2263020"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
-          "beforeSha256": "484c986163635c0470508c2cf0841be6e3989ea1c5e9595e2413f98f70e5bdc5",
-          "afterSha256": "6dde0bc56837f5653afed1c6325ac6e4b9dbbe3d4e1cfe052e452f39a8edc3b0"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers.cpp",
-          "beforeSha256": "27911fd8b79db9ce5b92d54838cc121e8995d248a113295c09ca259d527dcb7f",
-          "afterSha256": "05776582b7280ddc2b5766725a1c689512eed68d74b94700f3cbc27f9f4c04b2"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers_InputInject.cpp",
-          "beforeSha256": "ce834b0b695da854b4cd594836ebfe3c11d1030af230357ca13e89d5992f04b6",
-          "afterSha256": "34099e89315ec9374af52d5247d3262b40570492b897f4e66ff373fd1097b7fb"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Public/HandlerPagination.h",
-          "beforeSha256": "513228e3b9de2513a87acef65f5b1530faddd5c1108b1bac9f23a627917ddbff",
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerPagination.h",
+          "beforeSha256": "e34b009a54e4769e008d2befa93b570e597d9f348242c2611bece3d38ac0d382",
           "afterSha256": "5d52a098c34b979a9aed0242ee3e6f6e8da708833f8ede1daa2d26b4428d3fbc"
         },
         {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp",
+          "beforeSha256": "61142069bd62c2520e565e1d5cf7f4dd0022981f0112620340cde7d4754ec348",
+          "afterSha256": "8a0a9cdda2c26d70f4b99feb025e5962df18638942c8feb2c015b866ac40a23e"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.h",
+          "beforeSha256": "f2e70f8d38c6a77b76496c82cd369ace1a91c68105bff5399ddfd7fdb0a03f0d",
+          "afterSha256": "ea8f15abfccc05c415f15468e9c51e541afe038c17dabf9153c01db91c51a3b8"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
+          "beforeSha256": "eb84161847538a74e00431d155ac3e3a915993dec7b451446b9d47481dbc82d7",
+          "afterSha256": "2b6bfab71d2a3515e47e5d8578560f35b264de6026d0bb48d81a4c6720f56132"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp",
+          "beforeSha256": "a5faf26b1a08687cae831e5e4fa9aeb6f407cea79c1c52932ea0b5ea87da970b",
+          "afterSha256": "fa84d85c7370762f33ff7e7a0650faa789f77dce2e4184c6ac6faa0e12e0d665"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
+          "beforeSha256": "3e0bf05607ee06fa73312f769714529729f14ab4e1838b5a0ad619203f67f5ea",
+          "afterSha256": "e4aec1660aa2aac13f353535e79dc1c1ec86ef444031cb051fa39394b44bffa2"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers.cpp",
+          "beforeSha256": "a4639ee68e35cad53d9e3f1b9bc278c25005ea6021a0cb69af208ae0a3aefb53",
+          "afterSha256": "c439fcdae4cd27459a8c87a940625294914737136c79cc3822dffdceb8337d08"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers_InputInject.cpp",
+          "beforeSha256": "5f104a98a2d57bc3017eefd2be77bbda04c7f2ec63b4af6becfbcd45586d3b1f",
+          "afterSha256": "d2e416c8ac75b00f3e6b0647bba08a04e90acc3e9316619b588119ad4d94eb55"
+        },
+        {
           "path": "src/bridge/bridge.ts",
-          "beforeSha256": "2ea80cbcc903f8db3b6be079ac7c62f42e1f0aeed7e3b79d1210a32ec4ad16f6",
-          "afterSha256": "cb43b0508f5343d00419c9268301edf8c15f7b4df26e129118a49fd0d847d8f8"
+          "beforeSha256": "bda3ee142027f5de3f34c5896d391a14c78a3c93d3f9e220d9a2219ad85ffa9a",
+          "afterSha256": "3280f2b3f3ae57742f3923b7aa3ee878fc5fa374b0c5badfda475e6696e3584e"
         },
         {
           "path": "src/tools/editor.ts",
-          "beforeSha256": "b230c0a5153ecf1d56cdc2b2e1a144e9669fe55e59821b1d154ca481ed135b73",
-          "afterSha256": "411660c1f13f5dc6c9cba5a6afec53e6200e3af8b0dd34329feae61d1bcea348"
+          "beforeSha256": "790b37fb7b1d2cb0680c525824c0806118d4f8edfbb5ef42d046405e64f43b4b",
+          "afterSha256": "91d4b500a6efa075e23efc96f50877f60e6c7e4104d8c962994bdd68999b7cb0"
         },
         {
           "path": "src/tools/pie.ts",
-          "beforeSha256": "8f7cdb896deec4e0e1cd27136167e411970b78038e495667ddce00d88c23275e",
-          "afterSha256": "46ef9b7f13b7e7017c15d6016567727a1ccb1b279a0dd1dc182760cc05ea6a9b"
+          "beforeSha256": "a878055c8196fda3aa0ad624d0f57c80190c0b8f41c5ceaebcde53435a83597c",
+          "afterSha256": "7a0b00e49ab106ef66ca6e40b4cfed1176c5f776ae3eb867f597fa083fc19223"
         },
         {
           "path": "src/tools/project/sessions.ts",
-          "beforeSha256": "5f072686401593c13e9c87b3e87e1b5dc07b6f2ab74785dc886f2ec80e434ed6",
-          "afterSha256": "41595ec8d0060645d35f24c4764680227890e54d295d0fd573cd745ff88f4105"
+          "beforeSha256": "8f4f2df62bceff2f9b892989d87d465855fd071b2c98dde4d7aa6f96a7e9692c",
+          "afterSha256": "5a26a17fa785f4b962d144a9312c7dfa58df0989a7e27aa16e55bbcd194e8bcc"
         },
         {
           "path": "src/tools/specs/editor.generated.ts",
-          "beforeSha256": "c0ea5496c537d56fdb12ccf7b5cc34eedc568a584ec1e36572be1c0d1a22021f",
-          "afterSha256": "63a29ff0d1d685a68075660cfd681728344b090a7b880515d83dc7d3ab0b0157"
+          "beforeSha256": "4cb02a39ef2f6019884dbf313cdaf35a4ede7e7b823afe10ccd834309d779f17",
+          "afterSha256": "ce22ee31f24fc247d5af6d8881aaeb9313edc4fc032c0fd747aa533350def9cf"
         },
         {
           "path": "src/tools/specs/level.generated.ts",
-          "beforeSha256": "46d58f92c1da9a71cc150ffbe7957ea5314361f25e9c774abff655821baa69c6",
-          "afterSha256": "5aafaba305aaf767b4ede6af1e48d45683ab3bf944bf66b065b9a032f0afefc4"
+          "beforeSha256": "ea45b33054efd4ddc4835da50bfe952f0efd1045af99ec1cb55eec69d40f4dcc",
+          "afterSha256": "97806b22bd33b5f4005d70e70411628a5bb22555fa6ed1f814fce53422d6cd84"
         },
         {
           "path": "src/tools/specs/pie.generated.ts",
-          "beforeSha256": "92c5ff95e741672ec4c14977edb32f9f08a5cdd335f9431ab45b6e14bf2ad5f0",
-          "afterSha256": "b10bb8b608ccf7fe7adf1336e890b46ca1341c0756691811353697b66c80163f"
+          "beforeSha256": "d21d8cf71f211a42170d721bfa6caf92064ee4c5fd0ad1bd5afd1c48db7167a8",
+          "afterSha256": "ae5a388017a83cf2ffb7a15af476d31517183f340ee2992fd2f50d0aaeb04dde"
         },
         {
           "path": "tests/golden/handler-specs.json",
-          "beforeSha256": "04dbf5ecaf14c7450eee39a4e08bfc04f4f478f07053d49f9bdaa90d6e3aeec7",
-          "afterSha256": "6cc0932a95d1821bc267661e8118e15f023344d372159e07be3b6159d5dcc494"
+          "beforeSha256": "9395b234a0b67a7a5345213d82952348a5725255a2ddfda60c9b2017fbbe2d89",
+          "afterSha256": "09f2b094df5dc8b68b0f620038002cbdb3f6ddc31bda40a45b60a8b78c815817"
         }
       ],
       "notes": [
@@ -700,9 +700,9 @@
     {
       "id": "ue-mcp-nexus-checked-delete-v1",
       "provider": "ue-mcp",
-      "baseCommit": "da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8",
+      "baseCommit": "1467e17a20360105969895eb26c4369057a03f8b",
       "file": "patches/ue-mcp-nexus-checked-delete-v1.patch",
-      "sha256": "9f00e258cb14495afed83a49efeae4accc5c8fdd1bf1535525cd2de49c4095b7",
+      "sha256": "98c50ec40105c452c1b2dca928ef974d6a927793f1497d11d46786c1c3d79935",
       "capabilityMarker": {
         "tool": "tools",
         "responseField": "bridgeProtocol.features",
@@ -717,88 +717,88 @@
       "files": [
         {
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/BridgeServer.cpp",
-          "beforeSha256": "1d15bd5191328ab31a5f07943b30a67f0ea4a6eb60849eafe641bbbaf6350fe3",
-          "afterSha256": "107c7b8b3bf74e1eb76c0af96b145599c238b9237713aa6bc26a589acbff6898"
+          "beforeSha256": "e4009c108159051da440280603973d98d53b802744810d2ae1647da0c1922269",
+          "afterSha256": "184713f5129e50fb4db4a4f2d420b127cae6b36b53d28accb4077d088e25734d"
         },
         {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp",
-          "beforeSha256": "23cfaffa1e319875d423190b65321026a3043d3e13703e1db00c01e66e8a9dc4",
-          "afterSha256": "f7b3fcec3cf9b40fe13f8ea907b09346fdc2da43fad500a97f4a65ddf3fa1d1d"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.h",
-          "beforeSha256": "4e6580a4d2efe188f2b7b089959961c93054ed899bfbc6c4dd494171b1a09636",
-          "afterSha256": "b87ebb61cb5860607367c1c5dc68f4d4325917680946db93b128edbd84aadb6a"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
-          "beforeSha256": "c04ea480d71190ea720885d6adcaf960ec7a6042e3c4beb471608e1a32827ea3",
-          "afterSha256": "5e14bf0cd43448f929ffa5b04d1a083eb2f300df99fc3709b35f8459a8fb2a1b"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp",
-          "beforeSha256": "817cb9fca518426af9a51c095d0f5a09a6c3f2707299ccc21d7406e201398e81",
-          "afterSha256": "b92f261a7c1e499d74e1cf0d6dd8d1cd514777590967da6dcf832027a2263020"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
-          "beforeSha256": "484c986163635c0470508c2cf0841be6e3989ea1c5e9595e2413f98f70e5bdc5",
-          "afterSha256": "6dde0bc56837f5653afed1c6325ac6e4b9dbbe3d4e1cfe052e452f39a8edc3b0"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers.cpp",
-          "beforeSha256": "27911fd8b79db9ce5b92d54838cc121e8995d248a113295c09ca259d527dcb7f",
-          "afterSha256": "05776582b7280ddc2b5766725a1c689512eed68d74b94700f3cbc27f9f4c04b2"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers_InputInject.cpp",
-          "beforeSha256": "ce834b0b695da854b4cd594836ebfe3c11d1030af230357ca13e89d5992f04b6",
-          "afterSha256": "34099e89315ec9374af52d5247d3262b40570492b897f4e66ff373fd1097b7fb"
-        },
-        {
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Public/HandlerPagination.h",
-          "beforeSha256": "513228e3b9de2513a87acef65f5b1530faddd5c1108b1bac9f23a627917ddbff",
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerPagination.h",
+          "beforeSha256": "e34b009a54e4769e008d2befa93b570e597d9f348242c2611bece3d38ac0d382",
           "afterSha256": "5d52a098c34b979a9aed0242ee3e6f6e8da708833f8ede1daa2d26b4428d3fbc"
         },
         {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp",
+          "beforeSha256": "61142069bd62c2520e565e1d5cf7f4dd0022981f0112620340cde7d4754ec348",
+          "afterSha256": "8a0a9cdda2c26d70f4b99feb025e5962df18638942c8feb2c015b866ac40a23e"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.h",
+          "beforeSha256": "f2e70f8d38c6a77b76496c82cd369ace1a91c68105bff5399ddfd7fdb0a03f0d",
+          "afterSha256": "ea8f15abfccc05c415f15468e9c51e541afe038c17dabf9153c01db91c51a3b8"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
+          "beforeSha256": "eb84161847538a74e00431d155ac3e3a915993dec7b451446b9d47481dbc82d7",
+          "afterSha256": "9c2f72f76e4e68ebb4370c8e1242f23e50dd5e4ccaa4dc7229dde13ddc453477"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp",
+          "beforeSha256": "a5faf26b1a08687cae831e5e4fa9aeb6f407cea79c1c52932ea0b5ea87da970b",
+          "afterSha256": "fa84d85c7370762f33ff7e7a0650faa789f77dce2e4184c6ac6faa0e12e0d665"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
+          "beforeSha256": "3e0bf05607ee06fa73312f769714529729f14ab4e1838b5a0ad619203f67f5ea",
+          "afterSha256": "e4aec1660aa2aac13f353535e79dc1c1ec86ef444031cb051fa39394b44bffa2"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers.cpp",
+          "beforeSha256": "a4639ee68e35cad53d9e3f1b9bc278c25005ea6021a0cb69af208ae0a3aefb53",
+          "afterSha256": "c439fcdae4cd27459a8c87a940625294914737136c79cc3822dffdceb8337d08"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers_InputInject.cpp",
+          "beforeSha256": "5f104a98a2d57bc3017eefd2be77bbda04c7f2ec63b4af6becfbcd45586d3b1f",
+          "afterSha256": "d2e416c8ac75b00f3e6b0647bba08a04e90acc3e9316619b588119ad4d94eb55"
+        },
+        {
           "path": "src/bridge/bridge.ts",
-          "beforeSha256": "2ea80cbcc903f8db3b6be079ac7c62f42e1f0aeed7e3b79d1210a32ec4ad16f6",
-          "afterSha256": "cb43b0508f5343d00419c9268301edf8c15f7b4df26e129118a49fd0d847d8f8"
+          "beforeSha256": "bda3ee142027f5de3f34c5896d391a14c78a3c93d3f9e220d9a2219ad85ffa9a",
+          "afterSha256": "3280f2b3f3ae57742f3923b7aa3ee878fc5fa374b0c5badfda475e6696e3584e"
         },
         {
           "path": "src/tools/editor.ts",
-          "beforeSha256": "b230c0a5153ecf1d56cdc2b2e1a144e9669fe55e59821b1d154ca481ed135b73",
-          "afterSha256": "411660c1f13f5dc6c9cba5a6afec53e6200e3af8b0dd34329feae61d1bcea348"
+          "beforeSha256": "790b37fb7b1d2cb0680c525824c0806118d4f8edfbb5ef42d046405e64f43b4b",
+          "afterSha256": "91d4b500a6efa075e23efc96f50877f60e6c7e4104d8c962994bdd68999b7cb0"
         },
         {
           "path": "src/tools/pie.ts",
-          "beforeSha256": "8f7cdb896deec4e0e1cd27136167e411970b78038e495667ddce00d88c23275e",
-          "afterSha256": "46ef9b7f13b7e7017c15d6016567727a1ccb1b279a0dd1dc182760cc05ea6a9b"
+          "beforeSha256": "a878055c8196fda3aa0ad624d0f57c80190c0b8f41c5ceaebcde53435a83597c",
+          "afterSha256": "7a0b00e49ab106ef66ca6e40b4cfed1176c5f776ae3eb867f597fa083fc19223"
         },
         {
           "path": "src/tools/project/sessions.ts",
-          "beforeSha256": "5f072686401593c13e9c87b3e87e1b5dc07b6f2ab74785dc886f2ec80e434ed6",
-          "afterSha256": "41595ec8d0060645d35f24c4764680227890e54d295d0fd573cd745ff88f4105"
+          "beforeSha256": "8f4f2df62bceff2f9b892989d87d465855fd071b2c98dde4d7aa6f96a7e9692c",
+          "afterSha256": "5a26a17fa785f4b962d144a9312c7dfa58df0989a7e27aa16e55bbcd194e8bcc"
         },
         {
           "path": "src/tools/specs/editor.generated.ts",
-          "beforeSha256": "c0ea5496c537d56fdb12ccf7b5cc34eedc568a584ec1e36572be1c0d1a22021f",
-          "afterSha256": "63a29ff0d1d685a68075660cfd681728344b090a7b880515d83dc7d3ab0b0157"
+          "beforeSha256": "4cb02a39ef2f6019884dbf313cdaf35a4ede7e7b823afe10ccd834309d779f17",
+          "afterSha256": "ce22ee31f24fc247d5af6d8881aaeb9313edc4fc032c0fd747aa533350def9cf"
         },
         {
           "path": "src/tools/specs/level.generated.ts",
-          "beforeSha256": "46d58f92c1da9a71cc150ffbe7957ea5314361f25e9c774abff655821baa69c6",
-          "afterSha256": "5aafaba305aaf767b4ede6af1e48d45683ab3bf944bf66b065b9a032f0afefc4"
+          "beforeSha256": "ea45b33054efd4ddc4835da50bfe952f0efd1045af99ec1cb55eec69d40f4dcc",
+          "afterSha256": "97806b22bd33b5f4005d70e70411628a5bb22555fa6ed1f814fce53422d6cd84"
         },
         {
           "path": "src/tools/specs/pie.generated.ts",
-          "beforeSha256": "92c5ff95e741672ec4c14977edb32f9f08a5cdd335f9431ab45b6e14bf2ad5f0",
-          "afterSha256": "b10bb8b608ccf7fe7adf1336e890b46ca1341c0756691811353697b66c80163f"
+          "beforeSha256": "d21d8cf71f211a42170d721bfa6caf92064ee4c5fd0ad1bd5afd1c48db7167a8",
+          "afterSha256": "ae5a388017a83cf2ffb7a15af476d31517183f340ee2992fd2f50d0aaeb04dde"
         },
         {
           "path": "tests/golden/handler-specs.json",
-          "beforeSha256": "04dbf5ecaf14c7450eee39a4e08bfc04f4f478f07053d49f9bdaa90d6e3aeec7",
-          "afterSha256": "6cc0932a95d1821bc267661e8118e15f023344d372159e07be3b6159d5dcc494"
+          "beforeSha256": "9395b234a0b67a7a5345213d82952348a5725255a2ddfda60c9b2017fbbe2d89",
+          "afterSha256": "09f2b094df5dc8b68b0f620038002cbdb3f6ddc31bda40a45b60a8b78c815817"
         }
       ],
       "notes": [

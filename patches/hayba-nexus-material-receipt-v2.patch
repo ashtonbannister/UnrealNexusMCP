@@ -1,8 +1,8 @@
 diff --git a/mcp-tools/hayba-mcp/src/tools/index.ts b/mcp-tools/hayba-mcp/src/tools/index.ts
-index 9836dd808f06acec645e828d8fec2943ee38887a..f5396dd0b87385176426915805231d1c2b62ab81 100644
+index bfbc9c729ea2adf947d4dc6b47b53e877a60fa0d..2206935ac35f18c23629766207b97b0a1c131f09 100644
 --- a/mcp-tools/hayba-mcp/src/tools/index.ts
 +++ b/mcp-tools/hayba-mcp/src/tools/index.ts
-@@ -2087,6 +2087,18 @@ const HANDWRITTEN_STANDARD_DESCRIPTORS: ToolDescriptor[] = [
+@@ -2090,6 +2090,18 @@ const HANDWRITTEN_STANDARD_DESCRIPTORS: ToolDescriptor[] = [
        name: z.string().min(1).describe('Name of the material instance asset'),
      },
    },
@@ -21,7 +21,7 @@ index 9836dd808f06acec645e828d8fec2943ee38887a..f5396dd0b87385176426915805231d1c
    {
      name: 'material_set_param',
      description: 'Set a scalar, vector (rgba), or texture parameter on a material instance.',
-@@ -2096,6 +2108,8 @@ const HANDWRITTEN_STANDARD_DESCRIPTORS: ToolDescriptor[] = [
+@@ -2099,6 +2111,8 @@ const HANDWRITTEN_STANDARD_DESCRIPTORS: ToolDescriptor[] = [
      returns: '{ok}',
      niche: M,
      schema: {
@@ -52,10 +52,10 @@ index c649da074231404d89c2704c64dcc33fd727a24f..e565fe34086466d02b7a57a49f9e0110
 +export const materialSetParamHandler: ToolHandler = ueTool('material_set_param',
 +  schema.transform(({ nexus_retry_policy: _nexusRetryPolicy, ...params }) => params));
 diff --git a/mcp-tools/hayba-mcp/src/tools/tool-executor.ts b/mcp-tools/hayba-mcp/src/tools/tool-executor.ts
-index 92f6fcd77a4911fbd5efa478e35bb13e499dcd0e..700852bfe618ef98724e41c17ab214829dfe4d42 100644
+index 8eecbd1ee8ab77cf5ceccdbfb1cc1613eb93e6c0..3dccda730a5d824733dd9e2c45353dfb801a062f 100644
 --- a/mcp-tools/hayba-mcp/src/tools/tool-executor.ts
 +++ b/mcp-tools/hayba-mcp/src/tools/tool-executor.ts
-@@ -122,6 +122,8 @@ export const NON_IDEMPOTENT = new Set<string>([
+@@ -129,6 +129,8 @@ export const NON_IDEMPOTENT = new Set<string>([
    // Material authoring
    'material_create',
    'material_create_instance',
@@ -65,10 +65,10 @@ index 92f6fcd77a4911fbd5efa478e35bb13e499dcd0e..700852bfe618ef98724e41c17ab21482
    'material_add_node',
    'material_add_comment',
 diff --git a/unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/HaybaMCPCommandSets.h b/unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/HaybaMCPCommandSets.h
-index b63617f06236b37cebe7dffddaf415256fdfc9ea..4287c1d328df2e1c84a29937731629fa83bc25cf 100644
+index 0c01750112b4e32a772d266e36fbbf1a20ad6408..404d59475b5df9a35610d97da5cbafd5de8fc4f9 100644
 --- a/unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/HaybaMCPCommandSets.h
 +++ b/unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/HaybaMCPCommandSets.h
-@@ -71,7 +71,7 @@ namespace HaybaMCPCommandSets
+@@ -73,7 +73,7 @@ namespace HaybaMCPCommandSets
  			// plain reads
              TEXT("actor_list"), TEXT("world_budget_snapshot"), TEXT("world_semantic_snapshot"), TEXT("world_tile_capture"), TEXT("world_query"), TEXT("actor_get_properties"), TEXT("actor_get_components"), TEXT("object_get_property"),
  			TEXT("blueprint_get_info"), TEXT("blueprint_inspect_graph"), TEXT("anim_blueprint_get_info"), TEXT("bt_get_info"),
@@ -78,7 +78,7 @@ index b63617f06236b37cebe7dffddaf415256fdfc9ea..4287c1d328df2e1c84a29937731629fa
  			TEXT("texture_get_info"), TEXT("texture_list"), TEXT("mesh_get_info"), TEXT("mesh_list"), TEXT("ui_query"),
  			TEXT("ui_list_widget_types"), TEXT("ui_list_widget_blueprints"), TEXT("ui_report_findings"),
 diff --git a/unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/handlers/HaybaMCPMaterialHandler.cpp b/unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/handlers/HaybaMCPMaterialHandler.cpp
-index 24af75495974ade1d57a4f3e3d7189df52ed647b..649ab1ccb80a166f8fe69d531ca02195c67dca1c 100644
+index 1340bc771355feec62b7d921374e731e24705033..8215e5863fed06053eaeefe2eb7ec88eceea1f0f 100644
 --- a/unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/handlers/HaybaMCPMaterialHandler.cpp
 +++ b/unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/handlers/HaybaMCPMaterialHandler.cpp
 @@ -22,6 +22,8 @@
@@ -90,7 +90,7 @@ index 24af75495974ade1d57a4f3e3d7189df52ed647b..649ab1ccb80a166f8fe69d531ca02195
  #include "UObject/UObjectGlobals.h"
  #include "UObject/UnrealType.h"
  #include "UObject/EnumProperty.h"
-@@ -82,6 +84,7 @@ TArray<FString> FHaybaMCPMaterialHandler::GetCommands() const
+@@ -87,6 +89,7 @@ TArray<FString> FHaybaMCPMaterialHandler::GetCommands() const
          TEXT("material_validate"),
          TEXT("material_create_instance"),
          TEXT("material_set_param"),
@@ -98,7 +98,7 @@ index 24af75495974ade1d57a4f3e3d7189df52ed647b..649ab1ccb80a166f8fe69d531ca02195
          TEXT("material_apply"),
          TEXT("material_list"),
          TEXT("material_get_info"),
-@@ -107,6 +110,22 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::Handle(const FString& Cmd, const T
+@@ -127,6 +130,22 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::Handle(const FString& Cmd, const T
      if (Cmd == TEXT("material_validate"))       return MatValidate(P);
      if (Cmd == TEXT("material_create_instance")) return MatCreateInstance(P);
      if (Cmd == TEXT("material_set_param"))      return MatSetParam(P);
@@ -121,7 +121,7 @@ index 24af75495974ade1d57a4f3e3d7189df52ed647b..649ab1ccb80a166f8fe69d531ca02195
      if (Cmd == TEXT("material_apply"))          return MatApply(P);
      if (Cmd == TEXT("material_list"))           return MatList(P);
      if (Cmd == TEXT("material_get_info"))       return MatGetInfo(P);
-@@ -1323,8 +1342,21 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::MatCreateInstance(const TSharedPtr
+@@ -1373,8 +1392,21 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::MatCreateInstance(const TSharedPtr
      return FHaybaHandlerResult::Ok(Out);
  }
  
@@ -143,7 +143,7 @@ index 24af75495974ade1d57a4f3e3d7189df52ed647b..649ab1ccb80a166f8fe69d531ca02195
      FHaybaParamReader ParamR(P, TEXT("material_set_param"));
      const FString InstPath = ParamR.RequiredString(TEXT("instance_path"));
      const FString ParamName = ParamR.RequiredString(TEXT("param_name"));
-@@ -1332,6 +1364,8 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::MatSetParam(const TSharedPtr<FJson
+@@ -1382,6 +1414,8 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::MatSetParam(const TSharedPtr<FJson
  
      UMaterialInstanceConstant* MIC = LoadObject<UMaterialInstanceConstant>(nullptr, *InstPath);
      if (!MIC) return FHaybaHandlerResult::Err(TEXT("material_set_param: instance not found"));
@@ -152,7 +152,7 @@ index 24af75495974ade1d57a4f3e3d7189df52ed647b..649ab1ccb80a166f8fe69d531ca02195
  
      TSharedPtr<FJsonValue> Val = P->TryGetField(TEXT("value"));
      if (!Val.IsValid()) return FHaybaHandlerResult::Err(TEXT("material_set_param: missing value"));
-@@ -1348,6 +1382,14 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::MatSetParam(const TSharedPtr<FJson
+@@ -1398,6 +1432,14 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::MatSetParam(const TSharedPtr<FJson
      FName PName(*ParamName);
      TSharedPtr<FJsonObject> Out = MakeShared<FJsonObject>();
      Out->SetStringField(TEXT("param"), ParamName);
@@ -167,7 +167,7 @@ index 24af75495974ade1d57a4f3e3d7189df52ed647b..649ab1ccb80a166f8fe69d531ca02195
      bool bVerified = false;
  
      // Honesty: the ...EditorOnly setters silently register an override for a
-@@ -1362,17 +1404,29 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::MatSetParam(const TSharedPtr<FJson
+@@ -1412,17 +1454,29 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::MatSetParam(const TSharedPtr<FJson
          double RequestedScalar = 0.0;
          if (!IsFiniteJsonNumber(Val, &RequestedScalar))
              return FHaybaHandlerResult::Err(TEXT("material_set_param: scalar value must be finite; nothing was changed"));
@@ -200,7 +200,7 @@ index 24af75495974ade1d57a4f3e3d7189df52ed647b..649ab1ccb80a166f8fe69d531ca02195
      }
      else if (Val->Type == EJson::Array)
      {
-@@ -1387,13 +1441,37 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::MatSetParam(const TSharedPtr<FJson
+@@ -1437,13 +1491,37 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::MatSetParam(const TSharedPtr<FJson
                  TEXT("material_set_param: vector value %s; nothing was changed"), *ShapeError));
          FLinearColor C(Arr[0]->AsNumber(), Arr[1]->AsNumber(), Arr[2]->AsNumber(),
              Arr.Num() > 3 ? Arr[3]->AsNumber() : 1.0);
@@ -241,7 +241,7 @@ index 24af75495974ade1d57a4f3e3d7189df52ed647b..649ab1ccb80a166f8fe69d531ca02195
      }
      else if (Val->Type == EJson::String)
      {
-@@ -1404,16 +1482,25 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::MatSetParam(const TSharedPtr<FJson
+@@ -1454,16 +1532,25 @@ FHaybaHandlerResult FHaybaMCPMaterialHandler::MatSetParam(const TSharedPtr<FJson
          FString TexPath = Val->AsString();
          UTexture* Tex = LoadObject<UTexture>(nullptr, *TexPath);
          if (!Tex) return FHaybaHandlerResult::Err(FString::Printf(TEXT("material_set_param: texture not found: %s"), *TexPath));

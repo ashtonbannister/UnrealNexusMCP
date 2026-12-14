@@ -1,30 +1,30 @@
 diff --git a/Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp b/Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp
-index bf10ab84898871f849ad2135158db79f0db9583a..c0dba85c16685a849cd261e8af8d803c2fe5a2e4 100644
+index 6711b764e3aca710ac68d11aa0c318820d21dde0..6fb83fa20b663038675faf134ed3aaddd6e8202e 100644
 --- a/Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp
 +++ b/Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp
-@@ -5,6 +5,9 @@
- #include "AgentRemoteControlBootstrap.h"
- #include "Editor.h"
+@@ -12,7 +12,9 @@
+ #include "HAL/FileManager.h"
+ #include "Modules/ModuleManager.h"
  #include "LevelEditorSubsystem.h"
 +#include "LevelEditor.h"
-+#include "Settings/LevelEditorPlaySettings.h"
+ #include "Settings/LevelEditorPlaySettings.h"
 +#include "IAssetViewport.h"
  #include "PlayInEditorDataTypes.h"
  #include "HAL/PlatformTime.h"
  #include "DynamicRHI.h"
-@@ -64,6 +67,7 @@ namespace
+@@ -76,6 +78,7 @@ namespace
  void UUAPAgentSubsystem::Initialize(FSubsystemCollectionBase& Collection)
  {
      Super::Initialize(Collection);
 +    NexusEditorEpoch = FGuid::NewGuid().ToString(EGuidFormats::Digits);
+     HPreBeginPIE   = FEditorDelegates::PreBeginPIE.AddUObject(this, &UUAPAgentSubsystem::OnPreBeginPIE);
      HPostPIEStarted = FEditorDelegates::PostPIEStarted.AddUObject(this, &UUAPAgentSubsystem::OnPostPIEStarted);
      HPrePIEEnded   = FEditorDelegates::PrePIEEnded.AddUObject(this, &UUAPAgentSubsystem::OnPrePIEEnded);
-     HEndPIE        = FEditorDelegates::EndPIE.AddUObject(this, &UUAPAgentSubsystem::OnEndPIE);
-@@ -190,13 +194,176 @@ bool UUAPAgentSubsystem::FocusEditorWindow()
- 
- void UUAPAgentSubsystem::OnPostPIEStarted(bool) { CurrentPhase = EAgentPIEPhase::Playing; PIEStartTimeSeconds = FPlatformTime::Seconds(); }
+@@ -178,13 +181,180 @@ void UUAPAgentSubsystem::SuppressBackgroundThrottle(bool bSuppress)
+ void UUAPAgentSubsystem::OnPreBeginPIE(bool)    { SuppressBackgroundThrottle(true); bPIEStarting = true; }
+ void UUAPAgentSubsystem::OnPostPIEStarted(bool) { SuppressBackgroundThrottle(true); bPIEStarting = false; CurrentPhase = EAgentPIEPhase::Playing; PIEStartTimeSeconds = FPlatformTime::Seconds(); }
  void UUAPAgentSubsystem::OnPrePIEEnded(bool)    { CurrentPhase = EAgentPIEPhase::Ending; }
--void UUAPAgentSubsystem::OnEndPIE(bool)         { CurrentPhase = EAgentPIEPhase::NotPlaying; PIEStartTimeSeconds = 0.0; }
+-void UUAPAgentSubsystem::OnEndPIE(bool)         { SuppressBackgroundThrottle(false); bPIEStarting = false; CurrentPhase = EAgentPIEPhase::NotPlaying; PIEStartTimeSeconds = 0.0; }
 +void UUAPAgentSubsystem::OnEndPIE(bool)
 +{
 +    if (GEditor && NexusOwnedPlaySettings)
@@ -37,12 +37,14 @@ index bf10ab84898871f849ad2135158db79f0db9583a..c0dba85c16685a849cd261e8af8d803c
 +            bNexusEndObserved = true;
 +        }
 +    }
++    SuppressBackgroundThrottle(false);
++    bPIEStarting = false;
 +    CurrentPhase = EAgentPIEPhase::NotPlaying;
 +    PIEStartTimeSeconds = 0.0;
 +}
  void UUAPAgentSubsystem::OnPausePIE(bool)       { CurrentPhase = EAgentPIEPhase::Paused; }
  void UUAPAgentSubsystem::OnResumePIE(bool)      { CurrentPhase = EAgentPIEPhase::Playing; }
--void UUAPAgentSubsystem::OnCancelPIE()          { CurrentPhase = EAgentPIEPhase::NotPlaying; PIEStartTimeSeconds = 0.0; }
+-void UUAPAgentSubsystem::OnCancelPIE()          { SuppressBackgroundThrottle(false); bPIEStarting = false; CurrentPhase = EAgentPIEPhase::NotPlaying; PIEStartTimeSeconds = 0.0; }
 +void UUAPAgentSubsystem::OnCancelPIE()
 +{
 +    if (GEditor && NexusOwnedPlaySettings)
@@ -54,6 +56,8 @@ index bf10ab84898871f849ad2135158db79f0db9583a..c0dba85c16685a849cd261e8af8d803c
 +            bNexusEndObserved = true;
 +        }
 +    }
++    SuppressBackgroundThrottle(false);
++    bPIEStarting = false;
 +    CurrentPhase = EAgentPIEPhase::NotPlaying;
 +    PIEStartTimeSeconds = 0.0;
 +}
@@ -200,7 +204,7 @@ index bf10ab84898871f849ad2135158db79f0db9583a..c0dba85c16685a849cd261e8af8d803c
  {
      if (PIEStartTimeSeconds <= 0.0) { return 0.0; }
 diff --git a/Plugin/Source/UnrealAgentPlayer/Public/UAPAgentSubsystem.h b/Plugin/Source/UnrealAgentPlayer/Public/UAPAgentSubsystem.h
-index 3fd60f9e6db4f74e422f2eddb366028ae6d45843..9a717627b8e76e56eb87c60e5e9abdd6d586d17f 100644
+index 51f809df5bd59b7d37fd56a9f6f9bb0979d5a24a..e645f1a45cdf45bf677db5adec16020b05bdd185 100644
 --- a/Plugin/Source/UnrealAgentPlayer/Public/UAPAgentSubsystem.h
 +++ b/Plugin/Source/UnrealAgentPlayer/Public/UAPAgentSubsystem.h
 @@ -5,6 +5,8 @@
@@ -212,7 +216,7 @@ index 3fd60f9e6db4f74e422f2eddb366028ae6d45843..9a717627b8e76e56eb87c60e5e9abdd6
  UCLASS()
  class UNREALAGENTPLAYER_API UUAPAgentSubsystem : public UEditorSubsystem
  {
-@@ -36,6 +38,22 @@ public:
+@@ -30,6 +32,22 @@ public:
      UFUNCTION(BlueprintCallable, Category="Agent|PIE")
      EAgentPIEPhase GetPIEPhase() const;
  
@@ -235,9 +239,9 @@ index 3fd60f9e6db4f74e422f2eddb366028ae6d45843..9a717627b8e76e56eb87c60e5e9abdd6
      UFUNCTION(BlueprintCallable, Category="Agent|PIE")
      double GetPIEElapsedSeconds() const;
  
-@@ -268,6 +286,15 @@ private:
-     void OnResumePIE(bool bSimulating);
-     void OnCancelPIE();
+@@ -365,6 +383,15 @@ private:
+     bool bThrottleSuppressed = false;
+     bool bPriorThrottleSetting = true;
  
 +    FString NexusOwnedPIEState() const;
 +    FString NexusOwnedPIEReceipt(bool bOk, const FString& State) const;
@@ -249,13 +253,13 @@ index 3fd60f9e6db4f74e422f2eddb366028ae6d45843..9a717627b8e76e56eb87c60e5e9abdd6
 +    TObjectPtr<ULevelEditorPlaySettings> NexusOwnedPlaySettings;
 +
      EAgentPIEPhase CurrentPhase = EAgentPIEPhase::NotPlaying;
-     double PIEStartTimeSeconds = 0.0;
- 
+     // True from PreBeginPIE until PostPIEStarted / EndPIE / CancelPIE (see GetPIETransitionState).
+     bool bPIEStarting = false;
 diff --git a/mcp-server/src/unreal_agent_player/coordination.py b/mcp-server/src/unreal_agent_player/coordination.py
-index e282e1e2c8c282b4ebcbe1daec04b7d9456fd701..414a12d69ec1b04346d5f0070ef6e23a7410b627 100644
+index ed7fd4b86e72b93867dd2c4f5caf96e96bd6ffc2..141f3b560a295ba29e227dd10eed1cc7505bcd5c 100644
 --- a/mcp-server/src/unreal_agent_player/coordination.py
 +++ b/mcp-server/src/unreal_agent_player/coordination.py
-@@ -1805,7 +1805,8 @@ def _machine_busy(holder: dict | None, agent: str, wait: float, *, position: int
+@@ -2469,7 +2469,8 @@ def _machine_busy(holder: dict | None, agent: str, wait: float, *, position: int
  
  def acquire_machine(project: str | None, *, reason: str = "", agent: str | None = None,
                      pid: int | None = None, wait: float = DEFAULT_WAIT_CAP,
@@ -265,7 +269,7 @@ index e282e1e2c8c282b4ebcbe1daec04b7d9456fd701..414a12d69ec1b04346d5f0070ef6e23a
      """Block until this machine's foreground lock is ours, then take it.
  
      Grant rule -- the lock arbitrates BETWEEN projects, never within one:
-@@ -1848,7 +1849,8 @@ def acquire_machine(project: str | None, *, reason: str = "", agent: str | None
+@@ -2512,7 +2513,8 @@ def acquire_machine(project: str | None, *, reason: str = "", agent: str | None
      while True:
          try:
              granted, holder, position, ahead, queue_len = _machine_poll(
@@ -275,7 +279,7 @@ index e282e1e2c8c282b4ebcbe1daec04b7d9456fd701..414a12d69ec1b04346d5f0070ef6e23a
              if granted is not None:
                  return granted
              last_error = ""
-@@ -1884,7 +1886,7 @@ _MACHINE_QUICK_RETRIES = 5
+@@ -2548,7 +2550,7 @@ _MACHINE_QUICK_RETRIES = 5
  
  
  def _machine_poll(project, mine: str, *, agent: str, reason: str, pid: int, ttl: int,
@@ -284,7 +288,7 @@ index e282e1e2c8c282b4ebcbe1daec04b7d9456fd701..414a12d69ec1b04346d5f0070ef6e23a
      """One locked look at the machine lock: (grant-or-None, holder, position, ahead, queue_len)."""
      live = _live_pie_holds()
      clients = _live_game_clients()
-@@ -1892,7 +1894,7 @@ def _machine_poll(project, mine: str, *, agent: str, reason: str, pid: int, ttl:
+@@ -2556,7 +2558,7 @@ def _machine_poll(project, mine: str, *, agent: str, reason: str, pid: int, ttl:
      try:
          state = _settle_machine(_load(MACHINE_SENTINEL), live, clients)
          holder = state.get("exclusive")
@@ -293,7 +297,7 @@ index e282e1e2c8c282b4ebcbe1daec04b7d9456fd701..414a12d69ec1b04346d5f0070ef6e23a
                  and pid == 0:
              # A sticky hold (`pie start`, `lease acquire --reason 2p`) in the project whose
              # clients already hold the machine: the agent takes the hold over, so its own session
-@@ -1907,7 +1909,7 @@ def _machine_poll(project, mine: str, *, agent: str, reason: str, pid: int, ttl:
+@@ -2571,7 +2573,7 @@ def _machine_poll(project, mine: str, *, agent: str, reason: str, pid: int, ttl:
                       "scope": "machine", "project": mine, "reason": reason, "holder": rec,
                       "took_over_from": GAME_CLIENTS_AGENT},
                      rec, 0, [], 0)
@@ -303,7 +307,7 @@ index e282e1e2c8c282b4ebcbe1daec04b7d9456fd701..414a12d69ec1b04346d5f0070ef6e23a
              _dequeue(state, agent)
              _save(MACHINE_SENTINEL, state)
 diff --git a/mcp-server/src/unreal_agent_player/errors.py b/mcp-server/src/unreal_agent_player/errors.py
-index 60ae5f5cbd23276b2752be1357fd66f89dd78d7a..4fe5369efa6c7b88e5dc22b3321e0070c2d56d6d 100644
+index 614f6a12478d9fe48b675a5fc83f0b26b76637d6..935cb91a0784030824ce4b8a238d6927e34508cc 100644
 --- a/mcp-server/src/unreal_agent_player/errors.py
 +++ b/mcp-server/src/unreal_agent_player/errors.py
 @@ -10,6 +10,7 @@ class ErrorCode(str, Enum):
@@ -312,14 +316,14 @@ index 60ae5f5cbd23276b2752be1357fd66f89dd78d7a..4fe5369efa6c7b88e5dc22b3321e0070
      UE_CROSSED_RESPONSE = "UE_CROSSED_RESPONSE"
 +    UE_STATUS_UNVERIFIED = "UE_STATUS_UNVERIFIED"
      UE_WRONG_INSTANCE = "UE_WRONG_INSTANCE"
+     UE_EXEC_MAY_HAVE_RUN = "UE_EXEC_MAY_HAVE_RUN"
      UE_OBJECT_NOT_FOUND = "UE_OBJECT_NOT_FOUND"
-     PIE_WRONG_PHASE = "PIE_WRONG_PHASE"
-@@ -35,7 +36,7 @@ class ErrorCode(str, Enum):
-     @classmethod
+@@ -38,7 +39,7 @@ class ErrorCode(str, Enum):
      def domain_of(cls, code: ErrorCode) -> str:
          transport = {cls.UE_UNREACHABLE, cls.UE_REMOTE_CONTROL_OFF, cls.UE_REMOTE_EXEC_OFF,
--                     cls.UE_CONNECTION_RESET, cls.UE_CROSSED_RESPONSE, cls.UE_WRONG_INSTANCE}
-+                     cls.UE_CONNECTION_RESET, cls.UE_CROSSED_RESPONSE, cls.UE_STATUS_UNVERIFIED, cls.UE_WRONG_INSTANCE}
+                      cls.UE_CONNECTION_RESET, cls.UE_CROSSED_RESPONSE, cls.UE_WRONG_INSTANCE,
+-                     cls.UE_EXEC_MAY_HAVE_RUN}
++                     cls.UE_EXEC_MAY_HAVE_RUN, cls.UE_STATUS_UNVERIFIED}
          mcp_side = {cls.SCHEMA_VALIDATION, cls.TIMEOUT, cls.UIA_UNAVAILABLE, cls.UIA_PATH_NOT_FOUND}
          if code in transport:
              return "transport"
@@ -639,10 +643,10 @@ index fe36b3ba618a9346c07fb7dcf6f61361e12a1386..e40f86297d57991609d4286195fe9b29
          "import unreal\n"
          "unreal.get_editor_subsystem(unreal.UAPAgentSubsystem).stop_pie()"
 diff --git a/mcp-server/src/unreal_agent_player/tools/python_exec.py b/mcp-server/src/unreal_agent_player/tools/python_exec.py
-index 197383ec71f5939cb83bfafc7a8647569a95abe4..366fcf4b5eb0ce7524ce10f034499b4445dd5567 100644
+index f2c6eb5101e943a1e8b4270f7c63018322ae20da..1751c606fdcc848ec001e74e0a216ffe5c302662 100644
 --- a/mcp-server/src/unreal_agent_player/tools/python_exec.py
 +++ b/mcp-server/src/unreal_agent_player/tools/python_exec.py
-@@ -18,7 +18,7 @@ async def exec_python(
+@@ -22,7 +22,7 @@ async def exec_python(
              out_lines.append(entry.get("output", ""))
      stdout = "".join(out_lines)
      stderr = "".join(err_lines)
@@ -741,10 +745,10 @@ index 2e0887e04311636f7d82e8947301a1278d7f2c75..7ebac16369d69afb9a3dcd9e045f7eee
 +        } if getattr(py_exec, "nexus_no_replay", False) is True else None),
      }
 diff --git a/mcp-server/src/unreal_agent_player/transport.py b/mcp-server/src/unreal_agent_player/transport.py
-index aefd10254fcb113bd652688a81ab2c52c81570b8..6025421d70f85121d027b370a8a541aef62b6309 100644
+index 0d60eb848442ec808bd9033b285fd65c1196c8a9..c9c47ef795ceabb5275056aa2a4e2930e8ad2123 100644
 --- a/mcp-server/src/unreal_agent_player/transport.py
 +++ b/mcp-server/src/unreal_agent_player/transport.py
-@@ -109,7 +109,11 @@ class RemoteControlClient:
+@@ -111,7 +111,11 @@ class RemoteControlClient:
          host: str = "127.0.0.1",
          port: int = 30010,
          timeout: float = 10.0,
@@ -756,7 +760,7 @@ index aefd10254fcb113bd652688a81ab2c52c81570b8..6025421d70f85121d027b370a8a541ae
          self._base = f"http://{host}:{port}"
          self._client = httpx.AsyncClient(timeout=timeout)
  
-@@ -311,9 +315,11 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
+@@ -372,9 +376,11 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
  
      def __init__(self, discovery_timeout: float = 3.0, exec_timeout: float = 30.0,
                   command_ip: str = "127.0.0.1", node_project_substr: str | None = None,
@@ -769,7 +773,7 @@ index aefd10254fcb113bd652688a81ab2c52c81570b8..6025421d70f85121d027b370a8a541ae
          self._command_ip = command_ip
          # When several editors answer (e.g. two projects open at once), pick the one
          # whose project file path contains this substring. None = any project.
-@@ -362,15 +368,24 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
+@@ -426,15 +432,24 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
              return None
  
      def _make_multicast_socket(self) -> socket.socket:
@@ -802,10 +806,10 @@ index aefd10254fcb113bd652688a81ab2c52c81570b8..6025421d70f85121d027b370a8a541ae
  
      # --- public API ---
  
-@@ -394,6 +409,19 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
-         # Per CALL, not per exchange: a crossing caught during the identity probe is still a
+@@ -459,6 +474,19 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
          # crossing the caller needs to know happened.
          self.last_rejected = []
+         self._command_delivered = False
 +        if self.nexus_no_replay:
 +            try:
 +                response = self._exec_python_once(code, unattended=unattended, exec_mode=exec_mode)
@@ -822,7 +826,26 @@ index aefd10254fcb113bd652688a81ab2c52c81570b8..6025421d70f85121d027b370a8a541ae
          last_exc: AgentError | None = None
          for attempt in range(self.CONNECTION_RETRIES):
              try:
-@@ -673,10 +701,17 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
+@@ -496,7 +524,7 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
+             # that node id; if it answers, its identity is already established and both the
+             # settle window and the identity probes are pure cost. See the cache notes at the
+             # top of this module for why this cannot mis-target.
+-            cached = self._cached_node()
++            cached = None if self.nexus_no_replay else self._cached_node()
+             if cached is not None and self._ping_node(mcast, dest, str(cached["node"])):
+                 self._prior_target = self.last_target
+                 self.last_target = cached
+@@ -530,7 +558,8 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
+             if target is None:
+                 self._forget_node()
+                 raise self._no_match_error(nodes)
+-            self._remember_node(self.last_target)
++            if not self.nexus_no_replay:
++                self._remember_node(self.last_target)
+             result = self._run_on_node(mcast, dest, target, code, unattended, exec_mode,
+                                        real=True)
+             if result is None:
+@@ -757,10 +786,17 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
      def _matches_project(self, info: dict[str, Any]) -> bool:
          if not self._node_project_substr:
              return True
@@ -840,7 +863,7 @@ index aefd10254fcb113bd652688a81ab2c52c81570b8..6025421d70f85121d027b370a8a541ae
          if sel.lower() == "editor":
              return info.get("role") == "editor"
          if sel.lower().startswith("pid:"):
-@@ -785,6 +820,17 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
+@@ -875,6 +911,17 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
                      if data is not None:
                          self.last_rejected.extend(rejected)
                          return data
@@ -855,6 +878,6 @@ index aefd10254fcb113bd652688a81ab2c52c81570b8..6025421d70f85121d027b370a8a541ae
 +                            "Command sent without a matching result; outcome unknown. Do not replay.",
 +                            recoverable=False,
 +                        )
-                     if reject is not None:
-                         # Somebody else's process answered our port. Do NOT return it, and do
-                         # NOT give up: the node we addressed may still be connecting back, so
+                     if reject is None and real and self._command_delivered:
+                         # Command written, no answer inside exec_timeout (or the editor closed
+                         # without one). Do NOT re-advertise: the editor would connect back when

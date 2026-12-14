@@ -58,7 +58,11 @@ token to the native dispatch protocol.
 
 ## 3. Install the selected sources
 
-Use the commits in `catalog/upstreams.lock.json`, not floating packages. Each
+Use the commits in `catalog/upstreams.lock.json`, not floating packages.
+The UE-MCP and UnrealAgentPlayer ports require rebuilt providers from their new
+pins. The November native qualification records cover the earlier builds.
+To revert a test installation, restore the earlier Nexus revision together
+with its matching provider source, compatibility patches, and builds. Each
 configured `sourceRoot` must be the root of a Git checkout at its reviewed HEAD.
 Nexus refuses unreviewed tracked modifications, unignored additional files,
 index flags that hide modifications, and missing/altered required patches.
@@ -237,8 +241,15 @@ not dispatched.
 
 ### Hayba
 
-Apply `hayba-nexus-material-receipt-v2` and rebuild both its native plugin and
-TypeScript server. Copy `examples/hayba.settings.example.json` outside the
+Use the Hayba 0.4.2 source revision in the upstream lock. Apply
+`hayba-nexus-material-receipt-v2` and rebuild both the native plugin and the
+TypeScript server from that checkout before configuring Nexus. The source-level
+update awaits live qualification. The [November qualification](qualification/HAYBA_MATERIAL_V2_20261112.md)
+covers the earlier pinned build. To revert a Hayba test installation, restore
+its previous Nexus revision and the matching Hayba source, patches and builds
+together. Reconcile any uncertain material write before restarting.
+
+Copy `examples/hayba.settings.example.json` outside the
 source checkout and configure it as `HAYBA_SETTINGS_PATH`. The host settings
 preload the direct `material` domain pack using upstream deferred routing.
 

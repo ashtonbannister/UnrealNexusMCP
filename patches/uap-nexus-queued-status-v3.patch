@@ -1,8 +1,8 @@
 diff --git a/Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp b/Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp
-index bf10ab84898871f849ad2135158db79f0db9583a..b7902b8cae6e22c9b0fb363af6bc5333bf8267aa 100644
+index 6711b764e3aca710ac68d11aa0c318820d21dde0..ba3a198436253718d2c64dd02b98b67c56808fcf 100644
 --- a/Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp
 +++ b/Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp
-@@ -197,6 +197,22 @@ void UUAPAgentSubsystem::OnCancelPIE()          { CurrentPhase = EAgentPIEPhase:
+@@ -185,6 +185,22 @@ void UUAPAgentSubsystem::OnCancelPIE()          { SuppressBackgroundThrottle(fal
  
  EAgentPIEPhase UUAPAgentSubsystem::GetPIEPhase() const { return CurrentPhase; }
  
@@ -26,10 +26,10 @@ index bf10ab84898871f849ad2135158db79f0db9583a..b7902b8cae6e22c9b0fb363af6bc5333
  {
      if (PIEStartTimeSeconds <= 0.0) { return 0.0; }
 diff --git a/Plugin/Source/UnrealAgentPlayer/Public/UAPAgentSubsystem.h b/Plugin/Source/UnrealAgentPlayer/Public/UAPAgentSubsystem.h
-index 3fd60f9e6db4f74e422f2eddb366028ae6d45843..8c16ddf302236d4d08952854c513f02e573b121f 100644
+index 51f809df5bd59b7d37fd56a9f6f9bb0979d5a24a..4db56038bea9fe283962953e3fc51b7003dcbea6 100644
 --- a/Plugin/Source/UnrealAgentPlayer/Public/UAPAgentSubsystem.h
 +++ b/Plugin/Source/UnrealAgentPlayer/Public/UAPAgentSubsystem.h
-@@ -36,6 +36,10 @@ public:
+@@ -30,6 +30,10 @@ public:
      UFUNCTION(BlueprintCallable, Category="Agent|PIE")
      EAgentPIEPhase GetPIEPhase() const;
  
@@ -41,7 +41,7 @@ index 3fd60f9e6db4f74e422f2eddb366028ae6d45843..8c16ddf302236d4d08952854c513f02e
      double GetPIEElapsedSeconds() const;
  
 diff --git a/mcp-server/src/unreal_agent_player/errors.py b/mcp-server/src/unreal_agent_player/errors.py
-index 60ae5f5cbd23276b2752be1357fd66f89dd78d7a..4fe5369efa6c7b88e5dc22b3321e0070c2d56d6d 100644
+index 614f6a12478d9fe48b675a5fc83f0b26b76637d6..935cb91a0784030824ce4b8a238d6927e34508cc 100644
 --- a/mcp-server/src/unreal_agent_player/errors.py
 +++ b/mcp-server/src/unreal_agent_player/errors.py
 @@ -10,6 +10,7 @@ class ErrorCode(str, Enum):
@@ -50,14 +50,14 @@ index 60ae5f5cbd23276b2752be1357fd66f89dd78d7a..4fe5369efa6c7b88e5dc22b3321e0070
      UE_CROSSED_RESPONSE = "UE_CROSSED_RESPONSE"
 +    UE_STATUS_UNVERIFIED = "UE_STATUS_UNVERIFIED"
      UE_WRONG_INSTANCE = "UE_WRONG_INSTANCE"
+     UE_EXEC_MAY_HAVE_RUN = "UE_EXEC_MAY_HAVE_RUN"
      UE_OBJECT_NOT_FOUND = "UE_OBJECT_NOT_FOUND"
-     PIE_WRONG_PHASE = "PIE_WRONG_PHASE"
-@@ -35,7 +36,7 @@ class ErrorCode(str, Enum):
-     @classmethod
+@@ -38,7 +39,7 @@ class ErrorCode(str, Enum):
      def domain_of(cls, code: ErrorCode) -> str:
          transport = {cls.UE_UNREACHABLE, cls.UE_REMOTE_CONTROL_OFF, cls.UE_REMOTE_EXEC_OFF,
--                     cls.UE_CONNECTION_RESET, cls.UE_CROSSED_RESPONSE, cls.UE_WRONG_INSTANCE}
-+                     cls.UE_CONNECTION_RESET, cls.UE_CROSSED_RESPONSE, cls.UE_STATUS_UNVERIFIED, cls.UE_WRONG_INSTANCE}
+                      cls.UE_CONNECTION_RESET, cls.UE_CROSSED_RESPONSE, cls.UE_WRONG_INSTANCE,
+-                     cls.UE_EXEC_MAY_HAVE_RUN}
++                     cls.UE_EXEC_MAY_HAVE_RUN, cls.UE_STATUS_UNVERIFIED}
          mcp_side = {cls.SCHEMA_VALIDATION, cls.TIMEOUT, cls.UIA_UNAVAILABLE, cls.UIA_PATH_NOT_FOUND}
          if code in transport:
              return "transport"
@@ -153,10 +153,10 @@ index fe36b3ba618a9346c07fb7dcf6f61361e12a1386..239964dc6d5a13213a16d51cf8d42887
      if not wait:
          # Opt-in fire-and-forget. RequestPlaySession only QUEUES the session and the editor tick
 diff --git a/mcp-server/src/unreal_agent_player/tools/python_exec.py b/mcp-server/src/unreal_agent_player/tools/python_exec.py
-index 197383ec71f5939cb83bfafc7a8647569a95abe4..366fcf4b5eb0ce7524ce10f034499b4445dd5567 100644
+index f2c6eb5101e943a1e8b4270f7c63018322ae20da..1751c606fdcc848ec001e74e0a216ffe5c302662 100644
 --- a/mcp-server/src/unreal_agent_player/tools/python_exec.py
 +++ b/mcp-server/src/unreal_agent_player/tools/python_exec.py
-@@ -18,7 +18,7 @@ async def exec_python(
+@@ -22,7 +22,7 @@ async def exec_python(
              out_lines.append(entry.get("output", ""))
      stdout = "".join(out_lines)
      stderr = "".join(err_lines)
@@ -248,10 +248,10 @@ index 2e0887e04311636f7d82e8947301a1278d7f2c75..5ff87fd29a03d7984923e17696a1924b
 +        } if getattr(py_exec, "nexus_no_replay", False) is True else None),
      }
 diff --git a/mcp-server/src/unreal_agent_player/transport.py b/mcp-server/src/unreal_agent_player/transport.py
-index aefd10254fcb113bd652688a81ab2c52c81570b8..6987f91c77f804849dcdbc86775ac2c25e645f71 100644
+index 0d60eb848442ec808bd9033b285fd65c1196c8a9..2def8ba4c2ac7cd192291ba42d4c1db431150b2e 100644
 --- a/mcp-server/src/unreal_agent_player/transport.py
 +++ b/mcp-server/src/unreal_agent_player/transport.py
-@@ -109,7 +109,9 @@ class RemoteControlClient:
+@@ -111,7 +111,9 @@ class RemoteControlClient:
          host: str = "127.0.0.1",
          port: int = 30010,
          timeout: float = 10.0,
@@ -261,7 +261,7 @@ index aefd10254fcb113bd652688a81ab2c52c81570b8..6987f91c77f804849dcdbc86775ac2c2
          self._base = f"http://{host}:{port}"
          self._client = httpx.AsyncClient(timeout=timeout)
  
-@@ -311,9 +313,11 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
+@@ -372,9 +374,11 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
  
      def __init__(self, discovery_timeout: float = 3.0, exec_timeout: float = 30.0,
                   command_ip: str = "127.0.0.1", node_project_substr: str | None = None,
@@ -274,7 +274,7 @@ index aefd10254fcb113bd652688a81ab2c52c81570b8..6987f91c77f804849dcdbc86775ac2c2
          self._command_ip = command_ip
          # When several editors answer (e.g. two projects open at once), pick the one
          # whose project file path contains this substring. None = any project.
-@@ -362,15 +366,24 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
+@@ -426,15 +430,24 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
              return None
  
      def _make_multicast_socket(self) -> socket.socket:
@@ -307,10 +307,10 @@ index aefd10254fcb113bd652688a81ab2c52c81570b8..6987f91c77f804849dcdbc86775ac2c2
  
      # --- public API ---
  
-@@ -394,6 +407,19 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
-         # Per CALL, not per exchange: a crossing caught during the identity probe is still a
+@@ -459,6 +472,19 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
          # crossing the caller needs to know happened.
          self.last_rejected = []
+         self._command_delivered = False
 +        if self.nexus_no_replay:
 +            try:
 +                response = self._exec_python_once(code, unattended=unattended, exec_mode=exec_mode)
@@ -327,7 +327,26 @@ index aefd10254fcb113bd652688a81ab2c52c81570b8..6987f91c77f804849dcdbc86775ac2c2
          last_exc: AgentError | None = None
          for attempt in range(self.CONNECTION_RETRIES):
              try:
-@@ -673,10 +699,17 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
+@@ -496,7 +522,7 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
+             # that node id; if it answers, its identity is already established and both the
+             # settle window and the identity probes are pure cost. See the cache notes at the
+             # top of this module for why this cannot mis-target.
+-            cached = self._cached_node()
++            cached = None if self.nexus_no_replay else self._cached_node()
+             if cached is not None and self._ping_node(mcast, dest, str(cached["node"])):
+                 self._prior_target = self.last_target
+                 self.last_target = cached
+@@ -530,7 +556,8 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
+             if target is None:
+                 self._forget_node()
+                 raise self._no_match_error(nodes)
+-            self._remember_node(self.last_target)
++            if not self.nexus_no_replay:
++                self._remember_node(self.last_target)
+             result = self._run_on_node(mcast, dest, target, code, unattended, exec_mode,
+                                        real=True)
+             if result is None:
+@@ -757,10 +784,17 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
      def _matches_project(self, info: dict[str, Any]) -> bool:
          if not self._node_project_substr:
              return True
@@ -345,7 +364,7 @@ index aefd10254fcb113bd652688a81ab2c52c81570b8..6987f91c77f804849dcdbc86775ac2c2
          if sel.lower() == "editor":
              return info.get("role") == "editor"
          if sel.lower().startswith("pid:"):
-@@ -785,6 +818,17 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
+@@ -875,6 +909,17 @@ _uap_out = json.dumps({'project': unreal.Paths.get_project_file_path(),
                      if data is not None:
                          self.last_rejected.extend(rejected)
                          return data
@@ -360,6 +379,6 @@ index aefd10254fcb113bd652688a81ab2c52c81570b8..6987f91c77f804849dcdbc86775ac2c2
 +                            "Command sent without a matching result; outcome unknown. Do not replay.",
 +                            recoverable=False,
 +                        )
-                     if reject is not None:
-                         # Somebody else's process answered our port. Do NOT return it, and do
-                         # NOT give up: the node we addressed may still be connecting back, so
+                     if reject is None and real and self._command_delivered:
+                         # Command written, no answer inside exec_timeout (or the editor closed
+                         # without one). Do NOT re-advertise: the editor would connect back when

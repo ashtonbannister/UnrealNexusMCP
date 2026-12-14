@@ -4,18 +4,18 @@
   "sources": {
     "ue-mcp": {
       "repository": "https://github.com/db-lyon/ue-mcp",
-      "commit": "da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8",
+      "commit": "1467e17a20360105969895eb26c4369057a03f8b",
       "license": "MIT",
       "surface": "default micro gateway: tools(action=call, category, method, args)",
-      "defaultBranchHeadAtReview": "da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8",
-      "commitDate": "2026-11-11T22:08:00Z"
+      "defaultBranchHeadAtReview": "1467e17a20360105969895eb26c4369057a03f8b",
+      "commitDate": "2026-12-11T19:29:51Z"
     },
     "enginewire": {
       "repository": "https://github.com/ChiR24/Unreal_mcp",
       "commit": "2792ba198403bf0842a6cd91f87113d9d86db8e3",
       "license": "MIT",
       "surface": "unreal(operation=search|describe|execute|configure, capability or tool/action, params)",
-      "defaultBranchHeadAtReview": "2792ba198403bf0842a6cd91f87113d9d86db8e3",
+      "defaultBranchHeadAtReview": "541b85cf307721f0b04443c3ee68f29a13055d7f",
       "commitDate": "2026-11-10T08:37:34Z"
     },
     "claireon": {
@@ -28,28 +28,28 @@
     },
     "unrealagentplayer": {
       "repository": "https://github.com/ImagineTheGames/UnrealAgentPlayer",
-      "commit": "4ab7a62eb78612c2ec110f683b6e11f5dea62e95",
+      "commit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
       "license": "MIT",
       "surface": "direct tools from the Python registry",
-      "defaultBranchHeadAtReview": "4ab7a62eb78612c2ec110f683b6e11f5dea62e95",
-      "commitDate": "2026-10-24T03:29:21Z"
+      "defaultBranchHeadAtReview": "e79512be7673fdb972dc4739f6b973bae902ea8b",
+      "commitDate": "2026-12-11T11:21:45Z"
     },
     "hayba": {
       "repository": "https://github.com/zajalist/hayba",
-      "commit": "b69ed11011f89aed3c444a50bd2331b99551c777",
+      "commit": "caab53aa02100ad26c63d8d9cc655cd471b1b918",
       "license": "MIT; preserve bundled asset notices",
       "surface": "default deferred gateway; direct visibility depends on settings",
-      "defaultBranchHeadAtReview": "b69ed11011f89aed3c444a50bd2331b99551c777",
-      "commitDate": "2026-10-14T00:30:41Z"
+      "defaultBranchHeadAtReview": "caab53aa02100ad26c63d8d9cc655cd471b1b918",
+      "commitDate": "2026-11-23T04:45:02Z"
     },
     "ivan-unreal-mcp": {
       "repository": "https://github.com/IvanMurzak/Unreal-MCP",
       "commit": "1fb60e84bf8bea8f3e5bf6c27737e79fd7940d07",
       "license": "Apache-2.0 root; vendored RQL and Code-Exec use PolyForm Shield 1.0.0",
       "surface": "external only; no component code copied, no runtime adapter selected",
-      "defaultBranchHeadAtReview": "1fb60e84bf8bea8f3e5bf6c27737e79fd7940d07",
+      "defaultBranchHeadAtReview": "accdbab7d1474a177533ee719570de707b9d8123",
       "commitDate": "2026-10-24T01:58:52Z"
     }
   },
-  "defaultBranchHeadsRecheckedOn": "2026-10-26"
+  "defaultBranchHeadsRecheckedOn": "2026-12-13"
 }

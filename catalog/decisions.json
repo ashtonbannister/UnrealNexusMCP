@@ -26,17 +26,17 @@
             150
           ],
           "note": "Waits for live phase; stops through native cancellation and waits for NotPlaying.",
-          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/4ab7a62eb78612c2ec110f683b6e11f5dea62e95/mcp-server/src/unreal_agent_player/tools/pie.py#L55-L150"
+          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/e79512be7673fdb972dc4739f6b973bae902ea8b/mcp-server/src/unreal_agent_player/tools/pie.py#L55-L150"
         },
         {
           "provider": "unrealagentplayer",
           "path": "Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp",
           "lines": [
-            297,
-            340
+            394,
+            437
           ],
           "note": "Cancels queued start before requesting live-session end.",
-          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/4ab7a62eb78612c2ec110f683b6e11f5dea62e95/Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp#L297-L340"
+          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/e79512be7673fdb972dc4739f6b973bae902ea8b/Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp#L394-L437"
         },
         {
           "provider": "unrealagentplayer",
@@ -46,27 +46,27 @@
             122
           ],
           "note": "Actual public schemas; stop/status take empty objects.",
-          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/4ab7a62eb78612c2ec110f683b6e11f5dea62e95/mcp-server/src/unreal_agent_player/registry.py#L91-L122"
+          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/e79512be7673fdb972dc4739f6b973bae902ea8b/mcp-server/src/unreal_agent_player/registry.py#L91-L122"
         },
         {
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers_PIE.cpp",
           "lines": [
-            398,
-            490
+            403,
+            495
           ],
           "note": "UE requests a play session asynchronously; queued requests can replace prior requests and stop does not cancel a queued start. The candidate can select standalone play.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers_PIE.cpp#L398-L490"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers_PIE.cpp#L403-L495"
         },
         {
           "provider": "unrealagentplayer",
           "path": "mcp-server/src/unreal_agent_player/transport.py",
           "lines": [
-            377,
-            408
+            441,
+            480
           ],
-          "note": "Outer connection-reset retries can replay submitted Python; the reviewed compatibility delta also removes inner post-send resend and rediscovery fallthrough.",
-          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/4ab7a62eb78612c2ec110f683b6e11f5dea62e95/mcp-server/src/unreal_agent_player/transport.py#L377-L408"
+          "note": "The stock client tracks whether a command was sent. Nexus disables its retries for bound calls, refuses a missing or foreign response after send, and freshly verifies the editor target.",
+          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/e79512be7673fdb972dc4739f6b973bae902ea8b/mcp-server/src/unreal_agent_player/transport.py#L441-L480"
         }
       ],
       "excludedDefaults": [
@@ -268,21 +268,21 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp",
           "lines": [
-            2927,
-            3140
+            3145,
+            3361
           ],
           "note": "Pinned source supplies the Slate viewport and original path-writing capture; the reviewed direct-PIE patch adds the bounded exact-target in-memory route.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp#L2927-L3140"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp#L3145-L3361"
         },
         {
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp",
           "lines": [
-            3203,
-            3241
+            3424,
+            3462
           ],
-          "note": "Captures selected game viewport including UMG. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp#L3203-L3241"
+          "note": "Captures selected game viewport including UMG.",
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp#L3424-L3462"
         },
         {
           "provider": "claireon",
@@ -302,7 +302,7 @@
             80
           ],
           "note": "Requested dimensions and base64 JSON text are not actual dimensions or MCP image blocks.",
-          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/4ab7a62eb78612c2ec110f683b6e11f5dea62e95/mcp-server/src/unreal_agent_player/tools/screenshot.py#L69-L80"
+          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/e79512be7673fdb972dc4739f6b973bae902ea8b/mcp-server/src/unreal_agent_player/tools/screenshot.py#L69-L80"
         }
       ],
       "excludedDefaults": [
@@ -367,21 +367,21 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
           "lines": [
-            1440,
-            1563
+            1629,
+            1752
           ],
           "note": "World-aware detailed actor read. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp#L1440-L1563"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp#L1629-L1752"
         },
         {
           "provider": "ue-mcp",
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Public/HandlerActorResolve.h",
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerActorResolve.h",
           "lines": [
-            96,
-            204
+            97,
+            205
           ],
           "note": "Exact paths and ambiguity-aware label resolution. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Public/HandlerActorResolve.h#L96-L204"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerActorResolve.h#L97-L205"
         },
         {
           "provider": "unrealagentplayer",
@@ -391,7 +391,7 @@
             31
           ],
           "note": "Generic actor enumeration uses editor subsystem despite a world option.",
-          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/4ab7a62eb78612c2ec110f683b6e11f5dea62e95/mcp-server/src/unreal_agent_player/tools/actor.py#L8-L31"
+          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/e79512be7673fdb972dc4739f6b973bae902ea8b/mcp-server/src/unreal_agent_player/tools/actor.py#L8-L31"
         }
       ],
       "excludedDefaults": [
@@ -447,11 +447,11 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
           "lines": [
-            259,
-            384
+            261,
+            397
           ],
           "note": "Pinned candidate refuses PIE and saves the current editing level. The reviewed guarded-save v2 patch adds the expected-level precondition and forbids external package deletion.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp#L259-L384"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp#L261-L397"
         }
       ],
       "excludedDefaults": [
@@ -504,21 +504,21 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Asset/AssetHandlers.cpp",
           "lines": [
-            3816,
-            3949
+            3855,
+            3993
           ],
-          "note": "Whole-set resolution preflight and per-package checked save. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Asset/AssetHandlers.cpp#L3816-L3949"
+          "note": "Whole-set resolution preflight and per-package checked save.",
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Asset/AssetHandlers.cpp#L3855-L3993"
         },
         {
           "provider": "ue-mcp",
           "path": "src/tools/asset.ts",
           "lines": [
-            269,
-            270
+            287,
+            288
           ],
           "note": "Public scoped and broad save distinction. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/src/tools/asset.ts#L269-L270"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/src/tools/asset.ts#L287-L288"
         }
       ],
       "excludedDefaults": [
@@ -579,17 +579,17 @@
             1460
           ],
           "note": "Candidate validates pin labels and reports structured edge refusals, verifies the resulting edge, and retains mutation/save semantics for separate review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PCG/PCGHandlers.cpp#L1261-L1460"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PCG/PCGHandlers.cpp#L1261-L1460"
         },
         {
           "provider": "hayba",
           "path": "mcp-tools/hayba-mcp/src/tools/pcg/pcg-primitives.ts",
           "lines": [
-            288,
-            346
+            300,
+            356
           ],
           "note": "Wrapper's success depends on nonthrowing script rather than verified edge/save.",
-          "url": "https://github.com/zajalist/hayba/blob/b69ed11011f89aed3c444a50bd2331b99551c777/mcp-tools/hayba-mcp/src/tools/pcg/pcg-primitives.ts#L288-L346"
+          "url": "https://github.com/zajalist/hayba/blob/caab53aa02100ad26c63d8d9cc655cd471b1b918/mcp-tools/hayba-mcp/src/tools/pcg/pcg-primitives.ts#L300-L356"
         }
       ],
       "excludedDefaults": [
@@ -640,17 +640,17 @@
             2023
           ],
           "note": "Actor resolution and first-component trigger with returned run identity. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PCG/PCGHandlers.cpp#L1958-L2023"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PCG/PCGHandlers.cpp#L1958-L2023"
         },
         {
           "provider": "ue-mcp",
           "path": "src/tools/pcg-wait.ts",
           "lines": [
-            68,
-            153
+            71,
+            157
           ],
           "note": "Candidate wait distinguishes terminal states and adds a grace interval and additional details for not_started; direct-client interference remains a separate concern.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/src/tools/pcg-wait.ts#L68-L153"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/src/tools/pcg-wait.ts#L71-L157"
         }
       ],
       "excludedDefaults": [
@@ -711,21 +711,21 @@
           "provider": "ue-mcp",
           "path": "src/tools/specs/pie.generated.ts",
           "lines": [
-            256,
-            510
+            438,
+            759
           ],
           "note": "Candidate schemas retain action and hold operations and add optional hold duration and control rotation.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/src/tools/specs/pie.generated.ts#L256-L510"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/src/tools/specs/pie.generated.ts#L438-L759"
         },
         {
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers_InputInject.cpp",
           "lines": [
             164,
-            351
+            353
           ],
           "note": "Candidate retains local and remote relay paths and adds local hold options; remote relay does not support those options.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers_InputInject.cpp#L164-L351"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers_InputInject.cpp#L164-L353"
         },
         {
           "provider": "enginewire",
@@ -926,37 +926,37 @@
             23
           ],
           "note": "Actual schema permits number/vector/string, not boolean.",
-          "url": "https://github.com/zajalist/hayba/blob/b69ed11011f89aed3c444a50bd2331b99551c777/mcp-tools/hayba-mcp/src/tools/material/material-set-param.ts#L13-L23"
+          "url": "https://github.com/zajalist/hayba/blob/caab53aa02100ad26c63d8d9cc655cd471b1b918/mcp-tools/hayba-mcp/src/tools/material/material-set-param.ts#L13-L23"
         },
         {
           "provider": "hayba",
           "path": "unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/handlers/HaybaMCPMaterialHandler.cpp",
           "lines": [
-            1326,
-            1460
+            1376,
+            1510
           ],
           "note": "Read-only preflight, declared parameters, true readback, saved/dirty receipts.",
-          "url": "https://github.com/zajalist/hayba/blob/b69ed11011f89aed3c444a50bd2331b99551c777/unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/handlers/HaybaMCPMaterialHandler.cpp#L1326-L1460"
+          "url": "https://github.com/zajalist/hayba/blob/caab53aa02100ad26c63d8d9cc655cd471b1b918/unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/handlers/HaybaMCPMaterialHandler.cpp#L1376-L1510"
         },
         {
           "provider": "hayba",
           "path": "mcp-tools/hayba-mcp/src/tools/tool-executor.ts",
           "lines": [
             83,
-            233
+            240
           ],
           "note": "Wiring review: compatibility side effect or native receipt boundary.",
-          "url": "https://github.com/zajalist/hayba/blob/b69ed11011f89aed3c444a50bd2331b99551c777/mcp-tools/hayba-mcp/src/tools/tool-executor.ts#L83-L233"
+          "url": "https://github.com/zajalist/hayba/blob/caab53aa02100ad26c63d8d9cc655cd471b1b918/mcp-tools/hayba-mcp/src/tools/tool-executor.ts#L83-L240"
         },
         {
           "provider": "hayba",
           "path": "mcp-tools/hayba-mcp/src/tools/tool-executor.ts",
           "lines": [
-            291,
-            346
+            298,
+            353
           ],
           "note": "Wiring review: compatibility side effect or native receipt boundary.",
-          "url": "https://github.com/zajalist/hayba/blob/b69ed11011f89aed3c444a50bd2331b99551c777/mcp-tools/hayba-mcp/src/tools/tool-executor.ts#L291-L346"
+          "url": "https://github.com/zajalist/hayba/blob/caab53aa02100ad26c63d8d9cc655cd471b1b918/mcp-tools/hayba-mcp/src/tools/tool-executor.ts#L298-L353"
         }
       ],
       "excludedDefaults": [
@@ -1129,11 +1129,11 @@
           "provider": "unrealagentplayer",
           "path": "mcp-server/src/unreal_agent_player/tools/perf.py",
           "lines": [
-            49,
-            65
+            60,
+            76
           ],
           "note": "Null avg/p99/hitches in stop result.",
-          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/4ab7a62eb78612c2ec110f683b6e11f5dea62e95/mcp-server/src/unreal_agent_player/tools/perf.py#L49-L65"
+          "url": "https://github.com/ImagineTheGames/UnrealAgentPlayer/blob/e79512be7673fdb972dc4739f6b973bae902ea8b/mcp-server/src/unreal_agent_player/tools/perf.py#L60-L76"
         },
         {
           "provider": "claireon",
@@ -1258,11 +1258,11 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Asset/AssetHandlers_Import.cpp",
           "lines": [
-            880,
-            1025
+            1119,
+            1363
           ],
-          "note": "Factory validation, property preflight and checked save. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Asset/AssetHandlers_Import.cpp#L880-L1025"
+          "note": "Factory validation, property preflight and checked save.",
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Asset/AssetHandlers_Import.cpp#L1119-L1363"
         }
       ],
       "excludedDefaults": [],
@@ -1344,11 +1344,11 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Animation/AnimationHandlers_ControlRig.cpp",
           "lines": [
-            258,
-            355
+            252,
+            349
           ],
-          "note": "Source validation, checked rename/cleanup and checked save. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Animation/AnimationHandlers_ControlRig.cpp#L258-L355"
+          "note": "Source validation, checked rename/cleanup and checked save.",
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Animation/AnimationHandlers_ControlRig.cpp#L252-L349"
         },
         {
           "provider": "enginewire",
@@ -1413,11 +1413,11 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Blueprint/BlueprintHandlers_Graph.cpp",
           "lines": [
-            1093,
-            1229
+            1341,
+            1473
           ],
-          "note": "Actual graph schema, previous-link restoration and persistence. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Blueprint/BlueprintHandlers_Graph.cpp#L1093-L1229"
+          "note": "Actual graph schema, previous-link restoration and persistence.",
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Blueprint/BlueprintHandlers_Graph.cpp#L1341-L1473"
         },
         {
           "provider": "enginewire",
@@ -1508,11 +1508,11 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Asset/AssetHandlers.cpp",
           "lines": [
-            2997,
-            3075
+            2983,
+            3103
           ],
-          "note": "Reference-aware deletion has edge cases when registry state is absent. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Asset/AssetHandlers.cpp#L2997-L3075"
+          "note": "Reference-aware deletion has edge cases when registry state is absent.",
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Asset/AssetHandlers.cpp#L2983-L3103"
         }
       ],
       "excludedDefaults": [],
@@ -1557,21 +1557,21 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Sequencer/SequencerHandlers_Channels.cpp",
           "lines": [
-            404,
-            549
+            382,
+            527
           ],
-          "note": "Exact-channel prevalidation/readback; inverse is not lossless for custom tangents. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Sequencer/SequencerHandlers_Channels.cpp#L404-L549"
+          "note": "Exact-channel prevalidation/readback; inverse is not lossless for custom tangents.",
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Sequencer/SequencerHandlers_Channels.cpp#L382-L527"
         },
         {
           "provider": "hayba",
           "path": "mcp-tools/hayba-mcp/src/tools/sequencer/sequencer-py-tools.ts",
           "lines": [
-            409,
-            491
+            359,
+            436
           ],
-          "note": "Convenience wrapper can swallow key errors and ignore save.",
-          "url": "https://github.com/zajalist/hayba/blob/b69ed11011f89aed3c444a50bd2331b99551c777/mcp-tools/hayba-mcp/src/tools/sequencer/sequencer-py-tools.ts#L409-L491"
+          "note": "Transform keyframing can skip unsupported channels and report success without checking the save result.",
+          "url": "https://github.com/zajalist/hayba/blob/caab53aa02100ad26c63d8d9cc655cd471b1b918/mcp-tools/hayba-mcp/src/tools/sequencer/sequencer-py-tools.ts#L359-L436"
         }
       ],
       "excludedDefaults": [
@@ -1627,7 +1627,7 @@
             590
           ],
           "note": "Native type rules and placement receipts; bounded/lossy inverse. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Foliage/FoliageHandlers_Placement.cpp#L383-L590"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Foliage/FoliageHandlers_Placement.cpp#L383-L590"
         },
         {
           "provider": "ue-mcp",
@@ -1637,7 +1637,7 @@
             223
           ],
           "note": "Layer-specific sculpt semantics. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Landscape/LandscapeHandlers_Sculpt.cpp#L168-L223"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Landscape/LandscapeHandlers_Sculpt.cpp#L168-L223"
         },
         {
           "provider": "enginewire",
@@ -1726,7 +1726,7 @@
             138
           ],
           "note": "Caller-owned lease identity is not authenticated per-agent isolation.",
-          "url": "https://github.com/zajalist/hayba/blob/b69ed11011f89aed3c444a50bd2331b99551c777/unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/HaybaMCPLeaseManager.cpp#L112-L138"
+          "url": "https://github.com/zajalist/hayba/blob/caab53aa02100ad26c63d8d9cc655cd471b1b918/unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/HaybaMCPLeaseManager.cpp#L112-L138"
         },
         {
           "provider": "claireon",
@@ -1742,11 +1742,11 @@
           "provider": "ue-mcp",
           "path": "src/dispatch/locking.ts",
           "lines": [
-            159,
-            174
+            63,
+            78
           ],
           "note": "Lock acquisition failure can run unlocked. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/src/dispatch/locking.ts#L159-L174"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/src/dispatch/locking.ts#L63-L78"
         }
       ],
       "excludedDefaults": [
@@ -1814,11 +1814,11 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
           "lines": [
-            1230,
-            1352
+            1382,
+            1504
           ],
           "note": "Explicit editor-world placement and label/class receipt; candidate adds editor lighting-cache finalization. The native receipt still does not verify mesh, resolved world or actor path.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp#L1230-L1352"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp#L1382-L1504"
         },
         {
           "provider": "enginewire",
@@ -1835,10 +1835,10 @@
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelSpawnFinalize.h",
           "lines": [
             1,
-            24
+            22
           ],
           "note": "Editor-world spawn finalization invalidates actor lighting cache after placement.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelSpawnFinalize.h#L1-L24"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelSpawnFinalize.h#L1-L22"
         }
       ],
       "excludedDefaults": [],
@@ -1887,21 +1887,21 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
           "lines": [
-            994,
-            1155
+            1132,
+            1289
           ],
           "note": "Editor-world outliner reports paths, actor details, paging and streaming exclusions; candidate delegates folder matching to a helper that also normalizes trailing separators.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp#L994-L1155"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp#L1132-L1289"
         },
         {
           "provider": "ue-mcp",
-          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Public/HandlerActorResolve.h",
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerActorResolve.h",
           "lines": [
-            58,
-            94
+            59,
+            95
           ],
           "note": "Shared folder filtering includes nested paths and trims trailing separators.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Public/HandlerActorResolve.h#L58-L94"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerActorResolve.h#L59-L95"
         }
       ],
       "excludedDefaults": [],
@@ -1940,11 +1940,11 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
           "lines": [
-            2086,
-            2180
+            2275,
+            2369
           ],
-          "note": "Explicit world selection, exact path support, current transform receipt, package dirtying and PostEditMove callbacks. Exact evidence text is unchanged at the candidate revision; shared behavior still requires review.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp#L2086-L2180"
+          "note": "Explicit world selection, exact path support, current transform receipt, package dirtying and PostEditMove callbacks.",
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp#L2275-L2369"
         },
         {
           "provider": "enginewire",
@@ -2007,7 +2007,7 @@
             1160
           ],
           "note": "Candidate read returns graph node names, pin labels and edges without a revision or paginated enumeration.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PCG/PCGHandlers.cpp#L1068-L1160"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PCG/PCGHandlers.cpp#L1068-L1160"
         }
       ],
       "excludedDefaults": [],
@@ -2034,11 +2034,11 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers_PIERuntime.cpp",
           "lines": [
-            678,
-            709
+            679,
+            710
           ],
           "note": "Enumerates PIE and Game world contexts, returning native paths, instance identifiers, net mode, viewport presence and player counts. An empty list is not lifecycle ownership or a guarantee against queued starts.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers_PIERuntime.cpp#L678-L709"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers_PIERuntime.cpp#L679-L710"
         }
       ],
       "excludedDefaults": [],
@@ -2069,7 +2069,7 @@
             711
           ],
           "note": "The pinned read selects the current edit level; the reviewed compatibility patch adds the level package and world path.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp#L699-L711"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp#L699-L711"
         }
       ],
       "excludedDefaults": [],
@@ -2097,21 +2097,21 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Blueprint/BlueprintHandlers.cpp",
           "lines": [
-            1763,
-            1858
+            1832,
+            1927
           ],
           "note": "Creates one Blueprint and compiles it; the receipt does not establish whether the editor saved it.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Blueprint/BlueprintHandlers.cpp#L1763-L1858"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Blueprint/BlueprintHandlers.cpp#L1832-L1927"
         },
         {
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Blueprint/BlueprintHandlers.cpp",
           "lines": [
-            2074,
-            2174
+            2143,
+            2242
           ],
           "note": "Adds, compiles and saves the variable; reports saved status and a resolved type.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Blueprint/BlueprintHandlers.cpp#L2074-L2174"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Blueprint/BlueprintHandlers.cpp#L2143-L2242"
         }
       ],
       "excludedDefaults": [],
@@ -2138,11 +2138,11 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
           "lines": [
-            4123,
-            4176
+            4281,
+            4334
           ],
           "note": "Resolves the requested actor in the selected world and reports actor path and component bounds, with a native bounds fallback.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp#L4123-L4176"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp#L4281-L4334"
         }
       ],
       "excludedDefaults": [],
@@ -2174,7 +2174,7 @@
             52
           ],
           "note": "Adds an actor tag with exact path, existing/update receipt and package dirtying without save.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Tags.cpp#L9-L52"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Tags.cpp#L9-L52"
         },
         {
           "provider": "ue-mcp",
@@ -2184,7 +2184,7 @@
             211
           ],
           "note": "Lists authored actor tags in stable cursor pages with the resolved actor path.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Tags.cpp#L170-L211"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Tags.cpp#L170-L211"
         }
       ],
       "excludedDefaults": [],
@@ -2211,11 +2211,11 @@
           "provider": "ue-mcp",
           "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
           "lines": [
-            1355,
-            1429
+            1507,
+            1618
           ],
           "note": "Pinned deletion resolves an actor in the editor world; reviewed compatibility patch checks the resolved path and Unreal destruction return value.",
-          "url": "https://github.com/db-lyon/ue-mcp/blob/da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp#L1355-L1429"
+          "url": "https://github.com/db-lyon/ue-mcp/blob/1467e17a20360105969895eb26c4369057a03f8b/plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp#L1507-L1618"
         }
       ],
       "excludedDefaults": [],

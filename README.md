@@ -19,7 +19,7 @@ The combined base uses the pinned upstream revisions in
 
 | Provider | Source revision |
 |---|---|
-| UE-MCP | `da2c0fb5b49b3ef0dc3aba2c761155e40e8fcce8` |
+| UE-MCP | `1467e17a20360105969895eb26c4369057a03f8b` |
 | EngineWire | `2792ba198403bf0842a6cd91f87113d9d86db8e3` |
 
 ## Run the unified server

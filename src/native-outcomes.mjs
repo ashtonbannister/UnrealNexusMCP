@@ -1,12 +1,12 @@
 // Recognition of reviewed native uncertainty envelopes, not a retry classifier.
 // False means "no recognized uncertainty marker", NOT "safe to retry" or rollback.
 // Only envelope fields are read; nested actor/asset data is never searched.
-// UE pin: 62bb9a8f4a41b8ce5ff9a0fbbd5fbe0f49a39c7d
-//   src/dispatch/server-dispatch.ts:59-73,328,432 (Error/MACHINE_ERROR envelopes)
-//   src/bridge/bridge.ts:844-875,891-895,1080-1082 (post-send timeout/loss)
-//   plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/GameThreadExecutor.cpp:186-193,294-298
-// Hayba pin: b69ed11011f89aed3c444a50bd2331b99551c777
-//   unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/HaybaMCPCommandHandler.cpp:1441-1513
+// UE pin: 1467e17a20360105969895eb26c4369057a03f8b
+//   src/server/server-dispatch.ts:187 (MACHINE_ERROR envelope)
+//   src/bridge/bridge.ts:1108,1259,1370 (post-send timeout/loss)
+//   plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/GameThreadExecutor.cpp:295-312
+// Hayba pin: caab53aa02100ad26c63d8d9cc655cd471b1b918
+//   unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/HaybaMCPCommandHandler.cpp:1389-1455
 
 export const MAX_NATIVE_OUTCOME_TEXT_BYTES = 2 * 1024 * 1024;
 const MAX_BLOCKS = 256;

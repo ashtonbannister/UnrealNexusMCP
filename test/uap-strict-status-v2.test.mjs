@@ -19,7 +19,7 @@ test('strict UAP status patch remains a content-addressed, opt-in proposal',()=>
   const registered=active.patches.find(p=>p.id==='uap-nexus-strict-status-v2');
   assert.equal(registered.file,proposal.file);assert.equal(registered.sha256,proposal.sha256);
   assert.deepEqual(registered.files,proposal.files);assert.deepEqual(registered.capabilityMarker,proposal.capabilityMarker);
-  assert.equal(proposal.baseCommit,'4ab7a62eb78612c2ec110f683b6e11f5dea62e95');
+  assert.equal(proposal.baseCommit,'e79512be7673fdb972dc4739f6b973bae902ea8b');
   assert.equal(sha(patch),proposal.sha256);
   assert.equal(proposal.capabilityMarker.value.version,2);
   assert.match(patch,/nexus_strict_pie_status=True/u);

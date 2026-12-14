@@ -13,7 +13,7 @@ const patch = await readFile(new URL('../' + entry.file, import.meta.url), 'utf8
 
 test('UAP reviewed compatibility patch is content-addressed and opt-in', () => {
   assert.equal(sha(patch), entry.sha256);
-  assert.equal(entry.baseCommit, '4ab7a62eb78612c2ec110f683b6e11f5dea62e95');
+  assert.equal(entry.baseCommit, 'e79512be7673fdb972dc4739f6b973bae902ea8b');
   assert.ok(patch.includes('nexus_no_replay: bool = False'));
   for (const name of ['NEXUS_UAP_PROJECT_FILE', 'NEXUS_UAP_EDITOR_PID', 'NEXUS_UAP_RC_PORT']) assert.ok(patch.includes(name));
   assert.ok(patch.includes('"post_send_replay": False'));
@@ -126,9 +126,16 @@ def wire_client(answer, **facts):
     client._encode = lambda *args, **kw: b'fixed'
     client._read_command_result = lambda *args: answer
     client._make_multicast_socket = lambda: Multicast()
-    client._cached_node = lambda: {'node': 'native', 'pid': 1234}
-    client._ping_node = lambda *args: True
-    client._discover_nodes = lambda *args: (_ for _ in ()).throw(AssertionError('post-send rediscovery'))
+    def use_cache(*args):
+        raise AssertionError('Nexus used the persistent node cache')
+    def discover(*args):
+        assert 'discovered' not in state, 'post-send rediscovery'
+        state['discovered'] = True
+        return ['native']
+    client._cached_node = use_cache
+    client._remember_node = use_cache
+    client._discover_nodes = discover
+    client._select_node = lambda *args: 'native'
     return client
 for answer, code in [((None, None), codes.UE_CONNECTION_RESET),
     ((None, {'source': 'foreign'}), codes.UE_CROSSED_RESPONSE)]:
@@ -166,10 +173,15 @@ assert marker == {'attempts': 1, 'success_field': 'success', 'post_send_replay':
 client.nexus_no_replay = False
 assert asyncio.run(status(rc=RC(), py_exec=client))['nexus_python_dispatch'] is None
 tool = compile_function('python_exec.py', 'exec_python', {**namespace,
+    'nav_cdo_fn': lambda code: 'guarded' if code == 'guarded' else None,
+    'nav_refusal_message': lambda fn: fn,
     'error_response': lambda code, text, **kw: {'ok': False, 'code': code}})
 class Py:
-    def exec_python(self, code): return {'success': True, 'result': 'None', 'output': [{'type': 'Info', 'output': 'fixed\n'}]}
+    def exec_python(self, code):
+        assert code == 'fixed', 'a preflight refusal must never dispatch'
+        return {'success': True, 'result': 'None', 'output': [{'type': 'Info', 'output': 'fixed\n'}]}
 assert asyncio.run(tool(rc=None, py_exec=Py(), code='fixed'))['ok'] is True
+assert asyncio.run(tool(rc=None, py_exec=Py(), code='guarded')) == {'ok': False, 'code': codes.PYTHON_RUNTIME}
 
 released = []
 machine = types.SimpleNamespace(take_sticky=lambda action: ('grant', None), give_back=lambda grant: released.append(grant))

@@ -796,9 +796,9 @@
       ],
       "qualification": "Unmodified pin is HELD: TS executor silently retries material_set_param after transport error. Only exact reviewed no-retry patch + required live direct typed marker qualifies; no legacy fallback.",
       "newEvidence": [
-        "https://github.com/zajalist/hayba/blob/b69ed11011f89aed3c444a50bd2331b99551c777/mcp-tools/hayba-mcp/src/tools/tool-executor.ts#L83-L233",
-        "https://github.com/zajalist/hayba/blob/b69ed11011f89aed3c444a50bd2331b99551c777/mcp-tools/hayba-mcp/src/tools/tool-executor.ts#L291-L346",
-        "https://github.com/zajalist/hayba/blob/b69ed11011f89aed3c444a50bd2331b99551c777/mcp-tools/hayba-mcp/src/tools/material/material-set-param.ts#L13-L23"
+        "https://github.com/zajalist/hayba/blob/caab53aa02100ad26c63d8d9cc655cd471b1b918/mcp-tools/hayba-mcp/src/tools/tool-executor.ts#L83-L240",
+        "https://github.com/zajalist/hayba/blob/caab53aa02100ad26c63d8d9cc655cd471b1b918/mcp-tools/hayba-mcp/src/tools/tool-executor.ts#L298-L353",
+        "https://github.com/zajalist/hayba/blob/caab53aa02100ad26c63d8d9cc655cd471b1b918/mcp-tools/hayba-mcp/src/tools/material/material-set-param.ts#L13-L23"
       ]
     },
     {
