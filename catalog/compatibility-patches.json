@@ -1,0 +1,901 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-10-26",
+  "qualification": "Authored compatibility deltas, apply-checked against reviewed pins; no native Unreal compilation or runtime qualification.",
+  "patches": [
+    {
+      "id": "claireon-nexus-no-autosave-v1",
+      "provider": "claireon",
+      "baseCommit": "89bee2f4c62d1df625cca71ae66e7c81a415a009",
+      "file": "patches/claireon-nexus-no-autosave.patch",
+      "sha256": "8b012c24e0ccf7612fea7000ddb271f4f1817c2b74ad000a981c2d5e2f53fa5d",
+      "capabilityMarker": {
+        "tool": "python_execute",
+        "parameter": "nexus_skip_auto_save",
+        "type": "boolean",
+        "required": false,
+        "value": true
+      },
+      "files": [
+        {
+          "path": "Source/Claireon/Private/Tools/ClaireonTool_ExecutePython.cpp",
+          "beforeSha256": "fe1882f87c619fbd0c51c80e56b5ba13833cb6462974652f1162b0008a171e2c",
+          "afterSha256": "e1a3e354e83f9e68f9ed6eb89effdf55e9230c2f8798e6239b257086f0041abe"
+        },
+        {
+          "path": "Source/Claireon/Private/Tools/ClaireonLandscapeTool_PaintLayer.cpp",
+          "beforeSha256": "411fda17b8a9d64c1b111b9e99550bfb5c4321ab33e4686e9a0b370b6e89ca85",
+          "afterSha256": "be2bde597f139a74dac8fb99afe41b1bb7705e62526a53a1b3be5066d42a65bb"
+        },
+        {
+          "path": "Source/Claireon/Private/Tools/ClaireonProxyTableHelpers.cpp",
+          "beforeSha256": "c3730417406a80f79bfa6eb690d0cc22628a2def7cdcd1447797f0675be4defd",
+          "afterSha256": "ec9b90ad66d59dd392b84e8c739041ed8db3e168514e73c4466c4f1c0e25a382"
+        }
+      ],
+      "notes": [
+        "Optional explicit skip only; existing clients keep existing autosave defaults.",
+        "No suppression of explicit saves by native tools. Fixed Nexus wrappers do not call save/deferred-world-transition functions.",
+        "Requires native plugin rebuild; not compiled or tested in Unreal here.",
+        "Adapts the landscape paint read and ProxyTable output bindings to UE 5.9 while retaining the existing no-autosave live marker."
+      ]
+    },
+    {
+      "id": "hayba-nexus-no-retry-v1",
+      "provider": "hayba",
+      "baseCommit": "caab53aa02100ad26c63d8d9cc655cd471b1b918",
+      "file": "patches/hayba-nexus-no-retry.patch",
+      "sha256": "9bf12b8623409f26efd8f235165da4cf958566a4f1deb63a937d504312f47222",
+      "capabilityMarker": {
+        "tool": "material_set_param",
+        "parameter": "nexus_retry_policy",
+        "type": "string",
+        "required": true,
+        "value": "never"
+      },
+      "files": [
+        {
+          "path": "mcp-tools/hayba-mcp/src/tools/tool-executor.ts",
+          "beforeSha256": "2712a8b2428522121464267cbb496622695c3834561143327c051982d27bb65c",
+          "afterSha256": "8b38b0713b1673b90efec566c68ed49f296b6123c67939fac2c12194191cb67e"
+        },
+        {
+          "path": "mcp-tools/hayba-mcp/src/tools/material/material-set-param.ts",
+          "beforeSha256": "7b9b5d08371cdffdc1d7f734a57a229d0f8a0bba329362e647dd564c06f5726e",
+          "afterSha256": "ce582ea264e0360bce4b8a9d63ee04c439c1198b9a21c8cfe6699a7cf1ce361b"
+        },
+        {
+          "path": "mcp-tools/hayba-mcp/src/tools/index.ts",
+          "beforeSha256": "1cd24708450d707c2bf4025c9ea00544409247785a2589154c3bdae3b7141dfd",
+          "afterSha256": "747d54eef3a1fe4c50ff391f85c6e19a6dee77e76254a49e99b1ce8e9fa4e224"
+        }
+      ],
+      "notes": [
+        "Only direct material_set_param typed route is approved; material pack must be exposed by trusted backend host.",
+        "The marker is required, validated, then stripped before native UE dispatch.",
+        "Original pin silently retries this mutation once on transport error; this patch disables that retry. Requires TS build."
+      ]
+    },
+    {
+      "id": "uap-nexus-no-replay-v1",
+      "provider": "unrealagentplayer",
+      "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
+      "file": "patches/uap-nexus-no-replay.patch",
+      "sha256": "28de92c87fb46bbbec9ab0d7eb5c186d900a26252d3583ec3a8d68676b2f28ca",
+      "capabilityMarker": {
+        "tool": "bridge_status",
+        "responseField": "nexus_python_dispatch",
+        "value": {
+          "attempts": 1,
+          "success_field": "success",
+          "post_send_replay": false,
+          "holds_machine_on_python_error": true
+        }
+      },
+      "files": [
+        {
+          "path": "mcp-server/src/unreal_agent_player/server.py",
+          "beforeSha256": "85de28d1969291baffbe7ad3d0cc53802ddf1d249a472d892938c84c2224a79e",
+          "afterSha256": "fe80ed67184801a61b41279e7c3e02ff216ebf8c4aa5cae5bfa2c24ebd706728"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/pie.py",
+          "beforeSha256": "923ded7d04c606cee171b8255cc9280c8e2f1be37a0f872bc4113d245a961b09",
+          "afterSha256": "ec8d8fc297153fd81c6d646627b034e4290a8627f01a2f008edfaf54322bc9c2"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/python_exec.py",
+          "beforeSha256": "f6632bed2977dfc6aa98c7729c0b74f29ba19fe14d8a3763ba5b0ef3b5781399",
+          "afterSha256": "aefd4b65a9b5a2781a90326850add9bb136ab7f6e8ad007d31f3119b78d04c5e"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/status.py",
+          "beforeSha256": "6dc3c5d57abcf1fe1fa6b5d0b77355d8d23ed2832dab1fb985b1b591950a0968",
+          "afterSha256": "3dca0a10cc253706bec470b269dfe8a59fa391303c5a17bb73ef42405879b537"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/transport.py",
+          "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
+          "afterSha256": "fa35d95c4baf9f6bd0cf54f4eb483f45d448412fe6aa4e293db40fe48b3f6716"
+        },
+        {
+          "path": "Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp",
+          "beforeSha256": "bdfc47debb47a40616cdf818f0a3ef1309c70414cbf567bc4c200ffbcedeaae9",
+          "afterSha256": "6270f64b5ac7e13735378a528e264e56879ed4ed148f1694aa21b33b3d85c635"
+        }
+      ],
+      "notes": [
+        "Nexus MCP host must supply all NEXUS_UAP_PROJECT_FILE, NEXUS_UAP_EDITOR_PID, NEXUS_UAP_RC_PORT; stock no-env behavior is unchanged.",
+        "Nexus mode fixes exact project, editor PID and RC port, with live binding marker and single-dispatch semantics.",
+        "Pre-send discovery/connect retries remain; after any command send, absent/crossed/failed replies are never automatically replayed.",
+        "Public exec_python uses the actual wire success boolean instead of comparing the expression result string to success.",
+        "Requires exact reviewed installed-source delta plus live marker and independent native identity/listener checks. No live Unreal execution performed.",
+        "Nexus-mode PIE start retains its machine grant on any Python exception; operator must reconcile then explicitly stop/release before restarting the fenced gateway. No rollback is claimed.",
+        "Uses 64-bit coordinates for the native Slate and UMG text deduplication key on UE 5.9."
+      ]
+    },
+    {
+      "id": "uap-nexus-strict-status-v2",
+      "provider": "unrealagentplayer",
+      "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
+      "file": "patches/uap-nexus-strict-status-v2.patch",
+      "sha256": "a2c3fe9a81baee4ed0ea045738b3dbba6df46d6ab4a600fb6e567135b67d6a39",
+      "capabilityMarker": {
+        "tool": "bridge_status",
+        "responseField": "nexus_pie_status_validation",
+        "value": {
+          "version": 2,
+          "phase": "exact_native_enum",
+          "elapsed": "finite_nonnegative",
+          "missing_or_invalid": "error"
+        }
+      },
+      "files": [
+        {
+          "path": "mcp-server/src/unreal_agent_player/errors.py",
+          "beforeSha256": "232d6db2fc47f7bac1a128bfe359df1c94688f521b89841b57c884f9c97d3d21",
+          "afterSha256": "76d3ff369ce56a0b3c7e1ed0a9c86b77834de7077e2748481dcf8a8344707888"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/server.py",
+          "beforeSha256": "85de28d1969291baffbe7ad3d0cc53802ddf1d249a472d892938c84c2224a79e",
+          "afterSha256": "5457511a021f3f9c573d0c62efddc8ee2dac7936ed3ec76745aa13b9b6cbe5e8"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/pie.py",
+          "beforeSha256": "923ded7d04c606cee171b8255cc9280c8e2f1be37a0f872bc4113d245a961b09",
+          "afterSha256": "6cb0a1ea3aac20d9a1f9497eb59451f8bce7c328160bb5206341460cd85c78e6"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/python_exec.py",
+          "beforeSha256": "f6632bed2977dfc6aa98c7729c0b74f29ba19fe14d8a3763ba5b0ef3b5781399",
+          "afterSha256": "aefd4b65a9b5a2781a90326850add9bb136ab7f6e8ad007d31f3119b78d04c5e"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/status.py",
+          "beforeSha256": "6dc3c5d57abcf1fe1fa6b5d0b77355d8d23ed2832dab1fb985b1b591950a0968",
+          "afterSha256": "bae21ee4be448e2f5e2b818831ee6fcbaa33a2d56eb0af6cc2220222724a2178"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/transport.py",
+          "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
+          "afterSha256": "2a593974e1fbcf14b93aae620ffbefcfa5ad82cee613ab0a4d46ecff9af35a26"
+        },
+        {
+          "path": "Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp",
+          "beforeSha256": "bdfc47debb47a40616cdf818f0a3ef1309c70414cbf567bc4c200ffbcedeaae9",
+          "afterSha256": "6270f64b5ac7e13735378a528e264e56879ed4ed148f1694aa21b33b3d85c635"
+        }
+      ],
+      "notes": [
+        "Opt-in strict status proposal; retains v1 no-replay/binding semantics.",
+        "Requires both v1 single-dispatch marker and exact v2 strict-status marker; marker is not proof of an individual read.",
+        "No native Unreal or loaded-artifact qualification; PIE holds remain in force.",
+        "Uses 64-bit coordinates for the native Slate and UMG text deduplication key on UE 5.9."
+      ]
+    },
+    {
+      "id": "ue-mcp-nexus-pagination-count-v1",
+      "provider": "ue-mcp",
+      "baseCommit": "1467e17a20360105969895eb26c4369057a03f8b",
+      "file": "patches/ue-mcp-nexus-pagination-count.patch",
+      "sha256": "66cea0642b46f732f4d2dc79bcd0688ce6624103bf4443f18f87bcce36365d13",
+      "capabilityMarker": {
+        "tool": "tools",
+        "category": "project",
+        "method": "get_status",
+        "responseField": "bridgeProtocol.features",
+        "contains": "nexus-pagination-count-v1"
+      },
+      "files": [
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/BridgeServer.cpp",
+          "beforeSha256": "e4009c108159051da440280603973d98d53b802744810d2ae1647da0c1922269",
+          "afterSha256": "288177360de7c3bd6243132e598c82d5d4526cb28137d2f602f698fe1bd55ad3"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerPagination.h",
+          "beforeSha256": "e34b009a54e4769e008d2befa93b570e597d9f348242c2611bece3d38ac0d382",
+          "afterSha256": "5d52a098c34b979a9aed0242ee3e6f6e8da708833f8ede1daa2d26b4428d3fbc"
+        },
+        {
+          "path": "src/tools/project/sessions.ts",
+          "beforeSha256": "8f4f2df62bceff2f9b892989d87d465855fd071b2c98dde4d7aa6f96a7e9692c",
+          "afterSha256": "5a26a17fa785f4b962d144a9312c7dfa58df0989a7e27aa16e55bbcd194e8bcc"
+        }
+      ],
+      "notes": [
+        "Reports count changes even with a stationary cursor anchor; equal counts do not prove a consistent snapshot.",
+        "Requires rebuilding both the native bridge and TypeScript server; the native feature marker is checked live."
+      ]
+    },
+    {
+      "id": "uap-nexus-queued-status-v3",
+      "provider": "unrealagentplayer",
+      "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
+      "file": "patches/uap-nexus-queued-status-v3.patch",
+      "sha256": "31b494e8ec5ee33c688030f18f33c3c7f11e650e253a1a8df9f1ea64ba15b903",
+      "capabilityMarker": {
+        "tool": "bridge_status",
+        "responseField": "nexus_pie_status_validation",
+        "value": {
+          "version": 3,
+          "phase": "native_queued_aware_v1",
+          "elapsed": "finite_nonnegative",
+          "missing_or_invalid": "error",
+          "transport": "native_preset",
+          "discovery_interface": "optional_ipv4",
+          "discovery": "exact_node_match"
+        }
+      },
+      "files": [
+        {
+          "path": "Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp",
+          "beforeSha256": "d69c9670fde80a288d868a2bae5d7132ac261f944c874030c8d79295642ea788",
+          "afterSha256": "bd4d931953b693d41d4d6b5461a7eaa360abebe4815c28d9281a8634fafd4e6b"
+        },
+        {
+          "path": "Plugin/Source/UnrealAgentPlayer/Public/UAPAgentSubsystem.h",
+          "beforeSha256": "12cd498eacb0d43a8b07104402b78360598f4414c2b55fd862d6a2ec64fc5508",
+          "afterSha256": "ca8bc295847ab7008e8151b868150cf1d7e3f13b0cecb360ba68cbb40fe91c01"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/errors.py",
+          "beforeSha256": "232d6db2fc47f7bac1a128bfe359df1c94688f521b89841b57c884f9c97d3d21",
+          "afterSha256": "76d3ff369ce56a0b3c7e1ed0a9c86b77834de7077e2748481dcf8a8344707888"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/server.py",
+          "beforeSha256": "85de28d1969291baffbe7ad3d0cc53802ddf1d249a472d892938c84c2224a79e",
+          "afterSha256": "5457511a021f3f9c573d0c62efddc8ee2dac7936ed3ec76745aa13b9b6cbe5e8"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/pie.py",
+          "beforeSha256": "923ded7d04c606cee171b8255cc9280c8e2f1be37a0f872bc4113d245a961b09",
+          "afterSha256": "6fad42cf619724897e3783ee7efa280eb761ea0e8f79db9ea5434d19c9914a1d"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/python_exec.py",
+          "beforeSha256": "f6632bed2977dfc6aa98c7729c0b74f29ba19fe14d8a3763ba5b0ef3b5781399",
+          "afterSha256": "aefd4b65a9b5a2781a90326850add9bb136ab7f6e8ad007d31f3119b78d04c5e"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/status.py",
+          "beforeSha256": "6dc3c5d57abcf1fe1fa6b5d0b77355d8d23ed2832dab1fb985b1b591950a0968",
+          "afterSha256": "05f18e72250665dd63d642fc710da365a166157d28aa3c3aafb91478cc42ffe0"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/transport.py",
+          "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
+          "afterSha256": "d67358b58ec5255d7cb6a23c503fe84b4258d1551447885eb8fc4a0a765bf3f3"
+        },
+        {
+          "path": "Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp",
+          "beforeSha256": "bdfc47debb47a40616cdf818f0a3ef1309c70414cbf567bc4c200ffbcedeaae9",
+          "afterSha256": "6270f64b5ac7e13735378a528e264e56879ed4ed148f1694aa21b33b3d85c635"
+        }
+      ],
+      "notes": [
+        "Includes v1 no-replay and explicit client binding and v2 strict parsing.",
+        "Native phase checks queued play requests and refuses inconsistent state; status is an observation, not ownership.",
+        "Uses fixed native preset calls and exact project/editor discovery; an optional host-specified IPv4 interface controls multicast binding.",
+        "Uses 64-bit coordinates for the native Slate and UMG text deduplication key on UE 5.9."
+      ]
+    },
+    {
+      "id": "uap-nexus-owned-pie-v4",
+      "provider": "unrealagentplayer",
+      "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
+      "file": "patches/uap-nexus-owned-pie-v4.patch",
+      "sha256": "7e4307dcaa7babb07e08daefe781a0c542b131ffa9db6b2ac855a0d8ef9a777b",
+      "capabilityMarker": {
+        "tool": "bridge_status",
+        "responseField": "nexus_pie_ownership",
+        "value": {
+          "version": 1,
+          "native": "request_identity_v1",
+          "machine": "exclusive_owner_release_v1",
+          "grant_ttl": "long_lived",
+          "grant_check": "before_dispatch"
+        }
+      },
+      "files": [
+        {
+          "path": "Plugin/Source/UnrealAgentPlayer/Private/UAPAgentSubsystem.cpp",
+          "beforeSha256": "d69c9670fde80a288d868a2bae5d7132ac261f944c874030c8d79295642ea788",
+          "afterSha256": "48122c02f91b27d5e80dba957c52c9475822e83ab3518bee85aacf19790d406f"
+        },
+        {
+          "path": "Plugin/Source/UnrealAgentPlayer/Public/UAPAgentSubsystem.h",
+          "beforeSha256": "12cd498eacb0d43a8b07104402b78360598f4414c2b55fd862d6a2ec64fc5508",
+          "afterSha256": "556392325625032c1903feb75a101c59a3f8259f7c04353724927f63bd58e6d7"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/coordination.py",
+          "beforeSha256": "a421c85e9355af64f2b2808c8c281dd782b7d7fb8a0d9c79f36ee86fea3c6477",
+          "afterSha256": "c9af15562619609940f1743e605834c21018592e4c9b6745c90da9b8f927be78"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/errors.py",
+          "beforeSha256": "232d6db2fc47f7bac1a128bfe359df1c94688f521b89841b57c884f9c97d3d21",
+          "afterSha256": "76d3ff369ce56a0b3c7e1ed0a9c86b77834de7077e2748481dcf8a8344707888"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/server.py",
+          "beforeSha256": "85de28d1969291baffbe7ad3d0cc53802ddf1d249a472d892938c84c2224a79e",
+          "afterSha256": "1eb8c91fe2c96bfcb783ddc8c8c18622830d2b68ebb03364a12f759fffcab036"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/machine.py",
+          "beforeSha256": "8f69fba28d099cdd6c55764847901d5c338da519e584a8031352ac5aa6d31c6f",
+          "afterSha256": "bb21f2bdcb272089f4589a9df53c1a1253bd1d64c47d7c66e8409d54e5924798"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/pie.py",
+          "beforeSha256": "923ded7d04c606cee171b8255cc9280c8e2f1be37a0f872bc4113d245a961b09",
+          "afterSha256": "0b4bac760f27ead21e01a882481975ff1ebd7f640ae0c7af45d4c0185f33f04e"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/python_exec.py",
+          "beforeSha256": "f6632bed2977dfc6aa98c7729c0b74f29ba19fe14d8a3763ba5b0ef3b5781399",
+          "afterSha256": "aefd4b65a9b5a2781a90326850add9bb136ab7f6e8ad007d31f3119b78d04c5e"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/tools/status.py",
+          "beforeSha256": "6dc3c5d57abcf1fe1fa6b5d0b77355d8d23ed2832dab1fb985b1b591950a0968",
+          "afterSha256": "2a9113a7a066ecb6b898db4aa5a15a7f23faf79fc9dc7649529c938965637fcd"
+        },
+        {
+          "path": "mcp-server/src/unreal_agent_player/transport.py",
+          "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
+          "afterSha256": "9433466cf9516356cca2efcb69ea7fde2956904b2baef978c822ea832d14125e"
+        },
+        {
+          "path": "Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp",
+          "beforeSha256": "bdfc47debb47a40616cdf818f0a3ef1309c70414cbf567bc4c200ffbcedeaae9",
+          "afterSha256": "6270f64b5ac7e13735378a528e264e56879ed4ed148f1694aa21b33b3d85c635"
+        }
+      ],
+      "notes": [
+        "Includes v3 queue-aware status, fixed preset discovery and single-dispatch binding.",
+        "Native ownership correlates the queued and active request settings; the server retains a private token and a unique machine grant.",
+        "Uses 64-bit coordinates for the native Slate and UMG text deduplication key on UE 5.9."
+      ]
+    },
+    {
+      "id": "hayba-nexus-material-receipt-v2",
+      "provider": "hayba",
+      "baseCommit": "caab53aa02100ad26c63d8d9cc655cd471b1b918",
+      "file": "patches/hayba-nexus-material-receipt-v2.patch",
+      "sha256": "00124c653420d05f151ca17723865e9ab3c7f357c7ca9bc0d21dca4d0dfc42b5",
+      "capabilityMarker": {
+        "tool": "material_nexus_identity",
+        "responseField": "nexus_material_receipt_version",
+        "value": 2
+      },
+      "files": [
+        {
+          "path": "mcp-tools/hayba-mcp/src/tools/index.ts",
+          "beforeSha256": "1cd24708450d707c2bf4025c9ea00544409247785a2589154c3bdae3b7141dfd",
+          "afterSha256": "ec770c5b08579c6ef1bc5359751936ce03cf0529e385da5fc7f155dc6dd2305b"
+        },
+        {
+          "path": "mcp-tools/hayba-mcp/src/tools/material/material-set-param.ts",
+          "beforeSha256": "7b9b5d08371cdffdc1d7f734a57a229d0f8a0bba329362e647dd564c06f5726e",
+          "afterSha256": "0245c64c60ec834a3e667fc0691923d384bc7cfe5a564104dd751dd3e4eb9d70"
+        },
+        {
+          "path": "mcp-tools/hayba-mcp/src/tools/tool-executor.ts",
+          "beforeSha256": "2712a8b2428522121464267cbb496622695c3834561143327c051982d27bb65c",
+          "afterSha256": "8b38b0713b1673b90efec566c68ed49f296b6123c67939fac2c12194191cb67e"
+        },
+        {
+          "path": "unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/HaybaMCPCommandSets.h",
+          "beforeSha256": "b306b38e2c4b415340c4854db3249f97730fecc19ffce90a5b0f8399c65b4dd7",
+          "afterSha256": "270bee80a724b2e0538042fcba27c90f72391c34f948691b0c12c7b1a621ac05"
+        },
+        {
+          "path": "unreal/HaybaMCPToolkit/Source/HaybaMCPToolkit/Private/handlers/HaybaMCPMaterialHandler.cpp",
+          "beforeSha256": "28a5e03bb959bf8a3d9be17b7e7da5d923906b5b05b4171d2479e22726298967",
+          "afterSha256": "a4fc597074570ec0f1976f7df43c241d952db81848267f78fb27b63b3bad315a"
+        }
+      ],
+      "notes": [
+        "Includes the v1 no-retry behavior and adds an optional native receipt selector.",
+        "Exact binary32 readback and exact resolved object paths are verified; v1 direct semantics remain when the selector is omitted."
+      ]
+    },
+    {
+      "id": "ue-mcp-nexus-guarded-save-v2",
+      "provider": "ue-mcp",
+      "baseCommit": "1467e17a20360105969895eb26c4369057a03f8b",
+      "file": "patches/ue-mcp-nexus-guarded-save-v2.patch",
+      "sha256": "a5f9a7ba0f7e999992cc05e1bf336980ed0704df7f60a7655f9e08529a8d43c5",
+      "capabilityMarker": {
+        "tool": "tools",
+        "category": "project",
+        "method": "get_status",
+        "responseField": "bridgeProtocol.features",
+        "containsAll": [
+          "nexus-pagination-count-v1",
+          "nexus-level-save-guard-v1"
+        ]
+      },
+      "files": [
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/BridgeServer.cpp",
+          "beforeSha256": "e4009c108159051da440280603973d98d53b802744810d2ae1647da0c1922269",
+          "afterSha256": "0316aeb17b2fc4499ac427d33592b93bbef6cc7e48a65ad73e6e9339a8a45a0b"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerPagination.h",
+          "beforeSha256": "e34b009a54e4769e008d2befa93b570e597d9f348242c2611bece3d38ac0d382",
+          "afterSha256": "5d52a098c34b979a9aed0242ee3e6f6e8da708833f8ede1daa2d26b4428d3fbc"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
+          "beforeSha256": "eb84161847538a74e00431d155ac3e3a915993dec7b451446b9d47481dbc82d7",
+          "afterSha256": "2b6bfab71d2a3515e47e5d8578560f35b264de6026d0bb48d81a4c6720f56132"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp",
+          "beforeSha256": "a5faf26b1a08687cae831e5e4fa9aeb6f407cea79c1c52932ea0b5ea87da970b",
+          "afterSha256": "fa84d85c7370762f33ff7e7a0650faa789f77dce2e4184c6ac6faa0e12e0d665"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
+          "beforeSha256": "3e0bf05607ee06fa73312f769714529729f14ab4e1838b5a0ad619203f67f5ea",
+          "afterSha256": "e4aec1660aa2aac13f353535e79dc1c1ec86ef444031cb051fa39394b44bffa2"
+        },
+        {
+          "path": "src/tools/project/sessions.ts",
+          "beforeSha256": "8f4f2df62bceff2f9b892989d87d465855fd071b2c98dde4d7aa6f96a7e9692c",
+          "afterSha256": "5a26a17fa785f4b962d144a9312c7dfa58df0989a7e27aa16e55bbcd194e8bcc"
+        },
+        {
+          "path": "src/tools/specs/level.generated.ts",
+          "beforeSha256": "ea45b33054efd4ddc4835da50bfe952f0efd1045af99ec1cb55eec69d40f4dcc",
+          "afterSha256": "97806b22bd33b5f4005d70e70411628a5bb22555fa6ed1f814fce53422d6cd84"
+        },
+        {
+          "path": "tests/golden/handler-specs.json",
+          "beforeSha256": "9395b234a0b67a7a5345213d82952348a5725255a2ddfda60c9b2017fbbe2d89",
+          "afterSha256": "ee062489406adb02cefa2b843bc73b2435590b1f914d6c8679ce793a216c1ace"
+        }
+      ],
+      "notes": [
+        "Includes pagination v1. Guarded level save checks the exact current package before mutation and does not call external-package deletion.",
+        "Requires rebuilding the native plugin and TypeScript server; ordinary save behavior remains when guard fields are omitted."
+      ]
+    },
+    {
+      "id": "ue-mcp-nexus-direct-pie-v1",
+      "provider": "ue-mcp",
+      "baseCommit": "1467e17a20360105969895eb26c4369057a03f8b",
+      "file": "patches/ue-mcp-nexus-direct-pie-v1.patch",
+      "sha256": "69940f6d2e7731a77cb104747d5dcee021de6555a6f2113d32192a8eea48d522",
+      "capabilityMarker": {
+        "tool": "tools",
+        "responseField": "bridgeProtocol.features",
+        "containsAll": [
+          "nexus-pagination-count-v1",
+          "nexus-level-save-guard-v1",
+          "nexus-direct-pie-capture-v1"
+        ]
+      },
+      "files": [
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/BridgeServer.cpp",
+          "beforeSha256": "e4009c108159051da440280603973d98d53b802744810d2ae1647da0c1922269",
+          "afterSha256": "a43cbeb6c8af53567a4e24b7e96282c39cb7a8e41ef8184f0d21a6ea0ccd8af1"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerPagination.h",
+          "beforeSha256": "e34b009a54e4769e008d2befa93b570e597d9f348242c2611bece3d38ac0d382",
+          "afterSha256": "5d52a098c34b979a9aed0242ee3e6f6e8da708833f8ede1daa2d26b4428d3fbc"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp",
+          "beforeSha256": "61142069bd62c2520e565e1d5cf7f4dd0022981f0112620340cde7d4754ec348",
+          "afterSha256": "8a0a9cdda2c26d70f4b99feb025e5962df18638942c8feb2c015b866ac40a23e"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.h",
+          "beforeSha256": "f2e70f8d38c6a77b76496c82cd369ace1a91c68105bff5399ddfd7fdb0a03f0d",
+          "afterSha256": "ea8f15abfccc05c415f15468e9c51e541afe038c17dabf9153c01db91c51a3b8"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
+          "beforeSha256": "eb84161847538a74e00431d155ac3e3a915993dec7b451446b9d47481dbc82d7",
+          "afterSha256": "2b6bfab71d2a3515e47e5d8578560f35b264de6026d0bb48d81a4c6720f56132"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp",
+          "beforeSha256": "a5faf26b1a08687cae831e5e4fa9aeb6f407cea79c1c52932ea0b5ea87da970b",
+          "afterSha256": "fa84d85c7370762f33ff7e7a0650faa789f77dce2e4184c6ac6faa0e12e0d665"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
+          "beforeSha256": "3e0bf05607ee06fa73312f769714529729f14ab4e1838b5a0ad619203f67f5ea",
+          "afterSha256": "e4aec1660aa2aac13f353535e79dc1c1ec86ef444031cb051fa39394b44bffa2"
+        },
+        {
+          "path": "src/bridge/bridge.ts",
+          "beforeSha256": "bda3ee142027f5de3f34c5896d391a14c78a3c93d3f9e220d9a2219ad85ffa9a",
+          "afterSha256": "3280f2b3f3ae57742f3923b7aa3ee878fc5fa374b0c5badfda475e6696e3584e"
+        },
+        {
+          "path": "src/tools/editor.ts",
+          "beforeSha256": "790b37fb7b1d2cb0680c525824c0806118d4f8edfbb5ef42d046405e64f43b4b",
+          "afterSha256": "91d4b500a6efa075e23efc96f50877f60e6c7e4104d8c962994bdd68999b7cb0"
+        },
+        {
+          "path": "src/tools/project/sessions.ts",
+          "beforeSha256": "8f4f2df62bceff2f9b892989d87d465855fd071b2c98dde4d7aa6f96a7e9692c",
+          "afterSha256": "5a26a17fa785f4b962d144a9312c7dfa58df0989a7e27aa16e55bbcd194e8bcc"
+        },
+        {
+          "path": "src/tools/specs/editor.generated.ts",
+          "beforeSha256": "4cb02a39ef2f6019884dbf313cdaf35a4ede7e7b823afe10ccd834309d779f17",
+          "afterSha256": "ce22ee31f24fc247d5af6d8881aaeb9313edc4fc032c0fd747aa533350def9cf"
+        },
+        {
+          "path": "src/tools/specs/level.generated.ts",
+          "beforeSha256": "ea45b33054efd4ddc4835da50bfe952f0efd1045af99ec1cb55eec69d40f4dcc",
+          "afterSha256": "97806b22bd33b5f4005d70e70411628a5bb22555fa6ed1f814fce53422d6cd84"
+        },
+        {
+          "path": "tests/golden/handler-specs.json",
+          "beforeSha256": "9395b234a0b67a7a5345213d82952348a5725255a2ddfda60c9b2017fbbe2d89",
+          "afterSha256": "08ed21d8fe143be24ab7667aa0ae4181c3887aa3587b43b729caa33c490f4ef8"
+        }
+      ],
+      "notes": [
+        "Includes guarded level save and pagination. Screenshot capture uses a bounded dedicated websocket and returns an MCP image.",
+        "Requires rebuilding both native plugin and TypeScript server; source checks do not attest loaded artifacts."
+      ]
+    },
+    {
+      "id": "ue-mcp-nexus-owned-hold-v1",
+      "provider": "ue-mcp",
+      "baseCommit": "1467e17a20360105969895eb26c4369057a03f8b",
+      "file": "patches/ue-mcp-nexus-owned-hold-v1.patch",
+      "sha256": "a594c0fbad624990e1edd736f28868d91f815c1e2d38acd5bf130f405fde3f3a",
+      "capabilityMarker": {
+        "tool": "tools",
+        "responseField": "bridgeProtocol.features",
+        "containsAll": [
+          "nexus-pagination-count-v1",
+          "nexus-level-save-guard-v1",
+          "nexus-direct-pie-capture-v1",
+          "nexus-owned-input-hold-v1"
+        ]
+      },
+      "files": [
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/BridgeServer.cpp",
+          "beforeSha256": "e4009c108159051da440280603973d98d53b802744810d2ae1647da0c1922269",
+          "afterSha256": "1b28a2e69be683166b88e661af343c9ec3ec994936df42aa6a5e9451365506e1"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerPagination.h",
+          "beforeSha256": "e34b009a54e4769e008d2befa93b570e597d9f348242c2611bece3d38ac0d382",
+          "afterSha256": "5d52a098c34b979a9aed0242ee3e6f6e8da708833f8ede1daa2d26b4428d3fbc"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp",
+          "beforeSha256": "61142069bd62c2520e565e1d5cf7f4dd0022981f0112620340cde7d4754ec348",
+          "afterSha256": "8a0a9cdda2c26d70f4b99feb025e5962df18638942c8feb2c015b866ac40a23e"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.h",
+          "beforeSha256": "f2e70f8d38c6a77b76496c82cd369ace1a91c68105bff5399ddfd7fdb0a03f0d",
+          "afterSha256": "ea8f15abfccc05c415f15468e9c51e541afe038c17dabf9153c01db91c51a3b8"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
+          "beforeSha256": "eb84161847538a74e00431d155ac3e3a915993dec7b451446b9d47481dbc82d7",
+          "afterSha256": "2b6bfab71d2a3515e47e5d8578560f35b264de6026d0bb48d81a4c6720f56132"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp",
+          "beforeSha256": "a5faf26b1a08687cae831e5e4fa9aeb6f407cea79c1c52932ea0b5ea87da970b",
+          "afterSha256": "fa84d85c7370762f33ff7e7a0650faa789f77dce2e4184c6ac6faa0e12e0d665"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
+          "beforeSha256": "3e0bf05607ee06fa73312f769714529729f14ab4e1838b5a0ad619203f67f5ea",
+          "afterSha256": "e4aec1660aa2aac13f353535e79dc1c1ec86ef444031cb051fa39394b44bffa2"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers.cpp",
+          "beforeSha256": "a4639ee68e35cad53d9e3f1b9bc278c25005ea6021a0cb69af208ae0a3aefb53",
+          "afterSha256": "c439fcdae4cd27459a8c87a940625294914737136c79cc3822dffdceb8337d08"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers_InputInject.cpp",
+          "beforeSha256": "5f104a98a2d57bc3017eefd2be77bbda04c7f2ec63b4af6becfbcd45586d3b1f",
+          "afterSha256": "d2e416c8ac75b00f3e6b0647bba08a04e90acc3e9316619b588119ad4d94eb55"
+        },
+        {
+          "path": "src/bridge/bridge.ts",
+          "beforeSha256": "bda3ee142027f5de3f34c5896d391a14c78a3c93d3f9e220d9a2219ad85ffa9a",
+          "afterSha256": "3280f2b3f3ae57742f3923b7aa3ee878fc5fa374b0c5badfda475e6696e3584e"
+        },
+        {
+          "path": "src/tools/editor.ts",
+          "beforeSha256": "790b37fb7b1d2cb0680c525824c0806118d4f8edfbb5ef42d046405e64f43b4b",
+          "afterSha256": "91d4b500a6efa075e23efc96f50877f60e6c7e4104d8c962994bdd68999b7cb0"
+        },
+        {
+          "path": "src/tools/pie.ts",
+          "beforeSha256": "a878055c8196fda3aa0ad624d0f57c80190c0b8f41c5ceaebcde53435a83597c",
+          "afterSha256": "7a0b00e49ab106ef66ca6e40b4cfed1176c5f776ae3eb867f597fa083fc19223"
+        },
+        {
+          "path": "src/tools/project/sessions.ts",
+          "beforeSha256": "8f4f2df62bceff2f9b892989d87d465855fd071b2c98dde4d7aa6f96a7e9692c",
+          "afterSha256": "5a26a17fa785f4b962d144a9312c7dfa58df0989a7e27aa16e55bbcd194e8bcc"
+        },
+        {
+          "path": "src/tools/specs/editor.generated.ts",
+          "beforeSha256": "4cb02a39ef2f6019884dbf313cdaf35a4ede7e7b823afe10ccd834309d779f17",
+          "afterSha256": "ce22ee31f24fc247d5af6d8881aaeb9313edc4fc032c0fd747aa533350def9cf"
+        },
+        {
+          "path": "src/tools/specs/level.generated.ts",
+          "beforeSha256": "ea45b33054efd4ddc4835da50bfe952f0efd1045af99ec1cb55eec69d40f4dcc",
+          "afterSha256": "97806b22bd33b5f4005d70e70411628a5bb22555fa6ed1f814fce53422d6cd84"
+        },
+        {
+          "path": "src/tools/specs/pie.generated.ts",
+          "beforeSha256": "d21d8cf71f211a42170d721bfa6caf92064ee4c5fd0ad1bd5afd1c48db7167a8",
+          "afterSha256": "ae5a388017a83cf2ffb7a15af476d31517183f340ee2992fd2f50d0aaeb04dde"
+        },
+        {
+          "path": "tests/golden/handler-specs.json",
+          "beforeSha256": "9395b234a0b67a7a5345213d82952348a5725255a2ddfda60c9b2017fbbe2d89",
+          "afterSha256": "09f2b094df5dc8b68b0f620038002cbdb3f6ddc31bda40a45b60a8b78c815817"
+        }
+      ],
+      "notes": [
+        "Includes direct PIE screenshot, guarded level save and pagination. Independent per-frame hold injection avoids modifying shared continuous slots.",
+        "Requires rebuilt native plugin and TypeScript server. The finite real-time hold lease is checked while the editor ticks."
+      ]
+    },
+    {
+      "id": "claireon-nexus-compile-loaded-v2",
+      "provider": "claireon",
+      "baseCommit": "89bee2f4c62d1df625cca71ae66e7c81a415a009",
+      "file": "patches/claireon-nexus-compile-loaded-v2.patch",
+      "sha256": "ba8ee5794a30543bb4681cf00c470dbae79a940d9dc053c3dd6a67626506bfc6",
+      "capabilityMarker": {
+        "tool": "tool_search",
+        "innerTool": "bp_compile_batch",
+        "parameter": "nexus_exact_no_save",
+        "type": "boolean"
+      },
+      "files": [
+        {
+          "path": "Source/Claireon/Private/ClaireonBridge.cpp",
+          "beforeSha256": "c3c3bb4ea7ec583db110c5b6dd75fdc700485daef7b7aa470374bdc5d0c56428",
+          "afterSha256": "3b6ab09ad2e6b2cbcd087400153b246fd0ac8153b721f8055e54c326218ef0a7"
+        },
+        {
+          "path": "Source/Claireon/Private/ClaireonSessionManager.cpp",
+          "beforeSha256": "52f0a25f7cc6f1ed7174a57d754b2b0ff119477cf204a82ac566d3fc737ce736",
+          "afterSha256": "e98dcfd8a3a74ee5b942c98c4c26ed8dfca0edd394d99540435e3bc009445964"
+        },
+        {
+          "path": "Source/Claireon/Private/Tests/ClaireonTestTypes.h",
+          "beforeSha256": "5831c8ac2c0d78d5f058403945a68e27c5076cff3e26fab811829a778cf3f474",
+          "afterSha256": "1aa3d62aff5de28df07e2c84fa2df63c2f26a71d21b020dd2424e518c5032ecd"
+        },
+        {
+          "path": "Source/Claireon/Private/Tools/ClaireonTool_BlueprintCompileBatch.cpp",
+          "beforeSha256": "88e7def15c7d4a7d1e2dc6d6345911c871d0b60cd04690e6b1efdf3d7d1a493e",
+          "afterSha256": "52e3c0903877e04a21623ee485c258dfe9c58f08e8d1b8acc7b050e8f7324d85"
+        },
+        {
+          "path": "Source/Claireon/Private/Tools/ClaireonTool_ExecutePython.cpp",
+          "beforeSha256": "fe1882f87c619fbd0c51c80e56b5ba13833cb6462974652f1162b0008a171e2c",
+          "afterSha256": "e1a3e354e83f9e68f9ed6eb89effdf55e9230c2f8798e6239b257086f0041abe"
+        },
+        {
+          "path": "Source/Claireon/Public/ClaireonSessionManager.h",
+          "beforeSha256": "e93c19bbccc4170c98c6a4cbcb95d60ca7a1c85d20c1e3be6fbbdc7bdd33e9aa",
+          "afterSha256": "e7a7ba0beb5f8b148edfe101e39c33c71a8f5014ddc9b56497e4ae0340549053"
+        },
+        {
+          "path": "Source/Claireon/Private/Tools/ClaireonLandscapeTool_PaintLayer.cpp",
+          "beforeSha256": "411fda17b8a9d64c1b111b9e99550bfb5c4321ab33e4686e9a0b370b6e89ca85",
+          "afterSha256": "be2bde597f139a74dac8fb99afe41b1bb7705e62526a53a1b3be5066d42a65bb"
+        },
+        {
+          "path": "Source/Claireon/Private/Tools/ClaireonProxyTableHelpers.cpp",
+          "beforeSha256": "c3730417406a80f79bfa6eb690d0cc22628a2def7cdcd1447797f0675be4defd",
+          "afterSha256": "ec9b90ad66d59dd392b84e8c739041ed8db3e168514e73c4466c4f1c0e25a382"
+        }
+      ],
+      "notes": [
+        "Includes the no-autosave python wrapper. The exact loaded compile form refuses folder expansion and expired-session cleanup and uses SkipSave.",
+        "Requires rebuilding the Claireon native plugin; loaded artifact provenance remains separate.",
+        "Adapts the landscape paint read and ProxyTable output bindings to UE 5.9 while retaining the existing no-autosave live marker."
+      ]
+    },
+    {
+      "id": "ue-mcp-nexus-checked-delete-v1",
+      "provider": "ue-mcp",
+      "baseCommit": "1467e17a20360105969895eb26c4369057a03f8b",
+      "file": "patches/ue-mcp-nexus-checked-delete-v1.patch",
+      "sha256": "98c50ec40105c452c1b2dca928ef974d6a927793f1497d11d46786c1c3d79935",
+      "capabilityMarker": {
+        "tool": "tools",
+        "responseField": "bridgeProtocol.features",
+        "containsAll": [
+          "nexus-pagination-count-v1",
+          "nexus-level-save-guard-v1",
+          "nexus-direct-pie-capture-v1",
+          "nexus-owned-input-hold-v1",
+          "nexus-checked-actor-delete-v1"
+        ]
+      },
+      "files": [
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/BridgeServer.cpp",
+          "beforeSha256": "e4009c108159051da440280603973d98d53b802744810d2ae1647da0c1922269",
+          "afterSha256": "184713f5129e50fb4db4a4f2d420b127cae6b36b53d28accb4077d088e25734d"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/HandlerPagination.h",
+          "beforeSha256": "e34b009a54e4769e008d2befa93b570e597d9f348242c2611bece3d38ac0d382",
+          "afterSha256": "5d52a098c34b979a9aed0242ee3e6f6e8da708833f8ede1daa2d26b4428d3fbc"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.cpp",
+          "beforeSha256": "61142069bd62c2520e565e1d5cf7f4dd0022981f0112620340cde7d4754ec348",
+          "afterSha256": "8a0a9cdda2c26d70f4b99feb025e5962df18638942c8feb2c015b866ac40a23e"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Editor/EditorHandlers.h",
+          "beforeSha256": "f2e70f8d38c6a77b76496c82cd369ace1a91c68105bff5399ddfd7fdb0a03f0d",
+          "afterSha256": "ea8f15abfccc05c415f15468e9c51e541afe038c17dabf9153c01db91c51a3b8"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers.cpp",
+          "beforeSha256": "eb84161847538a74e00431d155ac3e3a915993dec7b451446b9d47481dbc82d7",
+          "afterSha256": "9c2f72f76e4e68ebb4370c8e1242f23e50dd5e4ccaa4dc7229dde13ddc453477"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_MultiLevel.cpp",
+          "beforeSha256": "a5faf26b1a08687cae831e5e4fa9aeb6f407cea79c1c52932ea0b5ea87da970b",
+          "afterSha256": "fa84d85c7370762f33ff7e7a0650faa789f77dce2e4184c6ac6faa0e12e0d665"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/Level/LevelHandlers_Save.cpp",
+          "beforeSha256": "3e0bf05607ee06fa73312f769714529729f14ab4e1838b5a0ad619203f67f5ea",
+          "afterSha256": "e4aec1660aa2aac13f353535e79dc1c1ec86ef444031cb051fa39394b44bffa2"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers.cpp",
+          "beforeSha256": "a4639ee68e35cad53d9e3f1b9bc278c25005ea6021a0cb69af208ae0a3aefb53",
+          "afterSha256": "c439fcdae4cd27459a8c87a940625294914737136c79cc3822dffdceb8337d08"
+        },
+        {
+          "path": "plugin/ue_mcp_bridge/Source/UE_MCP_Bridge/Private/Handlers/PIE/PIEHandlers_InputInject.cpp",
+          "beforeSha256": "5f104a98a2d57bc3017eefd2be77bbda04c7f2ec63b4af6becfbcd45586d3b1f",
+          "afterSha256": "d2e416c8ac75b00f3e6b0647bba08a04e90acc3e9316619b588119ad4d94eb55"
+        },
+        {
+          "path": "src/bridge/bridge.ts",
+          "beforeSha256": "bda3ee142027f5de3f34c5896d391a14c78a3c93d3f9e220d9a2219ad85ffa9a",
+          "afterSha256": "3280f2b3f3ae57742f3923b7aa3ee878fc5fa374b0c5badfda475e6696e3584e"
+        },
+        {
+          "path": "src/tools/editor.ts",
+          "beforeSha256": "790b37fb7b1d2cb0680c525824c0806118d4f8edfbb5ef42d046405e64f43b4b",
+          "afterSha256": "91d4b500a6efa075e23efc96f50877f60e6c7e4104d8c962994bdd68999b7cb0"
+        },
+        {
+          "path": "src/tools/pie.ts",
+          "beforeSha256": "a878055c8196fda3aa0ad624d0f57c80190c0b8f41c5ceaebcde53435a83597c",
+          "afterSha256": "7a0b00e49ab106ef66ca6e40b4cfed1176c5f776ae3eb867f597fa083fc19223"
+        },
+        {
+          "path": "src/tools/project/sessions.ts",
+          "beforeSha256": "8f4f2df62bceff2f9b892989d87d465855fd071b2c98dde4d7aa6f96a7e9692c",
+          "afterSha256": "5a26a17fa785f4b962d144a9312c7dfa58df0989a7e27aa16e55bbcd194e8bcc"
+        },
+        {
+          "path": "src/tools/specs/editor.generated.ts",
+          "beforeSha256": "4cb02a39ef2f6019884dbf313cdaf35a4ede7e7b823afe10ccd834309d779f17",
+          "afterSha256": "ce22ee31f24fc247d5af6d8881aaeb9313edc4fc032c0fd747aa533350def9cf"
+        },
+        {
+          "path": "src/tools/specs/level.generated.ts",
+          "beforeSha256": "ea45b33054efd4ddc4835da50bfe952f0efd1045af99ec1cb55eec69d40f4dcc",
+          "afterSha256": "97806b22bd33b5f4005d70e70411628a5bb22555fa6ed1f814fce53422d6cd84"
+        },
+        {
+          "path": "src/tools/specs/pie.generated.ts",
+          "beforeSha256": "d21d8cf71f211a42170d721bfa6caf92064ee4c5fd0ad1bd5afd1c48db7167a8",
+          "afterSha256": "ae5a388017a83cf2ffb7a15af476d31517183f340ee2992fd2f50d0aaeb04dde"
+        },
+        {
+          "path": "tests/golden/handler-specs.json",
+          "beforeSha256": "9395b234a0b67a7a5345213d82952348a5725255a2ddfda60c9b2017fbbe2d89",
+          "afterSha256": "09f2b094df5dc8b68b0f620038002cbdb3f6ddc31bda40a45b60a8b78c815817"
+        }
+      ],
+      "notes": [
+        "Includes the owned-hold v1 patch and checks exact actor-path resolution and Unreal destruction return values.",
+        "Requires a rebuilt native plugin. A successful deletion receipt is not an independent post-delete world readback."
+      ]
+    },
+    {
+      "id": "enginewire-nexus-ue59-v1",
+      "provider": "enginewire",
+      "baseCommit": "2792ba198403bf0842a6cd91f87113d9d86db8e3",
+      "file": "patches/enginewire-nexus-ue59.patch",
+      "sha256": "f4acdf341dac91a967814b6d7ab7c0ff0b8d82013808ac2e4dfeead81b7cb325",
+      "capabilityMarker": {
+        "tool": "unreal",
+        "operation": "execute",
+        "action": "get_project_settings",
+        "responseField": "nexusUe59Compatibility",
+        "value": 1
+      },
+      "files": [
+        {
+          "path": "plugins/EngineWire/Source/EngineWire/Private/Domains/Environment/Inspection/McpEnvInspectSettings.cpp",
+          "beforeSha256": "b971c5938c854aefb7de5218b9292e73f561681eea1e833340da4747e4a167b1",
+          "afterSha256": "545c8a3f885a1c76f709bbbf8d4525637c151aa85642635f2b73f1d8469563ae"
+        },
+        {
+          "path": "plugins/EngineWire/Source/EngineWire/Private/Domains/Environment/Runtime/McpEnvFoliageAssets.cpp",
+          "beforeSha256": "01160f150e0cbbccc79244ba73e57b09544a08e097d8d4be6939cea5bb661bdc",
+          "afterSha256": "6d9d2544f832f07629910ca87a06f1e1faf1173c7ef3e312671a40900ca2ea7a"
+        },
+        {
+          "path": "plugins/EngineWire/Source/EngineWire/Private/Domains/Landscape/McpLandscapeLayerPaint.cpp",
+          "beforeSha256": "fb31d307e473011bf8d8dd574d81de3138a49a571aba6432a4d55cbb19ffa8ab",
+          "afterSha256": "ca8925038db2a25e8693245fda747f0c533d5e52ed376ce7094da1cadcc1072e"
+        },
+        {
+          "path": "plugins/EngineWire/Source/EngineWire/Private/Domains/MaterialAuthoring/Nodes/McpMatAddLandscapeLayer.cpp",
+          "beforeSha256": "82fc45d661f8b495acc099873267a6de0f94c3c662e0d8495e2e61719755479a",
+          "afterSha256": "9d96b9d6f8edd4b550c05d1657e7eacc8268b8bc4ed9ae4f960d99620b10bab8"
+        },
+        {
+          "path": "plugins/EngineWire/Source/EngineWireFab/Private/EngineWireFabModule.cpp",
+          "beforeSha256": "9b1cd7222619f46ab6ee1c1660dd53f97d3a0d2092b2aa6493afb79a09570a86",
+          "afterSha256": "07d68cec07fb3920bc2ba8ab215e9ceddc28c6d2fe4e3b5f7f71af799467b93f"
+        }
+      ],
+      "notes": [
+        "Uses UE 5.9 landscape accessors and Fab’s public request entry point, which submits to the native queue.",
+        "Nexus requires the native marker in the read-only project settings receipt when this patch is configured."
+      ]
+    }
+  ]
+}

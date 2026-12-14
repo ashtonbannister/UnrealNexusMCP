@@ -1,0 +1,61 @@
+{
+  "id": "uap-nexus-strict-status-v2-proposal",
+  "status": "registered-opt-in-not-qualified",
+  "provider": "unrealagentplayer",
+  "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
+  "file": "patches/uap-nexus-strict-status-v2.patch",
+  "sha256": "a2c3fe9a81baee4ed0ea045738b3dbba6df46d6ab4a600fb6e567135b67d6a39",
+  "supersedesForFutureReview": "uap-nexus-no-replay-v1",
+  "capabilityMarker": {
+    "tool": "bridge_status",
+    "responseField": "nexus_pie_status_validation",
+    "value": {
+      "version": 2,
+      "phase": "exact_native_enum",
+      "elapsed": "finite_nonnegative",
+      "missing_or_invalid": "error"
+    }
+  },
+  "files": [
+    {
+      "path": "mcp-server/src/unreal_agent_player/errors.py",
+      "beforeSha256": "232d6db2fc47f7bac1a128bfe359df1c94688f521b89841b57c884f9c97d3d21",
+      "afterSha256": "76d3ff369ce56a0b3c7e1ed0a9c86b77834de7077e2748481dcf8a8344707888"
+    },
+    {
+      "path": "mcp-server/src/unreal_agent_player/server.py",
+      "beforeSha256": "85de28d1969291baffbe7ad3d0cc53802ddf1d249a472d892938c84c2224a79e",
+      "afterSha256": "5457511a021f3f9c573d0c62efddc8ee2dac7936ed3ec76745aa13b9b6cbe5e8"
+    },
+    {
+      "path": "mcp-server/src/unreal_agent_player/tools/pie.py",
+      "beforeSha256": "923ded7d04c606cee171b8255cc9280c8e2f1be37a0f872bc4113d245a961b09",
+      "afterSha256": "6cb0a1ea3aac20d9a1f9497eb59451f8bce7c328160bb5206341460cd85c78e6"
+    },
+    {
+      "path": "mcp-server/src/unreal_agent_player/tools/python_exec.py",
+      "beforeSha256": "f6632bed2977dfc6aa98c7729c0b74f29ba19fe14d8a3763ba5b0ef3b5781399",
+      "afterSha256": "aefd4b65a9b5a2781a90326850add9bb136ab7f6e8ad007d31f3119b78d04c5e"
+    },
+    {
+      "path": "mcp-server/src/unreal_agent_player/tools/status.py",
+      "beforeSha256": "6dc3c5d57abcf1fe1fa6b5d0b77355d8d23ed2832dab1fb985b1b591950a0968",
+      "afterSha256": "bae21ee4be448e2f5e2b818831ee6fcbaa33a2d56eb0af6cc2220222724a2178"
+    },
+    {
+      "path": "mcp-server/src/unreal_agent_player/transport.py",
+      "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
+      "afterSha256": "2a593974e1fbcf14b93aae620ffbefcfa5ad82cee613ab0a4d46ecff9af35a26"
+    },
+    {
+      "path": "Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp",
+      "beforeSha256": "bdfc47debb47a40616cdf818f0a3ef1309c70414cbf567bc4c200ffbcedeaae9",
+      "afterSha256": "6270f64b5ac7e13735378a528e264e56879ed4ed148f1694aa21b33b3d85c635"
+    }
+  ],
+  "limits": [
+    "Registered for explicit opt-in source/fixture verification; no route enabled or hold lifted.",
+    "No proof of loaded binaries, live status, PIE ownership, or exclusive project grants.",
+    "Native enum representation must be verified against the selected engine; unknown serialization fails closed."
+  ]
+}

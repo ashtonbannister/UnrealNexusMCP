@@ -1,0 +1,143 @@
+diff --git a/plugins/EngineWire/Source/EngineWire/Private/Domains/Environment/Inspection/McpEnvInspectSettings.cpp b/plugins/EngineWire/Source/EngineWire/Private/Domains/Environment/Inspection/McpEnvInspectSettings.cpp
+index 6ae1c8a9b13170df852a5d291f5dce46a0386def..77a95dd20c05429acea18144e27c552edaf1296c 100644
+--- a/plugins/EngineWire/Source/EngineWire/Private/Domains/Environment/Inspection/McpEnvInspectSettings.cpp
++++ b/plugins/EngineWire/Source/EngineWire/Private/Domains/Environment/Inspection/McpEnvInspectSettings.cpp
+@@ -22,6 +22,7 @@ bool HandleInspectSettingsAction(
+             Resp->SetStringField(TEXT("engineVersion"), FEngineVersion::Current().ToString());
+             Resp->SetStringField(TEXT("buildConfig"), LexToString(FApp::GetBuildConfiguration()));
+             Resp->SetStringField(TEXT("projectDir"), FPaths::ProjectDir());
++            Resp->SetNumberField(TEXT("nexusUe59Compatibility"), 1);
+             if (const UGeneralProjectSettings* ProjectSettings = GetDefault<UGeneralProjectSettings>())
+             {
+                 Resp->SetStringField(TEXT("description"), ProjectSettings->Description);
+diff --git a/plugins/EngineWire/Source/EngineWire/Private/Domains/Environment/Runtime/McpEnvFoliageAssets.cpp b/plugins/EngineWire/Source/EngineWire/Private/Domains/Environment/Runtime/McpEnvFoliageAssets.cpp
+index e9adb4a5ea3ba8bd59a0eb3ab90486038aaac06f..4f5d4cadd180979b0569a0307f75578bb0d18085 100644
+--- a/plugins/EngineWire/Source/EngineWire/Private/Domains/Environment/Runtime/McpEnvFoliageAssets.cpp
++++ b/plugins/EngineWire/Source/EngineWire/Private/Domains/Environment/Runtime/McpEnvFoliageAssets.cpp
+@@ -1,4 +1,5 @@
+ #include "Domains/Environment/Runtime/McpEnvAssetValidate.h"
++#include "UObject/UnrealType.h"
+ #include "Domains/Environment/McpEnvShared.h"
+ #include "Domains/Foliage/McpFoliagePrivate.h"
+ 
+@@ -226,16 +227,24 @@ PRAGMA_ENABLE_DEPRECATION_WARNINGS
+     double Hardness = 0.0;
+     if (Payload->TryGetNumberField(TEXT("hardness"), Hardness))
+     {
++#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
++        LayerInfo->SetHardness(static_cast<float>(Hardness), false, EPropertyChangeType::ValueSet);
++#else
+ PRAGMA_DISABLE_DEPRECATION_WARNINGS
+         LayerInfo->Hardness = static_cast<float>(Hardness);
+ PRAGMA_ENABLE_DEPRECATION_WARNINGS
++#endif
+     }
+ 
+     if (PhysicalMaterial)
+     {
++#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
++        LayerInfo->SetPhysicalMaterial(PhysicalMaterial, false);
++#else
+ PRAGMA_DISABLE_DEPRECATION_WARNINGS
+         LayerInfo->PhysMaterial = PhysicalMaterial;
+ PRAGMA_ENABLE_DEPRECATION_WARNINGS
++#endif
+     }
+ 
+     bool bNoWeightBlend = false;
+diff --git a/plugins/EngineWire/Source/EngineWire/Private/Domains/Landscape/McpLandscapeLayerPaint.cpp b/plugins/EngineWire/Source/EngineWire/Private/Domains/Landscape/McpLandscapeLayerPaint.cpp
+index d5b3e0e2f84386497356e736feb43bdd0b54a5e5..6d2052ac6c9fcc8546cff38448576338e19685c0 100644
+--- a/plugins/EngineWire/Source/EngineWire/Private/Domains/Landscape/McpLandscapeLayerPaint.cpp
++++ b/plugins/EngineWire/Source/EngineWire/Private/Domains/Landscape/McpLandscapeLayerPaint.cpp
+@@ -67,7 +67,7 @@ bool UEngineWireSubsystem::HandlePaintLandscapeLayer(
+   ULandscapeLayerInfoObject *LayerInfo = nullptr;
+   for (const FLandscapeInfoLayerSettings &Layer :
+        LandscapeInfo->Layers) {
+-    if (Layer.LayerName == FName(*LayerName)) {
++    if (Layer.GetLayerName() == FName(*LayerName)) {
+       LayerInfo = Layer.LayerInfoObj;
+       break;
+     }
+@@ -85,10 +85,10 @@ bool UEngineWireSubsystem::HandlePaintLandscapeLayer(
+     }
+     // The asset names its own layer; a mismatch would add a second layer under another name.
+     const FLandscapeInfoLayerSettings AssetLayer(LayerInfo, Landscape);
+-    if (AssetLayer.LayerName != FName(*LayerName)) {
++    if (AssetLayer.GetLayerName() != FName(*LayerName)) {
+       SendAutomationError(RequestingSocket, RequestId,
+                           FString::Printf(TEXT("%s is the layer info of layer '%s', not '%s'"), *LayerInfoPath,
+-                                          *AssetLayer.LayerName.ToString(), *LayerName),
++                                          *AssetLayer.GetLayerName().ToString(), *LayerName),
+                           TEXT("INVALID_ARGUMENT"));
+       return true;
+     }
+diff --git a/plugins/EngineWire/Source/EngineWire/Private/Domains/MaterialAuthoring/Nodes/McpMatAddLandscapeLayer.cpp b/plugins/EngineWire/Source/EngineWire/Private/Domains/MaterialAuthoring/Nodes/McpMatAddLandscapeLayer.cpp
+index f42adb63a1ff4b2595cadf4273af9d5ec5f5a4c9..b0ded1a29ac70a3c9e2b4a217994a656cf320ac4 100644
+--- a/plugins/EngineWire/Source/EngineWire/Private/Domains/MaterialAuthoring/Nodes/McpMatAddLandscapeLayer.cpp
++++ b/plugins/EngineWire/Source/EngineWire/Private/Domains/MaterialAuthoring/Nodes/McpMatAddLandscapeLayer.cpp
+@@ -1,4 +1,5 @@
+ #include "Domains/MaterialAuthoring/McpMatPrivate.h"
++#include "UObject/UnrealType.h"
+ 
+ namespace McpMaterialAuthoringHandlers
+ {
+@@ -85,21 +86,33 @@ bool HandleAddLandscapeLayer(UEngineWireSubsystem* Bridge, const FString& Reques
+       return true;
+     }
+ 
++#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
++    LayerInfo->SetLayerName(FName(*LayerName), false);
++#else
+ PRAGMA_DISABLE_DEPRECATION_WARNINGS
+     LayerInfo->LayerName = FName(*LayerName);
+ PRAGMA_ENABLE_DEPRECATION_WARNINGS
++#endif
+ 
+     double Hardness = 0.5;
+     if (Payload->TryGetNumberField(TEXT("hardness"), Hardness)) {
++#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
++      LayerInfo->SetHardness(static_cast<float>(Hardness), false, EPropertyChangeType::ValueSet);
++#else
+ PRAGMA_DISABLE_DEPRECATION_WARNINGS
+       LayerInfo->Hardness = static_cast<float>(Hardness);
+ PRAGMA_ENABLE_DEPRECATION_WARNINGS
++#endif
+     }
+ 
+     if (PhysMat) {
++#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
++      LayerInfo->SetPhysicalMaterial(PhysMat, false);
++#else
+ PRAGMA_DISABLE_DEPRECATION_WARNINGS
+       LayerInfo->PhysMaterial = PhysMat;
+ PRAGMA_ENABLE_DEPRECATION_WARNINGS
++#endif
+     }
+ 
+     // Set blend method if specified (replaces bNoWeightBlend)
+diff --git a/plugins/EngineWire/Source/EngineWireFab/Private/EngineWireFabModule.cpp b/plugins/EngineWire/Source/EngineWireFab/Private/EngineWireFabModule.cpp
+index dd99caad3c5c4d5793fb12701a3cfc41494f3a5c..bfc1487c573cd13df380b6610408a0cae443d312 100644
+--- a/plugins/EngineWire/Source/EngineWireFab/Private/EngineWireFabModule.cpp
++++ b/plugins/EngineWire/Source/EngineWireFab/Private/EngineWireFabModule.cpp
+@@ -108,8 +108,7 @@ public:
+ 		const EFabDownloadType Type =
+ 			bUseBuildPatch ? EFabDownloadType::BuildPatchRequest : EFabDownloadType::HTTP;
+ 
+-		// Owned by the download queue for the lifetime of the transfer; the queue
+-		// drives ExecuteRequest and retains it until completion.
++		// Fab owns the queued request through completion on both engine paths.
+ 		FFabDownloadRequest* Request =
+ 			new FFabDownloadRequest(AssetId, Url, DestinationDirectory, Type);
+ 
+@@ -127,7 +126,11 @@ public:
+ 				OnComplete(Result);
+ 			});
+ 
++#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
++		Request->ExecuteRequest();
++#else
+ 		FFabDownloadQueue::AddDownloadToQueue(Request);
++#endif
+ 		return true;
+ #else
+ 		return false;
