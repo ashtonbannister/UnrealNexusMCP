@@ -881,3 +881,25 @@ index 0d60eb848442ec808bd9033b285fd65c1196c8a9..c9c47ef795ceabb5275056aa2a4e2930
                      if reject is None and real and self._command_delivered:
                          # Command written, no answer inside exec_timeout (or the editor closed
                          # without one). Do NOT re-advertise: the editor would connect back when
+diff --git a/Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp b/Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp
+index 9305e95ee16566ad22eff44db681ee7552dd559e..1cc8d3429249c8281f2a11a430bf9b18934266bb 100644
+--- a/Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp
++++ b/Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp
+@@ -225,7 +225,7 @@ FString FAgentUIReader::DumpViewportUI()
+             TSet<FString> Seen;
+             for (const FUIEntry& E : Entries)
+             {
+-                Seen.Add(FString::Printf(TEXT("%s|%d|%d"), *E.Text, FMath::RoundToInt(E.Pos.X), FMath::RoundToInt(E.Pos.Y)));
++                Seen.Add(FString::Printf(TEXT("%s|%lld|%lld"), *E.Text, FMath::RoundToInt64(E.Pos.X), FMath::RoundToInt64(E.Pos.Y)));
+             }
+             static const FName TextBlockType(TEXT("STextBlock"));
+             int32 Nodes = 0;
+@@ -257,7 +257,7 @@ FString FAgentUIReader::DumpViewportUI()
+                         Entry.bEnabled = IsSlateEffectivelyEnabled(W, Entry.DisabledBy, bInButton);
+                         Entry.bInButton = bInButton;
+                         bool bDuplicate = false;
+-                        Seen.Add(FString::Printf(TEXT("%s|%d|%d"), *Text, FMath::RoundToInt(Pos.X), FMath::RoundToInt(Pos.Y)), &bDuplicate);
++                        Seen.Add(FString::Printf(TEXT("%s|%lld|%lld"), *Text, FMath::RoundToInt64(Pos.X), FMath::RoundToInt64(Pos.Y)), &bDuplicate);
+                         if (!bDuplicate)
+                         {
+                             Entries.Add(MoveTemp(Entry));

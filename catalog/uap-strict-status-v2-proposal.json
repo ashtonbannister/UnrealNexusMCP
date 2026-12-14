@@ -4,7 +4,7 @@
   "provider": "unrealagentplayer",
   "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
   "file": "patches/uap-nexus-strict-status-v2.patch",
-  "sha256": "a9d88455889adebbdf66048a1fd7a6694baae2268a2806ae10f3fd603db2b1e2",
+  "sha256": "a2c3fe9a81baee4ed0ea045738b3dbba6df46d6ab4a600fb6e567135b67d6a39",
   "supersedesForFutureReview": "uap-nexus-no-replay-v1",
   "capabilityMarker": {
     "tool": "bridge_status",
@@ -46,6 +46,11 @@
       "path": "mcp-server/src/unreal_agent_player/transport.py",
       "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
       "afterSha256": "2a593974e1fbcf14b93aae620ffbefcfa5ad82cee613ab0a4d46ecff9af35a26"
+    },
+    {
+      "path": "Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp",
+      "beforeSha256": "bdfc47debb47a40616cdf818f0a3ef1309c70414cbf567bc4c200ffbcedeaae9",
+      "afterSha256": "6270f64b5ac7e13735378a528e264e56879ed4ed148f1694aa21b33b3d85c635"
     }
   ],
   "limits": [

@@ -168,6 +168,18 @@ stdio proxy also resends after HTTP 404; direct native HTTP avoids that route.
 The transport library supports explicit legacy SSE, but that support alone does
 not qualify a provider's target/operation semantics.
 
+### Build for Unreal Engine 5.9
+
+Build the native plugins with the UE 5.9 installation that opens the target
+project. Keep the provider revisions in the lockfile and apply the matching
+patches from the [compatibility guide](../patches/README.md).
+
+Set EngineWire's `compatibilityPatch` to `enginewire-nexus-ue59-v1`.
+Nexus checks the marker returned by EngineWire's native project settings
+endpoint before dispatching tools. Both Claireon patch variants include the
+UE 5.9 landscape and proxy-table changes. Use the existing patches for your
+selected UE-MCP and UnrealAgentPlayer workflows.
+
 ### UE-MCP and EngineWire
 
 The authoring example launches the local UE-MCP build with the intended project

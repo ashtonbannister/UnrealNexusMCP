@@ -8,7 +8,7 @@
       "provider": "claireon",
       "baseCommit": "89bee2f4c62d1df625cca71ae66e7c81a415a009",
       "file": "patches/claireon-nexus-no-autosave.patch",
-      "sha256": "9856cd8b5a69cfd129574b8b331a6d0faebb8a400e0837df75b3738ff264861c",
+      "sha256": "8b012c24e0ccf7612fea7000ddb271f4f1817c2b74ad000a981c2d5e2f53fa5d",
       "capabilityMarker": {
         "tool": "python_execute",
         "parameter": "nexus_skip_auto_save",
@@ -21,12 +21,23 @@
           "path": "Source/Claireon/Private/Tools/ClaireonTool_ExecutePython.cpp",
           "beforeSha256": "fe1882f87c619fbd0c51c80e56b5ba13833cb6462974652f1162b0008a171e2c",
           "afterSha256": "e1a3e354e83f9e68f9ed6eb89effdf55e9230c2f8798e6239b257086f0041abe"
+        },
+        {
+          "path": "Source/Claireon/Private/Tools/ClaireonLandscapeTool_PaintLayer.cpp",
+          "beforeSha256": "411fda17b8a9d64c1b111b9e99550bfb5c4321ab33e4686e9a0b370b6e89ca85",
+          "afterSha256": "be2bde597f139a74dac8fb99afe41b1bb7705e62526a53a1b3be5066d42a65bb"
+        },
+        {
+          "path": "Source/Claireon/Private/Tools/ClaireonProxyTableHelpers.cpp",
+          "beforeSha256": "c3730417406a80f79bfa6eb690d0cc22628a2def7cdcd1447797f0675be4defd",
+          "afterSha256": "ec9b90ad66d59dd392b84e8c739041ed8db3e168514e73c4466c4f1c0e25a382"
         }
       ],
       "notes": [
         "Optional explicit skip only; existing clients keep existing autosave defaults.",
         "No suppression of explicit saves by native tools. Fixed Nexus wrappers do not call save/deferred-world-transition functions.",
-        "Requires native plugin rebuild; not compiled or tested in Unreal here."
+        "Requires native plugin rebuild; not compiled or tested in Unreal here.",
+        "Adapts the landscape paint read and ProxyTable output bindings to UE 5.9 while retaining the existing no-autosave live marker."
       ]
     },
     {
@@ -70,7 +81,7 @@
       "provider": "unrealagentplayer",
       "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
       "file": "patches/uap-nexus-no-replay.patch",
-      "sha256": "19a90b80a0b5069dd580f30f2906b1c90952efa93b2e9e7cc1778af7871c97cf",
+      "sha256": "28de92c87fb46bbbec9ab0d7eb5c186d900a26252d3583ec3a8d68676b2f28ca",
       "capabilityMarker": {
         "tool": "bridge_status",
         "responseField": "nexus_python_dispatch",
@@ -106,6 +117,11 @@
           "path": "mcp-server/src/unreal_agent_player/transport.py",
           "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
           "afterSha256": "fa35d95c4baf9f6bd0cf54f4eb483f45d448412fe6aa4e293db40fe48b3f6716"
+        },
+        {
+          "path": "Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp",
+          "beforeSha256": "bdfc47debb47a40616cdf818f0a3ef1309c70414cbf567bc4c200ffbcedeaae9",
+          "afterSha256": "6270f64b5ac7e13735378a528e264e56879ed4ed148f1694aa21b33b3d85c635"
         }
       ],
       "notes": [
@@ -114,7 +130,8 @@
         "Pre-send discovery/connect retries remain; after any command send, absent/crossed/failed replies are never automatically replayed.",
         "Public exec_python uses the actual wire success boolean instead of comparing the expression result string to success.",
         "Requires exact reviewed installed-source delta plus live marker and independent native identity/listener checks. No live Unreal execution performed.",
-        "Nexus-mode PIE start retains its machine grant on any Python exception; operator must reconcile then explicitly stop/release before restarting the fenced gateway. No rollback is claimed."
+        "Nexus-mode PIE start retains its machine grant on any Python exception; operator must reconcile then explicitly stop/release before restarting the fenced gateway. No rollback is claimed.",
+        "Uses 64-bit coordinates for the native Slate and UMG text deduplication key on UE 5.9."
       ]
     },
     {
@@ -122,7 +139,7 @@
       "provider": "unrealagentplayer",
       "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
       "file": "patches/uap-nexus-strict-status-v2.patch",
-      "sha256": "a9d88455889adebbdf66048a1fd7a6694baae2268a2806ae10f3fd603db2b1e2",
+      "sha256": "a2c3fe9a81baee4ed0ea045738b3dbba6df46d6ab4a600fb6e567135b67d6a39",
       "capabilityMarker": {
         "tool": "bridge_status",
         "responseField": "nexus_pie_status_validation",
@@ -163,12 +180,18 @@
           "path": "mcp-server/src/unreal_agent_player/transport.py",
           "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
           "afterSha256": "2a593974e1fbcf14b93aae620ffbefcfa5ad82cee613ab0a4d46ecff9af35a26"
+        },
+        {
+          "path": "Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp",
+          "beforeSha256": "bdfc47debb47a40616cdf818f0a3ef1309c70414cbf567bc4c200ffbcedeaae9",
+          "afterSha256": "6270f64b5ac7e13735378a528e264e56879ed4ed148f1694aa21b33b3d85c635"
         }
       ],
       "notes": [
         "Opt-in strict status proposal; retains v1 no-replay/binding semantics.",
         "Requires both v1 single-dispatch marker and exact v2 strict-status marker; marker is not proof of an individual read.",
-        "No native Unreal or loaded-artifact qualification; PIE holds remain in force."
+        "No native Unreal or loaded-artifact qualification; PIE holds remain in force.",
+        "Uses 64-bit coordinates for the native Slate and UMG text deduplication key on UE 5.9."
       ]
     },
     {
@@ -211,7 +234,7 @@
       "provider": "unrealagentplayer",
       "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
       "file": "patches/uap-nexus-queued-status-v3.patch",
-      "sha256": "750a02f56756ec7b4f5fbf38dc584bf7693e64ac144b58c1b7c2cb905bc34fe6",
+      "sha256": "31b494e8ec5ee33c688030f18f33c3c7f11e650e253a1a8df9f1ea64ba15b903",
       "capabilityMarker": {
         "tool": "bridge_status",
         "responseField": "nexus_pie_status_validation",
@@ -265,12 +288,18 @@
           "path": "mcp-server/src/unreal_agent_player/transport.py",
           "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
           "afterSha256": "d67358b58ec5255d7cb6a23c503fe84b4258d1551447885eb8fc4a0a765bf3f3"
+        },
+        {
+          "path": "Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp",
+          "beforeSha256": "bdfc47debb47a40616cdf818f0a3ef1309c70414cbf567bc4c200ffbcedeaae9",
+          "afterSha256": "6270f64b5ac7e13735378a528e264e56879ed4ed148f1694aa21b33b3d85c635"
         }
       ],
       "notes": [
         "Includes v1 no-replay and explicit client binding and v2 strict parsing.",
         "Native phase checks queued play requests and refuses inconsistent state; status is an observation, not ownership.",
-        "Uses fixed native preset calls and exact project/editor discovery; an optional host-specified IPv4 interface controls multicast binding."
+        "Uses fixed native preset calls and exact project/editor discovery; an optional host-specified IPv4 interface controls multicast binding.",
+        "Uses 64-bit coordinates for the native Slate and UMG text deduplication key on UE 5.9."
       ]
     },
     {
@@ -278,7 +307,7 @@
       "provider": "unrealagentplayer",
       "baseCommit": "e79512be7673fdb972dc4739f6b973bae902ea8b",
       "file": "patches/uap-nexus-owned-pie-v4.patch",
-      "sha256": "9d2ea4866972054dc1c2bf505a6d608e91d8365db6ae3e7e766072831267a04e",
+      "sha256": "7e4307dcaa7babb07e08daefe781a0c542b131ffa9db6b2ac855a0d8ef9a777b",
       "capabilityMarker": {
         "tool": "bridge_status",
         "responseField": "nexus_pie_ownership",
@@ -340,11 +369,17 @@
           "path": "mcp-server/src/unreal_agent_player/transport.py",
           "beforeSha256": "d121a2e02361eb32240d92d87780c5e2be62a4bb3f08a8384fa9dd0830a60346",
           "afterSha256": "9433466cf9516356cca2efcb69ea7fde2956904b2baef978c822ea832d14125e"
+        },
+        {
+          "path": "Plugin/Source/UnrealAgentPlayerRuntime/Private/AgentUIReader.cpp",
+          "beforeSha256": "bdfc47debb47a40616cdf818f0a3ef1309c70414cbf567bc4c200ffbcedeaae9",
+          "afterSha256": "6270f64b5ac7e13735378a528e264e56879ed4ed148f1694aa21b33b3d85c635"
         }
       ],
       "notes": [
         "Includes v3 queue-aware status, fixed preset discovery and single-dispatch binding.",
-        "Native ownership correlates the queued and active request settings; the server retains a private token and a unique machine grant."
+        "Native ownership correlates the queued and active request settings; the server retains a private token and a unique machine grant.",
+        "Uses 64-bit coordinates for the native Slate and UMG text deduplication key on UE 5.9."
       ]
     },
     {
@@ -653,7 +688,7 @@
       "provider": "claireon",
       "baseCommit": "89bee2f4c62d1df625cca71ae66e7c81a415a009",
       "file": "patches/claireon-nexus-compile-loaded-v2.patch",
-      "sha256": "13f1b66c03638338b4179e78a344ae8cba2623a7a54b3f5881c8cb528e23fc31",
+      "sha256": "ba8ee5794a30543bb4681cf00c470dbae79a940d9dc053c3dd6a67626506bfc6",
       "capabilityMarker": {
         "tool": "tool_search",
         "innerTool": "bp_compile_batch",
@@ -690,11 +725,22 @@
           "path": "Source/Claireon/Public/ClaireonSessionManager.h",
           "beforeSha256": "e93c19bbccc4170c98c6a4cbcb95d60ca7a1c85d20c1e3be6fbbdc7bdd33e9aa",
           "afterSha256": "e7a7ba0beb5f8b148edfe101e39c33c71a8f5014ddc9b56497e4ae0340549053"
+        },
+        {
+          "path": "Source/Claireon/Private/Tools/ClaireonLandscapeTool_PaintLayer.cpp",
+          "beforeSha256": "411fda17b8a9d64c1b111b9e99550bfb5c4321ab33e4686e9a0b370b6e89ca85",
+          "afterSha256": "be2bde597f139a74dac8fb99afe41b1bb7705e62526a53a1b3be5066d42a65bb"
+        },
+        {
+          "path": "Source/Claireon/Private/Tools/ClaireonProxyTableHelpers.cpp",
+          "beforeSha256": "c3730417406a80f79bfa6eb690d0cc22628a2def7cdcd1447797f0675be4defd",
+          "afterSha256": "ec9b90ad66d59dd392b84e8c739041ed8db3e168514e73c4466c4f1c0e25a382"
         }
       ],
       "notes": [
         "Includes the no-autosave python wrapper. The exact loaded compile form refuses folder expansion and expired-session cleanup and uses SkipSave.",
-        "Requires rebuilding the Claireon native plugin; loaded artifact provenance remains separate."
+        "Requires rebuilding the Claireon native plugin; loaded artifact provenance remains separate.",
+        "Adapts the landscape paint read and ProxyTable output bindings to UE 5.9 while retaining the existing no-autosave live marker."
       ]
     },
     {
@@ -804,6 +850,51 @@
       "notes": [
         "Includes the owned-hold v1 patch and checks exact actor-path resolution and Unreal destruction return values.",
         "Requires a rebuilt native plugin. A successful deletion receipt is not an independent post-delete world readback."
+      ]
+    },
+    {
+      "id": "enginewire-nexus-ue59-v1",
+      "provider": "enginewire",
+      "baseCommit": "2792ba198403bf0842a6cd91f87113d9d86db8e3",
+      "file": "patches/enginewire-nexus-ue59.patch",
+      "sha256": "f4acdf341dac91a967814b6d7ab7c0ff0b8d82013808ac2e4dfeead81b7cb325",
+      "capabilityMarker": {
+        "tool": "unreal",
+        "operation": "execute",
+        "action": "get_project_settings",
+        "responseField": "nexusUe59Compatibility",
+        "value": 1
+      },
+      "files": [
+        {
+          "path": "plugins/EngineWire/Source/EngineWire/Private/Domains/Environment/Inspection/McpEnvInspectSettings.cpp",
+          "beforeSha256": "b971c5938c854aefb7de5218b9292e73f561681eea1e833340da4747e4a167b1",
+          "afterSha256": "545c8a3f885a1c76f709bbbf8d4525637c151aa85642635f2b73f1d8469563ae"
+        },
+        {
+          "path": "plugins/EngineWire/Source/EngineWire/Private/Domains/Environment/Runtime/McpEnvFoliageAssets.cpp",
+          "beforeSha256": "01160f150e0cbbccc79244ba73e57b09544a08e097d8d4be6939cea5bb661bdc",
+          "afterSha256": "6d9d2544f832f07629910ca87a06f1e1faf1173c7ef3e312671a40900ca2ea7a"
+        },
+        {
+          "path": "plugins/EngineWire/Source/EngineWire/Private/Domains/Landscape/McpLandscapeLayerPaint.cpp",
+          "beforeSha256": "fb31d307e473011bf8d8dd574d81de3138a49a571aba6432a4d55cbb19ffa8ab",
+          "afterSha256": "ca8925038db2a25e8693245fda747f0c533d5e52ed376ce7094da1cadcc1072e"
+        },
+        {
+          "path": "plugins/EngineWire/Source/EngineWire/Private/Domains/MaterialAuthoring/Nodes/McpMatAddLandscapeLayer.cpp",
+          "beforeSha256": "82fc45d661f8b495acc099873267a6de0f94c3c662e0d8495e2e61719755479a",
+          "afterSha256": "9d96b9d6f8edd4b550c05d1657e7eacc8268b8bc4ed9ae4f960d99620b10bab8"
+        },
+        {
+          "path": "plugins/EngineWire/Source/EngineWireFab/Private/EngineWireFabModule.cpp",
+          "beforeSha256": "9b1cd7222619f46ab6ee1c1660dd53f97d3a0d2092b2aa6493afb79a09570a86",
+          "afterSha256": "07d68cec07fb3920bc2ba8ab215e9ceddc28c6d2fe4e3b5f7f71af799467b93f"
+        }
+      ],
+      "notes": [
+        "Uses UE 5.9 landscape accessors and Fab’s public request entry point, which submits to the native queue.",
+        "Nexus requires the native marker in the read-only project settings receipt when this patch is configured."
       ]
     }
   ]

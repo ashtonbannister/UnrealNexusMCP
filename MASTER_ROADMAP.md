@@ -209,6 +209,14 @@ values follow.
 - UE_MCP_Bridge 53556b279b92262a4eb892bcb18ea733e8e7fe5fdf0062fec75ba8e35b60236c
 - UnrealAgentPlayer af5831051d945d853feb1e98dcf824ef4928e85cdd9b01ac9b4d6b4220dd8c4b
 
+**UE 5.9 build on 2026-12-14.** The disposable `Nexus59HostEditor`
+Win64 Development target built with UE 5.9.0, changelist 61469031. UE-MCP Bridge,
+EngineWire with Fab enabled, Claireon, and UnrealAgentPlayer compiled and linked.
+The first build identified a coordinate format mismatch in UnrealAgentPlayer.
+After fixing it, the incremental build linked the affected modules and completed
+the target receipt. The Nexus host build, integration tests, and focused patch
+checks passed. Live editor and Fab download qualification remain pending.
+
 ### OPS-04
 
 **Native regressions, support matrix and performance budgets** — Priority: **Next**; state: **blocked**; owner role: **Native validation maintainer**; assignee: **unassigned**.

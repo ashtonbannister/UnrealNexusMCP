@@ -594,10 +594,22 @@ test('per-call cancellation is forwarded and adapter close never performs implic
 });
 
 test('compatibility patch byte hashes and hardening markers match the reviewed manifest',async()=>{
-  for(const patch of patches.patches.filter((p)=>['claireon','hayba'].includes(p.provider))) {
+  const fileCounts = {
+    'claireon-nexus-no-autosave-v1': 3,
+    'claireon-nexus-compile-loaded-v2': 8,
+    'hayba-nexus-no-retry-v1': 3,
+    'hayba-nexus-material-receipt-v2': 5,
+    'enginewire-nexus-ue59-v1': 5,
+  };
+  for (const [id, count] of Object.entries(fileCounts)) {
+    const patch = patches.patches.find(entry => entry.id === id);
+    assert.ok(patch, id);
     const body=await readFile(new URL('../'+patch.file,import.meta.url));
     assert.equal(createHash('sha256').update(body).digest('hex'),patch.sha256);
-    assert.equal(patch.files.length,patch.id==='claireon-nexus-compile-loaded-v2'?6:patch.provider==='claireon'?1:patch.id==='hayba-nexus-material-receipt-v2'?5:3);
+    assert.equal(patch.files.length, count, id);
+    const patchPaths = [...body.toString().matchAll(/^diff --git a\/([^\r\n ]+) b\/\1$/gm)]
+      .map(([, path]) => path).sort();
+    assert.deepEqual(patchPaths, patch.files.map(file => file.path).sort(), id);
     if(patch.capabilityMarker.parameter) assert.match(body.toString(),new RegExp(patch.capabilityMarker.parameter));
     assert.ok(patch.files.every((f)=>/^[a-f0-9]{64}$/.test(f.beforeSha256)&&/^[a-f0-9]{64}$/.test(f.afterSha256)));
     if(patch.provider==='claireon')assert.equal((body.toString().match(/\+\s*if \(!bNexusSkipAutoSave\)/g)??[]).length,2);

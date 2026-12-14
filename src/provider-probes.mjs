@@ -464,6 +464,13 @@ export function createProviderProbe({ provider, connection, tools, target, endpo
         && receipt.migratedFrom.action === 'get_project_settings' && object(native)
         && (receipt.status === undefined || receipt.status === 'success') && (native.success === undefined || native.success === true);
       if (!legacy && !migrated) fail('EngineWire project settings probe did not succeed');
+      if (compatibilityPatch === 'enginewire-nexus-ue59-v1') {
+        const markers = [native.nexusUe59Compatibility, native.details?.nexusUe59Compatibility]
+          .filter(value => value !== undefined);
+        if (!markers.length || markers.some(value => value !== 1)) {
+          fail('EngineWire live UE 5.9 compatibility marker is missing or invalid');
+        }
+      }
       const projectDir = await normalizedPath(native.projectDir, before.platform, pathApi(before.platform).dirname(before.executablePath));
       if (projectDir !== pathApi(before.platform).dirname(expected)) fail('EngineWire reports a different project directory');
       await projectArgument(before, expected);

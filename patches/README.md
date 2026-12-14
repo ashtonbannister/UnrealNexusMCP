@@ -11,6 +11,7 @@ hashes, before/after file hashes and live markers are recorded in
 | `ue-mcp-nexus-direct-pie-v1` | Adds bounded exact-world PIE image capture and a dedicated server socket; includes guarded save and pagination. | Rebuild the UE-MCP native plugin and TypeScript server; restart both |
 | `ue-mcp-nexus-guarded-save-v2` | Adds exact current-level save guarding and forbids external package deletion; includes pagination. | Rebuild the UE-MCP native plugin and TypeScript server; restart both |
 | `ue-mcp-nexus-pagination-count-v1` | Actor listing must report a changed collection count even when its cursor anchor stays in place. Equal counts do not prove a snapshot. | Rebuild the UE-MCP native plugin and TypeScript server; restart both |
+| `enginewire-nexus-ue59-v1` | Uses the UE 5.9 landscape accessors and Fab’s public download request. Nexus checks the native compatibility marker in project settings. | Rebuild EngineWire and restart the editor |
 | `claireon-nexus-compile-loaded-v2` | Adds a fixed, already-loaded one-Blueprint no-save compile without expired-session cleanup; includes the no-autosave wrapper. | Rebuild Claireon and restart the editor |
 | `claireon-nexus-no-autosave-v1` | The outer Python runner can autosave before a supposedly memory-only compile or read-only schema probe. Adds an explicit `nexus_skip_auto_save` flag and guards both outer autosave sites. Nexus always supplies true. | Rebuild the Claireon native plugin and restart the editor |
 | `hayba-nexus-material-receipt-v2` | Adds exact native target and binary32/texture readback receipts plus a fixed read-only identity marker, retaining v1 no-retry behavior. | Rebuild the Hayba native plugin and TypeScript server |
@@ -18,6 +19,11 @@ hashes, before/after file hashes and live markers are recorded in
 | `uap-nexus-owned-pie-v4` | Adds native request-correlated PIE ownership and an exact long-lived machine grant on top of v3. | Rebuild the UAP native plugin and restart the Python server and editor |
 | `uap-nexus-queued-status-v3` | Queue-aware native PIE status, fixed preset and exact discovery, optional IPv4 interface, and the v1 no-replay/binding behavior. Does not establish lifecycle ownership. | Rebuild the UAP native plugin and restart the Python server and editor |
 | `uap-nexus-no-replay-v1` | Python dispatch can replay at multiple layers and public exec_python checks the wrong success field. Adds a Nexus-only single-dispatch mode, exact project/editor-PID/RC binding and a live status marker. | Restart the Python MCP server from the patched source; native UAP installation is still required |
+
+Both Claireon patch variants include the UE 5.9 landscape and proxy-table
+source changes.
+All four UnrealAgentPlayer variants include the native UI coordinate format
+fix and require a rebuilt native plugin for UE 5.9.
 
 Other clients retain Claireon's default autosave behavior unless they explicitly
 request the new flag. UAP's ordinary no-Nexus-env server construction retains its

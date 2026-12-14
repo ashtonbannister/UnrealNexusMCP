@@ -436,6 +436,26 @@ test('EngineWire accepts only a coherent migrated project identity receipt', asy
 });
 
 
+test('EngineWire UE 5.9 source patch requires its native marker', async (t) => {
+  const f = await fixture(t, 'enginewire');
+  const probe = createProviderProbe({ ...f.options, compatibilityPatch: 'enginewire-nexus-ue59-v1' });
+  const projectDir = path.dirname(f.state.target.projectRoot);
+  await assert.rejects(probe.attestIdentity(), /UE 5.9 compatibility marker/u);
+
+  f.state.engineReceipt = { status: 'success', operation: 'execute',
+    data: { success: true, projectDir, nexusUe59Compatibility: 1 } };
+  assert.equal((await probe.attestIdentity()).identityVerified, true);
+
+  const migrated = { success: true, operation: 'execute', tool: 'inspect', action: 'get_editor_state',
+    capabilityId: 'inspect.get_editor_state',
+    migratedFrom: { tool: 'inspect', action: 'get_project_settings' } };
+  f.state.engineReceipt = { ...migrated, data: { projectDir, details: { nexusUe59Compatibility: 1 } } };
+  assert.equal((await probe.attestIdentity()).identityVerified, true);
+
+  f.state.engineReceipt.data.nexusUe59Compatibility = '1';
+  await assert.rejects(probe.attestIdentity(), /UE 5.9 compatibility marker/u);
+});
+
 test('UE pagination compatibility requires its live native feature marker', async (t) => {
   const f = await fixture(t, 'ue-mcp');
   const probe = createProviderProbe({...f.options, compatibilityPatch:'ue-mcp-nexus-pagination-count-v1'});
