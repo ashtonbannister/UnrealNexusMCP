@@ -4,7 +4,7 @@ import { validatePngScanlineIntegrity } from './png-scanline-integrity.mjs';
 
 // Interpret only one unambiguous provider JSON envelope, never nested asset data.
 // UE-MCP may append editor attribution or prepend modal notices as prose.
-function payloadOf(result) {
+export function payloadOf(result) {
   if (result.structuredContent && typeof result.structuredContent === 'object'
     && !Array.isArray(result.structuredContent)) return result.structuredContent;
   const parsed = [];

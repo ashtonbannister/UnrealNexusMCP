@@ -114,6 +114,44 @@ test('one stdio Nexus registration exposes complete paginated provider contracts
     providers.map(provider=>[provider,'ready']).sort());
 });
 
+test('compact agent can discover, plan, inspect and verify through the HTTP front door',async t=>{
+  const {client}=await httpClient(t,{compactTools:true,allowWrites:false,extra:['actor.transform.editor']});
+  const controls=await list(client);
+  assert.deepEqual(controls.map(t=>t.name),['nexus.status','nexus.search','nexus.describe_source','nexus.describe',
+    'nexus.plan','nexus.inspect','nexus.verify','nexus.execute']);
+  assert.deepEqual((await call(client,'nexus.status')).structuredContent.backends,[]);
+  const search=(await call(client,'nexus.search',{query:'inspect editor actor',limit:1})).structuredContent;
+  const [hit]=search.results;
+  assert.equal(hit.id,'actor.inspect.editor');
+  assert.equal(hit.canInspect,true);
+  const actorPath='/Game/Map.Map:PersistentLevel.Actor';
+  const inspect={id:hit.id,arguments:{actorPath}};
+  const change={id:'actor.transform.editor',arguments:{actorPath,location:{x:1,y:2,z:3}}};
+  const preview=(await call(client,'nexus.plan',{steps:[inspect,change]})).structuredContent;
+  assert.equal(preview.dispatched,false,JSON.stringify(preview));
+  assert.equal(preview.blocked,true);
+  assert.deepEqual(preview.steps[1].suggestedInspection,inspect);
+  assert.equal((await call(client,'nexus.execute',change)).structuredContent.error,'WRITES_DISABLED');
+  assert.equal((await call(client,'nexus.inspect',change)).structuredContent.error,'READ_REQUIRED');
+  assert.equal((await call(client,'nexus.inspect',inspect))._meta['unreal-nexus/receipt'].id,hit.id);
+  const verify={...inspect,path:['actorPath'],expected:actorPath};
+  assert.equal((await call(client,'nexus.verify',verify)).structuredContent.check.matched,true);
+  for (const patch of [{expected:'another actor'},{path:['missing'],expected:null}]) {
+    const result=await call(client,'nexus.verify',{...verify,...patch});
+    assert.equal(result.isError,true);
+    assert.equal(result.structuredContent.check.matched,false);
+    assert.equal(result.structuredContent.readback.actorPath,actorPath);
+  }
+  const found=(await call(client,'nexus.search',{query:'enginewire__echo'})).structuredContent.results[0];
+  assert.equal(found.id,'enginewire__echo');
+  assert.deepEqual((await call(client,'nexus.describe',{id:found.id})).structuredContent,
+    namespaced('enginewire',providerTools('enginewire').find(t=>t.name==='echo')));
+  const args={value:'exact'};
+  assert.deepEqual(await call(client,'nexus.execute',{id:found.id,arguments:args}),providerReceipt('enginewire','echo',args));
+  assert.equal((await call(client,'nexus.execute',{id:'ue-mcp__tools',arguments:{}})).structuredContent.error,'WRITES_DISABLED');
+  assert.equal((await call(client,'ue-mcp__stats')).structuredContent.calls.tools,4);
+});
+
 test('one HTTP Nexus entrypoint preserves provider results and protocol errors without retries',async t=>{
   const {client,runtime} = await httpClient(t,{canonical:false});
   const tools = await list(client);

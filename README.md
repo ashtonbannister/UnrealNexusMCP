@@ -22,6 +22,35 @@ The combined base uses the pinned upstream revisions in
 | UE-MCP | `1467e17a20360105969895eb26c4369057a03f8b` |
 | EngineWire | `2792ba198403bf0842a6cd91f87113d9d86db8e3` |
 
+## Agent workflow
+
+Set `"compactTools": true` at the top level of the host config to list only
+eight Nexus controls. Listing them starts no providers. The default remains
+the full manifest. Compact mode changes discovery only and grants no permissions.
+Existing direct calls, provider resources and prompts remain available.
+
+1. Check `nexus.status` for target, write policy, holds and queue state. If the
+   queue is blocked, stop and reconcile externally before restarting.
+2. Call `nexus.search` with `{"mode":"live","query":"inspect editor actor"}`.
+   Short keywords rank enabled canonical routes and advertised provider tools.
+   Compare matching terms, scope and blockers. Discovery connects providers.
+   Live is the compact default. Offline is the full-mode default and can find
+   static inner actions via `nexus.describe_source` even without an editor.
+3. Call `nexus.describe` with a result's `id`. Use canonical `parameters` or
+   native `inputSchema`. For gateway tools use native discovery for inner actions.
+4. Preview up to 12 ordered canonical calls with `nexus.plan` using
+   `{"steps":[{"id":"actor.inspect.editor","arguments":{"actorPath":"/Game/Map.Map:PersistentLevel.Actor"}}]}`.
+   Substitute an actual path. A preview validates schemas and shows known
+   blockers and applicable suggested inspections. It reserves no editor state.
+5. Pass one such step to `nexus.inspect` for a baseline (`canInspect: true`)
+   or `nexus.execute` for one authorized canonical or provider call. Preserve
+   native warnings. Stop on failure, partial results or an unknown outcome.
+6. Use `nexus.verify` for fresh canonical readback, for example
+   `{"id":"actor.inspect.editor","arguments":{"actorPath":"/Game/Map.Map:PersistentLevel.Actor"},"path":["actorPath"],"expected":"/Game/Map.Map:PersistentLevel.Actor"}`.
+   This checks identity only. Check the affected field separately. Path segments
+   are literal keys or array indices as strings. Equality is exact. A missing
+   field fails even if null was expected. Persistence needs independent evidence.
+
 ## Run the unified server
 
 Use Node.js 22 or newer and Git. SDK dependencies are locked in `package-lock.json`.

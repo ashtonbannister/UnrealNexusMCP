@@ -15,7 +15,7 @@ const fixturePath=fileURLToPath(new URL('./fixtures/nexus-server-stdio.mjs',impo
 const productionPath=fileURLToPath(new URL('../src/main.mjs',import.meta.url));
 const productionConfig=fileURLToPath(new URL('../examples/config.example.json',import.meta.url));
 const token='fixture-bearer-token-not-a-real-secret-123456789';
-const controls=['nexus.status','nexus.search','nexus.describe_source','nexus.describe','nexus.plan'];
+const controls=['nexus.status','nexus.search','nexus.describe_source','nexus.describe','nexus.plan','nexus.inspect','nexus.verify','nexus.execute'];
 const options={timeout:2500,maxTotalTimeout:2500,resetTimeoutOnProgress:false};
 const call=(client,name,args={},extra={})=>client.request({method:'tools/call',
   params:{name,arguments:args}},{...options,...extra});

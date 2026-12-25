@@ -168,7 +168,7 @@ export async function createRuntime(config, {
     guidance.forOperations(enabled.map(id=>catalog.get(id)));
     let closePromise;
     return {
-      gateway,guidance,
+      gateway,guidance,compactTools:config.compactTools,
       status:() => ({...gateway.status(),networkTransport:config.server.transport,
         editorIdentity:target===null?(config.target?'awaiting editor selection':'unconfigured'):'OS process epoch pinned; each selected provider must corroborate the exact project/editor before dispatch',
         guidanceSha256:guidance.sha256,sourceAndIdentityEvidence:Object.fromEntries(evidence),

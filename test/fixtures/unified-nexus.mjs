@@ -7,10 +7,10 @@ import {closeServices,startStdioServer} from '../../src/main.mjs';
 const providerPath = fileURLToPath(new URL('./unified-provider.mjs',import.meta.url));
 const fixtureRoot = path.dirname(providerPath);
 
-export async function createUnifiedFixtureRuntime({allowWrites=true,canonical=true} = {}) {
-  const config = parseConfig({version:1,allowWrites,timeoutMs:10000,
+export async function createUnifiedFixtureRuntime({allowWrites=true,canonical=true,compactTools=false,extra=[]} = {}) {
+  const config = parseConfig({version:1,compactTools,allowWrites,timeoutMs:10000,
     target:{projectRoot:path.join(fixtureRoot,'Simulated.uproject'),processId:12345},
-    enabledCapabilities:canonical ? ['actor.inspect.editor'] : [],
+    enabledCapabilities:canonical ? ['actor.inspect.editor',...extra] : [],
     backends:Object.fromEntries(['ue-mcp','enginewire'].map(provider => [provider,{
       sourceRoot:fixtureRoot,
       transport:{type:'stdio',command:process.execPath,args:[providerPath,provider],cwd:fixtureRoot},

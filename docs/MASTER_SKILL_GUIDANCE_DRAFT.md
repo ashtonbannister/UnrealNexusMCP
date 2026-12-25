@@ -42,9 +42,9 @@ Failed backend cleanup is separately reported as unconfirmed; do not infer that
 a process or connection has stopped.
 Use stable full paths/GUIDs and explicit world/player selectors.
 
-**Never:** use another tool to retry an uncertain mutation; turn a scoped
-save into save-all; infer rollback from timeout,
-cancellation, Transaction.Cancel or an inverse-operation descriptor.
+Never bypass a refusal by changing tools or providers. Never retry an uncertain
+mutation or expand a scoped save into save-all. Do not infer rollback from
+timeout, cancellation, Transaction.Cancel or an inverse-operation descriptor.
 
 The canonical catalogue is `catalog/operations.json`; only its enabled entries
 are exposed as canonical IDs. Provider-native tools come from each configured
@@ -62,7 +62,16 @@ through prompt `nexus_workflow`. Source evidence and scope boundaries are in
 
 **Trigger:** choose a tool for a new task or an unfamiliar project.
 
-**Use:** MCP `tools/list` for the full combined manifest; namespaced provider
+**Compact discovery:** With `compactTools: true`, `tools/list` returns eight controls.
+Check `nexus.status` and search short keywords with `nexus.search` in live mode
+(compact default). Offline mode uses the static inventory without starting providers.
+Use `nexus.describe` for one exact ID. Preview ordered canonical `steps` with
+`nexus.plan`. Use `nexus.inspect` only for canonical reads marked canInspect.
+Dispatch one authorized step via `nexus.execute`, then check a specific field
+with `nexus.verify` using a fresh read, a path array and an expected JSON value.
+A match covers only that field. Never replay uncertain operations.
+
+**Use:** In default mode, MCP `tools/list` for the full combined manifest; namespaced provider
 discovery tools for their complete inner interfaces; and `nexus.status`,
 `nexus.search`, `nexus.describe_source`, `nexus.describe`, `nexus.plan`, the
 guidance resources and `nexus_workflow` for canonical workflows.
